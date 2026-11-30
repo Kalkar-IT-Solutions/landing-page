@@ -69,6 +69,8 @@ let beobachtet = '';
 // Any input of the visitor ends it.
 let sprung = null;
 const SPRUNG_MS = 2500;
+// How far before its time a board on posts may show while its post is in view.
+const VORLAUF = 0.2;
 
 const klemme = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const runde = (v) => Math.round(v * 1000) / 1000;
@@ -339,8 +341,19 @@ function takt(jetzt) {
       // the next begins) never show at once; a time that ends at 1 keeps
       // its end.
       const imZeit = fahrt && sz === aktiv && p >= von && (p < bis || (bis >= 1 && p <= bis));
-      const nachher = sz === aktiv ? p >= bis : sz.index < aktiv.index;
-      schalte(t, imZeit || (fahrt && t.bleibt && t.an && nachher && t.el.hasAttribute('data-kn-sicht')));
+      // Boards on posts ride with the land: they come in from the right a
+      // little before their time (VORLAUF) and leave to the left after it,
+      // as long as their post is in the picture.
+      const vorher = sz === aktiv && p < von && p >= von - VORLAUF;
+      const nachher = t.an && (sz === aktiv ? p >= bis : sz.index < aktiv.index);
+      schalte(t, imZeit || (fahrt && t.bleibt && (vorher || nachher) && t.el.hasAttribute('data-kn-sicht')));
+      // Past its scene the sticky box scrolls up and would take the board
+      // with it: --kn-box-dy (its box's top, <= 0) lets base.css hold it.
+      if (t.bleibt) {
+        const kasten = t.an && sz !== aktiv ? t.el.closest('.kn-szene__buehne') : null;
+        if (kasten) setze(t.el, '--kn-box-dy', Math.round(kasten.getBoundingClientRect().top), '_knBox', 'px');
+        else nimmWeg(t.el, '--kn-box-dy', '_knBox');
+      }
     }
   }
   // Boards further away are off.
