@@ -20,10 +20,12 @@
 // kn-am-ziel (the last scene at p 0.9 or more, ride only).
 //
 // Rolling: a board with data-kn-rolle whose content is taller than the
-// board lengthens its scene by exactly that overhang. When p reaches a
-// tenth of the board's time, p stands still while the scroll moves the
-// content up 1 to 1; then p runs on. So the times of all boards stay as
-// planned, and reading feels like plain scrolling.
+// board rolls its content up 1 to 1 with the scroll from a tenth into its
+// time to a tenth before its end, while p runs through that part of its
+// time; the scene is lengthened or shortened so that part takes exactly
+// the overhang (at least a third of its planned way). So what is built
+// meanwhile (the farm shop's sign) is built while one reads, and the ride
+// goes on right after the last line.
 //
 // Everyone else listens through aufTakt() and reads lies().
 
@@ -101,6 +103,12 @@ function zeit(t) {
 function mitte(t) {
   const [von, bis] = zeit(t);
   return von + (bis - von) * 0.1;
+}
+// The part of its time over which a rolling board rolls: from a tenth in to
+// a tenth before its end.
+function fenster(t) {
+  const [von, bis] = zeit(t);
+  return [mitte(t), bis - (bis - von) * 0.1];
 }
 
 function sammle() {
@@ -186,16 +194,30 @@ function messen() {
 
   // First read every overhang, then write every lengthening, then read the
   // positions: one forced layout, not one per board.
+  const kasten0 = szenen.length ? szenen[0].el.querySelector('.kn-szene__buehne') : null;
+  const kastenH0 = fahrt && kasten0 ? Math.max(1, kasten0.offsetHeight) : vh;
+  for (const sz of szenen) sz.S0 = Math.max(1, sz.el.offsetHeight - kastenH0 - (sz.Z || 0));
   for (const t of tafeln) {
     t.r = 0;
+    t.z = 0;
     t.ziel = 0;
     if (!fahrt || !t.rolle || !t.inhalt) continue;
     t.r = ueberhang(t);
   }
   for (const sz of szenen) {
     sz.rollen = sz.tafeln.filter((t) => t.r > 0).sort((a, b) => mitte(a) - mitte(b));
-    sz.Z = sz.rollen.reduce((summe, t) => summe + t.r, 0);
-    if (fahrt && sz.Z > 0) setze(sz.el, '--kn-zugabe', sz.Z, '_knZ', 'px');
+    // A rolling board runs through its time while its content rolls 1 to 1:
+    // its way is the overhang (at least a third of its time), so the
+    // scene grows by z where the content is longer than the time, and
+    // shrinks where it is shorter. Nothing stands still after the roll.
+    for (const t of sz.rollen) {
+      const [a0, b1] = fenster(t);
+      const frei = (b1 - a0) * sz.S0;
+      t.W = Math.max(t.r, frei / 3);
+      t.z = Math.round(t.W - frei);
+    }
+    sz.Z = sz.rollen.reduce((summe, t) => summe + t.z, 0);
+    if (fahrt && sz.Z !== 0) setze(sz.el, '--kn-zugabe', sz.Z, '_knZ', 'px');
     else nimmWeg(sz.el, '--kn-zugabe', '_knZ');
   }
 
@@ -293,14 +315,15 @@ function stelle(sz, d) {
   let p = null;
   const roll = new Map();
   for (const t of sz.rollen) {
-    const anfang = mitte(t) * sz.S + rest;
+    const [a0, b1] = fenster(t);
+    const anfang = a0 * sz.S + rest;
     if (p !== null || d < anfang) { roll.set(t, 0); continue; }
-    if (d <= anfang + t.r) {
-      p = mitte(t);
-      roll.set(t, d - anfang);
+    if (d <= anfang + t.W) {
+      p = a0 + ((d - anfang) / t.W) * (b1 - a0);
+      roll.set(t, Math.min(t.r, d - anfang));
     } else {
       roll.set(t, t.r);
-      rest += t.r;
+      rest += t.z;
     }
   }
   if (p === null) p = (d - rest) / sz.S;
