@@ -899,3 +899,12 @@ html.kn-kurz .kn-tafel.kn-hero__titel { max-height: none; }
   html.kn-fahrt.kn-kurz .kn-hero .kn-hero__sonne { display: inline; }
   html.kn-kurz .kn-buehne .kn-sonne { display: none; }
 }
+/* The foot of the short version stands on the right edge, under the request
+   of the head, not in the frame of the page. */
+html.kn-kurz .kn-fuss .kn-rahmen { max-width: none; }
+html.kn-kurz .kn-fuss__reihe, html.kn-kurz .kn-fuss__links { justify-content: flex-end; }
+/* On a phone in one line under the tractor, in the middle. */
+@media (max-width: 599px) {
+  html.kn-kurz .kn-fuss__reihe, html.kn-kurz .kn-fuss__links { justify-content: center; }
+  html.kn-kurz .kn-fuss__links { gap: var(--s-4) var(--s-12); font-size: 0.75rem; }
+}
