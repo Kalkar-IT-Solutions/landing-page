@@ -656,8 +656,8 @@ html.kn-fahrt .kn-tafel--schild::after {
 html.kn-fahrt .kn-tafel--halt { height: calc(var(--kn-tafel-unten) - var(--kn-oben)); }
 
 /* Rolling: a board with data-kn-rolle whose content is taller than the
-   board. scroll.js lengthens the scene by the overhang, holds p in the
-   middle of the board's time and moves the content up 1 to 1 with the
+   board. scroll.js lengthens the scene by the overhang, holds p at a
+   tenth of the board's time and moves the content up 1 to 1 with the
    scroll (--kn-rollpx). */
 html.kn-fahrt .kn-tafel[data-kn-rolle] > .kn-tafel__inhalt { translate: 0 calc(-1 * var(--kn-rollpx, 0px)); }
 

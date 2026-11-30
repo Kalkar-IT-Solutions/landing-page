@@ -301,7 +301,7 @@ texte:
     schritte:
       - { wort: Zuhören, text: "Sie erzählen, was nicht läuft oder was Sie vorhaben. Per Nachricht, per E-Mail oder bei Ihnen am Küchentisch." }
       - { wort: Preis nennen, text: "Bevor ich anfange, sage ich, was es kostet. Erst wenn Sie einverstanden sind, geht es los." }
-      - { wort: Machen, text: "Ich richte ein, behebe den Fehler oder baue. Mit Ihren Geräten und in Ihrem Tempo. Ihre Passwörter bleiben bei Ihnen." }
+      - { wort: Umsetzen, text: "Ich richte ein, behebe den Fehler oder baue. Mit Ihren Geräten und in Ihrem Tempo. Ihre Passwörter bleiben bei Ihnen." }
       - { wort: Erklären, text: "Am Ende zeige ich, was ich getan habe und wie Sie es selbst bedienen. Die Rechnung kommt per E-Mail oder auf Papier." }
     danach: "Und danach? Wenn Sie mögen, bleibe ich Ihr Ansprechpartner. [Zum Haus-IT-Abo](#abo)"
   mensch:
