@@ -38,11 +38,9 @@
 
   /* The ride on the screen, from its top edge. Below --kn-sicher the
      tractor drives and no board ever stands; boards live between --kn-oben
-     and --kn-tafel-unten (the sky). At the goal the folded-out foot adds
-     its height (--kn-fuss-h, measured by main.js) to --kn-oben. */
+     and --kn-tafel-unten (the sky). */
   --kn-horizont: 62svh;
   --kn-sicher: 75svh;
-  --kn-fuss-h: 0px;
   --kn-oben: calc(var(--kn-kopf-h) + 12px + env(safe-area-inset-top));
   --kn-tafel-unten: calc(var(--kn-sicher) - 12px);
 
@@ -85,14 +83,6 @@
     --kn-oben: calc(var(--kn-kopf-h) + 24px + env(safe-area-inset-top));
     --kn-tafel-unten: calc(var(--kn-sicher) - 16px);
   }
-}
-/* Only the last scene gives way to the foot: boards of every other scene
-   keep their height, so their overhang and the length of the page do not
-   change when the foot folds out (scroll.js would measure anew and move
-   the goal away). */
-html.kn-am-ziel #inhalt > .kn-szene:last-child { --kn-oben: calc(var(--kn-kopf-h) + var(--kn-fuss-h) + 12px + env(safe-area-inset-top)); }
-@media (min-width: 840px) {
-  html.kn-am-ziel #inhalt > .kn-szene:last-child { --kn-oben: calc(var(--kn-kopf-h) + var(--kn-fuss-h) + 24px + env(safe-area-inset-top)); }
 }
 
 /* Grounds. A scene, or any element inside it, takes one of them. In the
@@ -242,24 +232,24 @@ html.kn-nachtmodus .kn-kopf { color-scheme: dark; }
 }
 @media (max-width: 479px) { .kn-bogen { display: none; } }
 
-/* The foot. Reading version: at the end of the page. Ride: a band under
-   the head line that folds out at the goal (html.kn-am-ziel). Hidden by
-   transform only, never display or visibility: the contact dialog stands
-   in it, and focus inside it scrolls the ride to the end (main.js). */
+/* The foot: at the end of the page in both versions. In the ride it comes
+   up after the goal like the end of any page, with one more row: the ride
+   is over, the page without it, and (by the visitor's own wish) straight
+   to that page next time (main.js). */
 .kn-fuss { position: relative; z-index: 1; background: var(--sunken); color: var(--text-muted); font-size: var(--kn-t-klein); padding-block: var(--s-32) calc(var(--s-32) + env(safe-area-inset-bottom)); }
 .kn-fuss__reihe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-16) var(--s-32); }
 .kn-fuss__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8) var(--s-24); }
 .kn-fuss a { text-underline-offset: 0.2em; }
 .kn-fuss a:hover { color: var(--text); }
 .kn-fuss__dialog .hz-button { min-height: 44px; }
-html.kn-fahrt .kn-fuss {
-  position: fixed; left: 0; right: 0; top: calc(var(--kn-kopf-h) + env(safe-area-inset-top)); z-index: 19;
-  padding-block: var(--s-12);
-  border-bottom: 1px solid var(--line);
-  transform: translateY(calc(-100% - var(--kn-kopf-h) - env(safe-area-inset-top)));
-  transition: transform var(--motion-slow) var(--ease-standard);
+html.kn-fahrt .kn-fuss { z-index: 3; }
+.kn-fuss__ziel { display: none; }
+html.kn-fahrt .kn-fuss__ziel {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-12) var(--s-16);
+  padding-bottom: var(--s-24); margin-bottom: var(--s-24); border-bottom: 1px solid var(--line);
 }
-html.kn-fahrt.kn-am-ziel .kn-fuss { transform: none; }
+.kn-fuss__ziel-text { flex: 1 1 18rem; color: var(--text); font: 300 var(--kn-t-gross)/1.2 var(--font-serif); }
+.kn-fuss__ziel-text small { display: block; margin-top: var(--s-4); color: var(--text-muted); font: 400 var(--kn-t-klein)/1.45 var(--font-sans); }
 /* The switch that stops everything that moves. */
 .kn-schalter {
   min-height: 44px; padding: 0 var(--s-16);

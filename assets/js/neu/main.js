@@ -79,8 +79,11 @@ function setzeBewegung() {
   const still = ruhe();
   wurzel.classList.toggle('kn-ruhe', still);
   setzeRuhe(still);
+  // The switch says what it does: stop the motion, or (motion stopped by
+  // the visitor) start the ride again. Its first words are kept.
   for (const knopf of document.querySelectorAll('[data-kn-ruhe]')) {
-    knopf.setAttribute('aria-pressed', String(vonHand));
+    if (!knopf.dataset.knAnhalten) knopf.dataset.knAnhalten = knopf.textContent;
+    knopf.textContent = vonHand && knopf.dataset.knWieder ? knopf.dataset.knWieder : knopf.dataset.knAnhalten;
     knopf.disabled = mqRuhe.matches && !vonHand;
   }
   melde('bewegung', { an: !still });
@@ -95,6 +98,19 @@ for (const knopf of document.querySelectorAll('[data-kn-ruhe]')) {
   });
 }
 mqRuhe.addEventListener('change', setzeBewegung);
+
+// At the end of the ride (the foot): on to the start page of the site.
+// Only if the visitor asks for it ("next time straight to the page") the
+// browser keeps a note (kn-fahrt-aus, nothing goes to the server); the
+// head script of /neu/ then sends the visitor on to the page at once,
+// /neu/?fahrt brings the ride back and takes the note away.
+const FAHRT_AUS = 'kn-fahrt-aus';
+for (const knopf of document.querySelectorAll('[data-kn-direkt]')) {
+  knopf.addEventListener('click', () => {
+    try { window.localStorage.setItem(FAHRT_AUS, '1'); } catch (e) { /* private mode */ }
+    window.location.href = knopf.dataset.knDirekt;
+  });
+}
 
 // ---- What scenes share ----
 
@@ -195,14 +211,6 @@ function richteKopf() {
   });
 }
 
-// The height of the foot, for --kn-oben at the goal.
-function richteFuss() {
-  const fuss = document.querySelector('.kn-fuss');
-  if (!fuss) return;
-  const miss = () => wurzel.style.setProperty('--kn-fuss-h', `${Math.round(fuss.offsetHeight)}px`);
-  miss();
-  if ('ResizeObserver' in window) new ResizeObserver(miss).observe(fuss);
-}
 
 // ---- Jumps and focus in the ride ----
 
@@ -252,8 +260,7 @@ function richteSpruenge() {
 }
 
 // Focus in a board that does not show scrolls the ride to where it shows
-// (in a rolling board so that the element stands in its middle). Focus in
-// the folded-in foot scrolls to the end.
+// (in a rolling board so that the element stands in its middle).
 let springend = false;
 function richteFokus() {
   document.addEventListener('focusin', (e) => {
@@ -263,14 +270,7 @@ function richteFokus() {
     // The contact dialog stands in the foot but is modal: focus in it must
     // not move the ride behind it.
     if (el.closest('dialog')) return;
-    if (el.closest('.kn-fuss')) {
-      if (!wurzel.classList.contains('kn-am-ziel')) {
-        const z = lies();
-        const letzte = z.szenen[z.szenen.length - 1];
-        if (letzte) springe(letzte.id, { p: 1 });
-      }
-      return;
-    }
+    if (el.closest('.kn-fuss')) return;
     const tafel = el.closest('.kn-tafel');
     const heim = el.closest('[data-kn-szene]');
     if (!tafel || !heim) return;
@@ -352,7 +352,6 @@ richteEinblenden();
 richteZeigen();
 richteDialog();
 richteKopf();
-richteFuss();
 richteSpruenge();
 richteFokus();
 starteModule();

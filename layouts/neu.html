@@ -123,10 +123,12 @@
   <link rel="preload" as="font" type="font/woff2" href="{{ printf "fonts/%s" . | relURL }}" crossorigin>
   {{- end }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-  {{- /* Before the first paint: kn-js, and kn-fahrt where the ride can run.
+  {{- /* Before the first paint: on to the start page if the visitor asked for
+       that at the end of an earlier ride (kn-fahrt-aus; ?fahrt takes it back);
+       kn-js, and kn-fahrt where the ride can run.
          Should main.js not come up (kn-bereit) within 4 s after load, the
          page falls back to the reading version. */}}
-  <script>(function(w,d){var c=d.documentElement.classList,r=false;c.add('kn-js');try{r=w.localStorage.getItem('kn-ruhe')==='1'}catch(e){}try{var n=w.navigator.connection,s=w.HTMLScriptElement;if(!r&&!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!(n&&n.saveData)&&'WebGL2RenderingContext' in w&&'IntersectionObserver' in w&&w.CSS&&CSS.supports('position','sticky')&&CSS.supports('color','light-dark(#000,#fff)')&&s&&s.supports&&s.supports('importmap')){c.add('kn-fahrt');w.addEventListener('load',function(){w.setTimeout(function(){if(!c.contains('kn-bereit'))c.remove('kn-fahrt')},4000)})}}catch(e){}})(window,document);</script>
+  <script>(function(w,d){try{var q=/[?&]fahrt\b/.test(w.location.search);if(q)w.localStorage.removeItem('kn-fahrt-aus');else if(w.localStorage.getItem('kn-fahrt-aus')==='1'){w.location.replace('{{ "/" | relURL }}');return}}catch(e){}var c=d.documentElement.classList,r=false;c.add('kn-js');try{r=w.localStorage.getItem('kn-ruhe')==='1'}catch(e){}try{var n=w.navigator.connection,s=w.HTMLScriptElement;if(!r&&!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!(n&&n.saveData)&&'WebGL2RenderingContext' in w&&'IntersectionObserver' in w&&w.CSS&&CSS.supports('position','sticky')&&CSS.supports('color','light-dark(#000,#fff)')&&s&&s.supports&&s.supports('importmap')){c.add('kn-fahrt');w.addEventListener('load',function(){w.setTimeout(function(){if(!c.contains('kn-bereit'))c.remove('kn-fahrt')},4000)})}}catch(e){}})(window,document);</script>
   {{- if isset $imports "kn/main" }}
   {{- /* Written as a whole: the template engine would escape the quotes
          inside a script type it does not know. jsonify escapes "<". */}}
@@ -194,6 +196,13 @@
        at the goal (html.kn-am-ziel), hidden by transform only: the contact
        dialog for every request button of the page stands in it, once. */}}
 <footer class="kn-fuss" data-kn-flaeche="dunkel">
+  {{- with $g.ziel }}
+  <div class="kn-rahmen kn-fuss__ziel">
+    <p class="kn-fuss__ziel-text">{{ .text }}{{ with .hinweis }}<small>{{ . }}</small>{{ end }}</p>
+    <a class="kn-knopf" href="{{ "/" | relURL }}">{{ .lesen }}</a>
+    <button type="button" class="kn-schalter" data-kn-direkt="{{ "/" | relURL }}">{{ .direkt }}</button>
+  </div>
+  {{- end }}
   <div class="kn-rahmen kn-fuss__reihe">
     <p class="kn-fuss__absender"><span class="kn-zeichen" aria-hidden="true">&gt;</span> {{ site.Title }} · {{ $g.fuss_absender }}</p>
     <ul class="kn-fuss__links">
@@ -202,7 +211,7 @@
       {{- range $links }}
       <li><a href="{{ .url }}">{{ .name }}</a></li>
       {{- end }}
-      <li class="kn-fuss__ruhe"><button type="button" class="kn-schalter" data-kn-ruhe aria-pressed="false">{{ $g.schalter }}</button></li>
+      <li class="kn-fuss__ruhe"><button type="button" class="kn-schalter" data-kn-ruhe data-kn-wieder="{{ $g.schalter_wieder }}">{{ $g.schalter }}</button></li>
     </ul>
     <div class="kn-fuss__dialog">
       {{- /* The words of the start page's form, but its answer in the first
