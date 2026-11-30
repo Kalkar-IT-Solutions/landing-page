@@ -80,8 +80,14 @@ texte:
       Die Seite erzählt eine Fahrt mit dem Traktor auf dem Deich am Niederrhein,
       vom Morgen in die Nacht. Unterwegs wird aus dem Oldtimer ein moderner
       Traktor. Schilder, Zeitung und Anzeigen am Weg stehen hier als Text.
-    schild_bild: "Am Weg: Disketten und ein graues Fenster mit Fehlermeldung."
-    schild: Fehler, OK, wieder Fehler? Das muss nicht so bleiben.
+    schild_bild: "Am Weg liegen Disketten, am Himmel gehen Fehlermeldungen auf:"
+    fehler:
+      fenster:
+        - { titel: Drucker, text: Der Drucker ist nicht bereit. Erneut versuchen? }
+        - { titel: Netzwerk, text: WLAN verbunden. Kein Internet. }
+        - { titel: Kennwort, text: Ihr Kennwort ist abgelaufen. Das neue darf keins der letzten zwölf sein. }
+        - { titel: Datensicherung, text: "Letzte Sicherung: nie." }
+      antwort: Fehler, OK, wieder Fehler? Das muss nicht so bleiben.
     plakat:
       titel: Ich komme vorbei.
       text: >-

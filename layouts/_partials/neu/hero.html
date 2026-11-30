@@ -12,7 +12,8 @@
     Titel           writing straight on the morning sky, the one h1 of the
                     page, right of the sun and the tractor, its lower edge
                     just above the horizon (p 0 to 0.36)
-    Altlast         a wooden sign over the program window (anchor hero-fenster)
+    Fehler          grey error windows pop up one after another in the sky,
+                    then the answer of today on top (texte.hero.fehler)
     Vorstellung     a poster on two posts that comes in from the right
                     (anchor hero-plakat), with the app icon of Kalkar IT
 
@@ -54,12 +55,27 @@
     </div>
   </div>
 </div>
-<div class="kn-tafel kn-tafel--schild kn-anker kn-hero__schild" data-kn-anker="hero-fenster"
-  data-kn-von="0.36" data-kn-bis="0.62" data-kn-von-m="0.42" data-kn-bis-m="0.62" style="--kn-ax-fest: 54%; --kn-ay-fest: 60svh">
-  <div class="kn-tafel__inhalt"><p>{{ with $t.schild_bild }}<span class="kn-nur-vorlesen">{{ . }} </span>{{ end }}{{ $t.schild }}</p></div>
+{{- /* The errors of every day: grey windows of the nineties pop up one
+       after another in the sky while the tractor passes the relics, then
+       the answer of today on top. --kn-tp of the board (scroll.js) opens
+       them; in the reading version they stand one below the other. */ -}}
+{{- $fehler := $t.fehler.fenster | default slice }}
+<div class="kn-tafel kn-tafel--fehler kn-hero__fehler" data-kn-platz="links"
+  data-kn-von="0.36" data-kn-bis="0.60" data-kn-von-m="0.40" data-kn-bis-m="0.62" style="--n: {{ add (len $fehler) 1 }}">
+  <div class="kn-tafel__inhalt">
+    {{- with $t.schild_bild }}<p class="kn-nur-vorlesen">{{ . }}</p>{{ end }}
+    {{- range $i, $f := $fehler }}
+    <div class="kn-fehler__fenster" style="--i: {{ $i }}">
+      <p class="kn-fehler__kopf">{{ $f.titel }}</p>
+      <p class="kn-fehler__text"><span class="kn-fehler__zeichen" aria-hidden="true">×</span>{{ $f.text }}</p>
+      <p class="kn-station__ok" aria-hidden="true"><span>OK</span></p>
+    </div>
+    {{- end }}
+    <p class="kn-fehler__antwort" style="--i: {{ len $fehler }}">{{ $t.fehler.antwort }}</p>
+  </div>
 </div>
 <article class="kn-tafel kn-tafel--plakat kn-anker kn-hero__plakat" data-kn-anker="hero-plakat" aria-labelledby="kn-hero-plakat-titel"
-  data-kn-von="0.55" data-kn-bis="0.96" data-kn-von-m="0.64" data-kn-bis-m="0.96" style="--kn-ax-fest: 80%; --kn-ay-fest: 58svh">
+  data-kn-von="0.60" data-kn-bis="0.96" data-kn-von-m="0.64" data-kn-bis-m="0.96" style="--kn-ax-fest: 80%; --kn-ay-fest: 58svh">
   <div class="kn-tafel__inhalt">
     <div class="kn-hero__plakat-kopf">
       <span class="kn-hero__icon" aria-hidden="true">{{ partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) }}</span>
