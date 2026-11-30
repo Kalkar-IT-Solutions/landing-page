@@ -45,6 +45,14 @@ const NACH = [
   '#D5D9CC', // 39 fern: smoke, far roofs
   '#000000', // 40 aus: the open end of a light cone (added, so it adds nothing)
   '#D9A57F', // 41 haut: faces and hands of the people (leute.js)
+  // 42 to 48: the town hall in the colours of the Kalkar Kompakt icon (rathaus.js).
+  '#62646C', // 42 dachHell
+  '#A7523C', // 43 ziegelDunkel
+  '#CC6B4E', // 44 turm
+  '#E08A68', // 45 turmHell
+  '#6E707A', // 46 spitzeHell
+  '#2E2A28', // 47 fenster
+  '#D9473A', // 48 wappen
 ];
 
 function mische(a, b, k) {
@@ -65,6 +73,7 @@ export const F = {
   landbote: 22, gemarkung: 23, streuwerk: 24, boden0: 25,
   holzDunkel: 32, felge: 33, druck: 34, schirm: 35, schirmLicht: 36, retroDunkel: 37,
   retroHell: 38, fern: 39, aus: 40, haut: 41,
+  dachHell: 42, ziegelDunkel: 43, turm: 44, turmHell: 45, spitzeHell: 46, fenster: 47, wappen: 48,
 };
 
 // First index of the project colours and of the parcel grounds.

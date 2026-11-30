@@ -10,6 +10,7 @@ import { PLAN, FLUR } from 'kn/szene/plan';
 import { F } from 'kn/szene/palette';
 import { Sammler, zufall } from 'kn/szene/geo';
 import { SILHOUETTEN } from 'kn/szene/silhouetten';
+import { RATHAUS_FARBIG } from 'kn/szene/rathaus';
 
 const SPALTEN = 72;   // fields along x, 10 m each
 const REIHEN = 22;    // fields along z, 15 m each
@@ -103,7 +104,12 @@ function ferne(s) {
   // The tower of the silhouette is 126 units high; here about 34 m.
   // Church and town hall of Kalkar in their brick, softened by the haze.
   s.umriss(kirche.umrisse, o.kirchturm[0], 0, o.kirchturm[1], 34 / 126, F.ziegel, 0.3);
-  s.umriss(SILHOUETTEN.rathaus.umrisse, o.rathaus[0], 0, o.rathaus[1], 15 / 66, F.kompakt, 0.3);
+  // The town hall in the colours of the Kalkar Kompakt icon: its layers in
+  // the icon's order, each a hand's breadth in front of the one before; the
+  // brick body carries the depth.
+  RATHAUS_FARBIG.forEach((schicht, i) => {
+    s.umriss(schicht.umrisse, o.rathaus[0], 0, o.rathaus[1] + i * 0.08, 15 / 66.7, F[schicht.farbe], schicht.farbe === 'ziegel' ? 0.3 : 0);
+  });
   s.umriss(kirche.umrisse, o.kirchturmFern[0], 0, o.kirchturmFern[1], 30 / 126, F.dach, 0.3, 0, true);
   const [pa, pb, pz] = o.pappeln;
   const pap = SILHOUETTEN.pappeln;
