@@ -44,6 +44,7 @@ const NACH = [
   '#F4F4EE', // 38 retroHell
   '#D5D9CC', // 39 fern: smoke, far roofs
   '#000000', // 40 aus: the open end of a light cone (added, so it adds nothing)
+  '#D9A57F', // 41 haut: faces and hands of the people (leute.js)
 ];
 
 function mische(a, b, k) {
@@ -63,7 +64,7 @@ export const F = {
   papier: 16, kern: 17, kompakt: 18, redaktion: 19, busclear: 20, panzergefecht: 21,
   landbote: 22, gemarkung: 23, streuwerk: 24, boden0: 25,
   holzDunkel: 32, felge: 33, druck: 34, schirm: 35, schirmLicht: 36, retroDunkel: 37,
-  retroHell: 38, fern: 39, aus: 40,
+  retroHell: 38, fern: 39, aus: 40, haut: 41,
 };
 
 // First index of the project colours and of the parcel grounds.

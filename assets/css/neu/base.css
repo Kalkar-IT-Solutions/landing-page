@@ -493,6 +493,24 @@ html.kn-fahrt.kn-nachtmodus .kn-bild, html:not(.kn-fahrt) [data-kn-himmel="nacht
 }
 .kn-tafel--schild > .kn-tafel__inhalt { padding: var(--s-16) var(--s-24); gap: var(--s-8); }
 
+/* Speech bubble of a person by the way (neu/blase.html): white, round,
+   a tail at the middle of its lower edge pointing down to the head. */
+.kn-tafel--blase {
+  --kn-tafel-b: 17rem; --kn-tafel-lesen: 32rem;
+  color-scheme: light;
+  background: #FFFFFF; color: var(--kn-tinte);
+  border: 2px solid var(--kn-tinte); border-radius: 22px;
+}
+.kn-tafel--blase::after {
+  content: ""; position: absolute; left: 50%; top: 100%; z-index: 0;
+  width: 18px; height: 18px; margin: -9px 0 0 -9px;
+  background: #FFFFFF; border: solid var(--kn-tinte); border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+.kn-tafel--blase > .kn-tafel__inhalt { padding: var(--s-12) var(--s-16); }
+.kn-tafel--blase p { font: 400 1.0625rem/1.4 var(--font-sans); }
+html.kn-fahrt .kn-tafel--blase { overflow: visible; margin-top: -16px; }
+
 /* Poster: paper, ink, one outline, two strips of tape on top. */
 .kn-tafel--plakat {
   --kn-tafel-b: 26rem; --kn-tafel-lesen: 40rem;

@@ -145,9 +145,9 @@ export const PLAN = {
   },
 
   // The relics by the way: kind and x, at the rear edge of the way; true:
-  // it carries a board (hero-fenster, zuhause-monitor) on a post behind it.
+  // it carries a board (zuhause-monitor) on a post behind it.
   altlasten: [
-    ['disketten', 9], ['programmfenster', 14, true], ['modem', 60], ['monitor', 64, true],
+    ['disketten', 9], ['programmfenster', 14], ['modem', 60], ['monitor', 64, true],
     ['liste', 172], ['disketten', 177], ['modem', 214], ['monitor', 276],
   ],
   altlastZ: -2.4,
@@ -163,7 +163,6 @@ export const PLAN = {
 // functions of the world for moving ones, rectangles { lo, ru }.
 PLAN.anker = {
   'traktor-dach': (welt) => (welt && welt.traktor ? welt.traktor.dach() : null),
-  'hero-fenster': [14, KRONE + PLAN.pfosten, PLAN.altlastZ - 0.45],
   'hero-plakat': [PLAN.orte.plakat, KRONE + PLAN.pfosten, PLAN.altlastZ],
   'einstiege-wegweiser': [PLAN.orte.wegweiser, KRONE + PLAN.pfosten, PLAN.altlastZ],
   'zuhause-monitor': [64, KRONE + PLAN.pfosten, PLAN.altlastZ - 0.45],

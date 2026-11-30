@@ -24,6 +24,7 @@ import * as THREE from 'three';
 import { KRONE, TRAKTOR } from 'kn/szene/plan';
 import { F } from 'kn/szene/palette';
 import { Sammler, lage, setzen, anteil } from 'kn/szene/geo';
+import { bauer, bauerImFenster } from 'kn/szene/leute';
 
 const R0 = 0.76;      // rear wheel, old
 const R1 = 0.92;      // rear wheel, wide
@@ -79,7 +80,7 @@ export function baueTraktor(welt) {
   const display = mat.gruppe('display', true);
   const rundum = mat.gruppe('rundum', true);
 
-  // ---- The body: frame, engine, bonnet, seat, steering, axles ----
+  // ---- The body: frame, engine, bonnet, seat, steering, axles, farmer ----
   const koerper = T.teil([0, 0, 0]);
   s.alsTeil(koerper, () => {
     s.quader(1.12, 0.84, 0, 2.64, 0.24, 0.56, F.tinte);
@@ -101,6 +102,8 @@ export function baueTraktor(welt) {
     s.quader(-0.5, 0.55, 0, 0.5, 0.18, 0.4, F.tinte);
     s.zylinder(0, R0, 0, 0.13, 1.25, 10, F.tinte, 0, 'z');
     s.quader(VX, V0 - 0.06, 0, 0.16, 0.14, 1.0, F.tinte);
+    // The farmer at the wheel, from the old-timer to the cab.
+    bauer(s);
   });
 
   // ---- Wheels: tyre, rim with spokes (near side), the disc ----
@@ -166,6 +169,7 @@ export function baueTraktor(welt) {
     // The display by the front post, seen through the glass.
     s.tafel(0.42, 1.92, 0.78, 2.16, 0.63, F.tinte);
     s.tafel(0.45, 1.95, 0.75, 2.13, 0.635, F.schirm, display);
+    bauerImFenster(s, 0.625);
   });
   const auspuffAlt = T.teil([1.9, 1.72, 0.12]);
   s.alsTeil(auspuffAlt, () => {

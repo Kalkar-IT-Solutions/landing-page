@@ -206,8 +206,19 @@ singletons:
               - { name: leise, label: Kleine Zeile unter den Knöpfen, type: string }
               - { name: hinweis, label: Hinweis zum Scrollen, type: string }
               - { name: vorlesen, label: Einleitung zum Vorlesen, type: text, hint: Hört nur, wer sich die Seite vorlesen lässt. }
-              - { name: schild_bild, label: Beschreibung des Schilds zum Vorlesen, type: string }
-              - { name: schild, label: Schild am Weg, type: string }
+              - { name: schild_bild, label: Beschreibung der Fehlerfenster zum Vorlesen, type: string }
+              - name: fehler
+                label: Fehlerfenster
+                type: object
+                fields:
+                  - name: fenster
+                    label: Fenster
+                    type: list
+                    hint: Gehen beim Scrollen nacheinander auf; drei bis fünf passen.
+                    fields:
+                      - { name: titel, label: Titelleiste, type: string, required: true }
+                      - { name: text, label: Meldung, type: string, required: true }
+                  - { name: antwort, label: Antwort darüber, type: string }
               - name: plakat
                 label: Plakat
                 type: object
@@ -296,6 +307,7 @@ singletons:
             label: Heimnetz
             type: object
             fields:
+              - { name: blase, label: Sprechblase am Weg, type: string, hint: Was jemand am Wegesrand sagt; leer lassen für keine. }
               - { name: kopf, label: Kopfzeile der Zeitung, type: string }
               - { name: kennung, label: Kennung, type: string }
               - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
@@ -328,6 +340,7 @@ singletons:
             label: Betrieb und Hof
             type: object
             fields:
+              - { name: blase, label: Sprechblase am Weg, type: string, hint: Was jemand am Wegesrand sagt; leer lassen für keine. }
               - { name: display_bild, label: Beschreibung der Anzeige zum Vorlesen, type: string }
               - { name: display, label: Anzeige am Weg, type: string }
               - { name: kennung, label: Kennung, type: string }
@@ -352,6 +365,7 @@ singletons:
             label: Verein
             type: object
             fields:
+              - { name: blase, label: Sprechblase am Weg, type: string, hint: Was jemand am Wegesrand sagt; leer lassen für keine. }
               - { name: display_bild, label: Beschreibung der Anzeige zum Vorlesen, type: string }
               - { name: display, label: Anzeige am Weg, type: string }
               - { name: kennung, label: Kennung, type: string }

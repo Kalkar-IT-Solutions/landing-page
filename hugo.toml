@@ -47,3 +47,9 @@ disableKinds = ['taxonomy', 'term', 'section', 'rss']
     [[module.imports.mounts]]
       source = 'web/fonts'
       target = 'static/fonts'
+
+# The HTML minifier of Hugo (tdewolff) loses track of SVG after a nested
+# </svg> and drops the slash of every self-closing shape after it, so the
+# browser nests them and draws nothing but the first. CSS and JS stay minified.
+[minify]
+  disableHTML = true

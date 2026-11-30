@@ -89,7 +89,73 @@ html.kn-fahrt .kn-hero .kn-hero__hinweis { opacity: clamp(0, 1 - var(--p, 0) * 1
 
 /* ---- Wooden sign and poster ------------------------------------------------- */
 
-.kn-hero .kn-hero__schild p { font: 500 1.0625rem/1.45 var(--font-sans); }
+/* ---- Error windows -------------------------------------------------------- */
+
+/* The grey windows of the nineties (the look of .kn-station__kennen) and,
+   on top, the answer of today. In the ride they cascade down the sky and
+   open one after another by the clock, the answer last. In the reading version,
+   and with motion paused, they stand one below the other. */
+.kn-hero .kn-tafel--fehler { --kn-tafel-lesen: 36rem; }
+.kn-hero .kn-tafel--fehler > .kn-tafel__inhalt { padding: 0; gap: var(--s-12); }
+.kn-hero .kn-fehler__fenster {
+  color-scheme: light;
+  background: var(--kn-b-retro); color: var(--kn-tinte);
+  border: 2px solid; border-color: var(--kn-b-retro-hell) var(--kn-b-retro-dunkel) var(--kn-b-retro-dunkel) var(--kn-b-retro-hell);
+  outline: 1px solid var(--kn-tinte);
+  box-shadow: 6px 6px 0 rgb(27 28 25 / 0.22);
+  font: 400 1rem/1.45 var(--font-mono);
+}
+.kn-hero .kn-fehler__kopf {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-8);
+  padding: var(--s-4) var(--s-4) var(--s-4) var(--s-12);
+  background: var(--kn-b-tinte); color: var(--kn-papier);
+  font: 600 0.9375rem/1.2 var(--font-mono);
+}
+.kn-hero .kn-fehler__kopf::after {
+  content: "×" / ""; flex: none; display: grid; place-items: center; width: 22px; height: 22px;
+  background: var(--kn-b-retro); color: var(--kn-tinte);
+  border: 2px solid; border-color: var(--kn-b-retro-hell) var(--kn-b-retro-dunkel) var(--kn-b-retro-dunkel) var(--kn-b-retro-hell);
+  font: 600 0.875rem/1 var(--font-mono);
+}
+.kn-hero .kn-fehler__text { display: flex; gap: var(--s-12); align-items: flex-start; padding: var(--s-12) var(--s-16) 0; }
+.kn-hero .kn-fehler__zeichen {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: #C8442F; color: #FFFFFF; font: 700 1.125rem/1 var(--font-sans);
+}
+.kn-hero .kn-fehler__fenster .kn-station__ok { padding: var(--s-8) var(--s-16) var(--s-12); }
+.kn-hero .kn-fehler__antwort {
+  padding: var(--s-16) var(--s-24);
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: var(--r-16);
+  box-shadow: 0 12px 32px rgb(27 28 25 / 0.16);
+  font: 300 clamp(1.375rem, 1.1rem + 1vw, 1.875rem)/1.2 var(--font-serif); letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.kn-hero .kn-fehler__antwort::before { content: "> " / ""; font: 600 0.8em/1 var(--font-mono); color: var(--kn-weide-text); }
+
+html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-tafel--fehler { height: calc(var(--kn-tafel-unten) - var(--kn-oben)); overflow: visible; }
+html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-tafel--fehler > .kn-tafel__inhalt { position: absolute; inset: 0; display: block; }
+html.kn-fahrt:not(.kn-ruhe) .kn-hero :is(.kn-fehler__fenster, .kn-fehler__antwort) {
+  position: absolute;
+  width: min(27rem, 100% - var(--i) * 6%);
+  left: calc(var(--i) * 6%);
+  top: calc(var(--i) * min(4.25rem, 9svh));
+  opacity: 0;
+  transform-origin: 30% 20%;
+}
+/* They open by the clock, one every 0.6 s once the board stands, however
+   far one push of the wheel goes; leaving and coming back opens them anew. */
+html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-tafel--fehler[data-kn-an] :is(.kn-fehler__fenster, .kn-fehler__antwort) {
+  animation: kn-fehler-auf 180ms var(--ease-settle, ease-out) calc(0.15s + var(--i) * 0.6s) both;
+}
+@keyframes kn-fehler-auf { from { opacity: 0; scale: 0.92; } to { opacity: 1; scale: 1; } }
+/* The answer stands over the windows, lower and a little wider. */
+html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-fehler__antwort { width: min(28rem, 100%); left: auto; right: 0; top: auto; bottom: 0; }
+@media (max-width: 839px) {
+  html.kn-fahrt:not(.kn-ruhe) .kn-hero :is(.kn-fehler__fenster, .kn-fehler__antwort) { width: calc(100% - 3 * 6%); top: calc(var(--i) * min(5.25rem, 10svh)); }
+  html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-fehler__antwort { width: 100%; top: auto; }
+  .kn-hero .kn-fehler__fenster { font-size: 0.9375rem; }
+}
 
 .kn-hero .kn-hero__plakat-kopf { display: flex; align-items: center; gap: var(--s-16); }
 .kn-hero .kn-hero__icon { flex: none; display: block; width: 56px; height: 56px; }

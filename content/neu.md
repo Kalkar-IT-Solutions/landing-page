@@ -26,19 +26,22 @@ preise: true
 #   halt     the stop: from and to as progress of the scene, if it has one
 #   kopf     its label in the head line, if it has one
 szenen:
-  - { id: hero,      wort: Start,     flaeche: offen,    himmel: morgen,     tag: [0.00, 0.06], strecke: [160, 120] }
+  - { id: hero,      wort: Start,     flaeche: offen,    himmel: morgen,     tag: [0.00, 0.06], strecke: [240, 200] }
   - { id: einstiege, wort: Einstiege, flaeche: hell,     himmel: morgen,     tag: [0.06, 0.10], strecke: [140, 110], halt: [0.30, 0.78] }
-  - { id: zuhause,   wort: Zuhause,   flaeche: hell,     himmel: morgen,     tag: [0.10, 0.18], strecke: [300, 230], halt: [0.22, 1.00], kopf: Zuhause }
+  - { id: zuhause,   wort: Zuhause,   flaeche: hell,     himmel: morgen,     tag: [0.10, 0.18], strecke: [400, 300], halt: [0.22, 1.00], kopf: Zuhause }
   - { id: abo,       wort: Abo,       flaeche: dunkel,   himmel: mittag,     tag: [0.18, 0.26], strecke: [260, 210], halt: [0.00, 0.86], kopf: Abo }
-  - { id: heimnetz,  wort: Heimnetz,  flaeche: hell,     himmel: mittag,     tag: [0.26, 0.34], strecke: [200, 150] }
-  - { id: betrieb,   wort: Betrieb,   flaeche: hell,     himmel: mittag,     tag: [0.34, 0.44], strecke: [320, 250], halt: [0.22, 0.90], kopf: Betrieb und Hof }
-  - { id: verein,    wort: Verein,    flaeche: dunkel,   himmel: nachmittag, tag: [0.44, 0.54], strecke: [300, 240], halt: [0.22, 0.90], kopf: Verein }
-  - { id: netz,      wort: Netz,      flaeche: hell,     himmel: nachmittag, tag: [0.54, 0.62], strecke: [300, 230] }
-  - { id: werkstatt, wort: Werkstatt, flaeche: vertieft, himmel: nachmittag, tag: [0.62, 0.70], strecke: [240, 180] }
-  - { id: flur,      wort: Flur,      flaeche: dunkel,   himmel: abend,      tag: [0.70, 0.78], strecke: [420, 320], halt: [0.20, 0.90], kopf: Projekte }
-  - { id: weg,       wort: Weg,       flaeche: hell,     himmel: abend,      tag: [0.78, 0.86], strecke: [260, 200] }
+  - { id: heimnetz,  wort: Heimnetz,  flaeche: hell,     himmel: mittag,     tag: [0.26, 0.34], strecke: [300, 230] }
+  - { id: betrieb,   wort: Betrieb,   flaeche: hell,     himmel: mittag,     tag: [0.34, 0.44], strecke: [420, 330], halt: [0.22, 0.90], kopf: Betrieb und Hof }
+  - { id: verein,    wort: Verein,    flaeche: dunkel,   himmel: nachmittag, tag: [0.44, 0.54], strecke: [400, 320], halt: [0.22, 0.90], kopf: Verein }
+  - { id: netz,      wort: Netz,      flaeche: hell,     himmel: nachmittag, tag: [0.54, 0.62], strecke: [420, 320] }
+  - { id: werkstatt, wort: Werkstatt, flaeche: vertieft, himmel: nachmittag, tag: [0.62, 0.78], strecke: [300, 230] }
+  # The field of the projects is out until there are real references; to
+  # bring it back, put this line in again and give werkstatt tag [0.62, 0.70],
+  # strecke [240, 180]:
+  # - { id: flur,      wort: Flur,      flaeche: dunkel,   himmel: abend,      tag: [0.70, 0.78], strecke: [420, 320], halt: [0.20, 0.90], kopf: Projekte }
+  - { id: weg,       wort: Weg,       flaeche: hell,     himmel: abend,      tag: [0.78, 0.86], strecke: [380, 290] }
   - { id: mensch,    wort: Mensch,    flaeche: weiss,    himmel: abend,      tag: [0.86, 0.94], strecke: [240, 190], halt: [0.25, 0.88] }
-  - { id: fragen,    wort: Fragen,    flaeche: dunkel,   himmel: nacht,      tag: [0.94, 0.98], strecke: [300, 240], halt: [0.18, 1.00], kopf: Fragen }
+  - { id: fragen,    wort: Fragen,    flaeche: dunkel,   himmel: nacht,      tag: [0.94, 0.98], strecke: [400, 320], halt: [0.18, 1.00], kopf: Fragen }
   - { id: nacht,     wort: Nacht,     flaeche: nacht,    himmel: nacht,      tag: [0.98, 1.00], strecke: [180, 150], halt: [0.00, 1.00] }
 
 # Every word of the page, by scene (texte.<id>, handed to its partial as .t)
@@ -77,8 +80,14 @@ texte:
       Die Seite erzählt eine Fahrt mit dem Traktor auf dem Deich am Niederrhein,
       vom Morgen in die Nacht. Unterwegs wird aus dem Oldtimer ein moderner
       Traktor. Schilder, Zeitung und Anzeigen am Weg stehen hier als Text.
-    schild_bild: "Am Weg: Disketten und ein graues Fenster mit Fehlermeldung."
-    schild: Fehler, OK, wieder Fehler? Das muss nicht so bleiben.
+    schild_bild: "Am Weg liegen Disketten, am Himmel gehen Fehlermeldungen auf:"
+    fehler:
+      fenster:
+        - { titel: Drucker, text: Der Drucker ist nicht bereit. Erneut versuchen? }
+        - { titel: Netzwerk, text: WLAN verbunden. Kein Internet. }
+        - { titel: Kennwort, text: Ihr Kennwort ist abgelaufen. Das neue darf keins der letzten zwölf sein. }
+        - { titel: Datensicherung, text: "Letzte Sicherung: nie." }
+      antwort: Fehler, OK, wieder Fehler? Das muss nicht so bleiben.
     plakat:
       titel: Ich komme vorbei.
       text: >-
@@ -164,6 +173,7 @@ texte:
       Bausteine nehmen Sie dazu oder wählen sie wieder ab. Kinder können das
       Abo auch für ihre Eltern abschließen.
   heimnetz:
+    blase: Ist unser Router eigentlich sicher?
     kopf: Neu in Kalkar
     kennung: Schon da
     titel: ["Heimnetz sicher in 30 Minuten.", "Zehn Handgriffe zum Abhaken."]
@@ -180,6 +190,7 @@ texte:
         Blick, im Browser auf jedem Gerät, ohne Konto. Kein Angebot der Stadt Kalkar.
       link: { text: Kalkar Kompakt ansehen, ziel: "kompakt/" }
   betrieb:
+    blase: Im Hofladen soll man auch mit Karte zahlen können.
     display_bild: "Am Weg: eine alte Webseite mit Besucherzähler und Baustellenschild."
     display: Besucherzähler war gestern. Heute zeigt die Hofladen-Seite, wann geöffnet ist.
     kennung: Betrieb und Hof
@@ -205,6 +216,7 @@ texte:
       schon ausprobieren. [Mehr zu Redaktion](/redaktion-webseiten/)
     knopf: { text: Über Ihre Seite sprechen, nachricht: "Ich möchte über eine Webseite für meinen Betrieb sprechen. " }
   verein:
+    blase: Wer pflegt eigentlich unsere Webseite?
     display_bild: "Am Weg: eine Mitgliederliste im grauen Fenster und ein Stapel Disketten."
     display: Mitgliederliste auf Diskette? Heute stehen die Termine für alle online.
     kennung: Verein
@@ -244,7 +256,7 @@ texte:
       - { name: "Netz für Hof, Halle und Vereinsheim", text: "Richtfunk und Access Points über größere Strecken, Angebot nach Besichtigung.", preis: hofnetz }
     zeile_kennung: Für Elektrobetriebe
     zeile: Sie verlegen, ich programmiere. Das ETS-Projekt gehört am Ende Ihnen und Ihrem Kunden.
-    hinweis: "Für KNX baue ich ein eigenes Werkzeug. Busclear zeigt, was auf dem Bus passiert. [Zu den Projekten](#flur)"
+    hinweis: "Für KNX baue ich ein eigenes Werkzeug. Busclear zeigt, was auf dem Bus passiert. [Zu busclear.de](https://busclear.de)"
     knopf: { text: Beratung anfragen, nachricht: "Ich möchte eine Beratung zu Netz oder Smart Home anfragen. " }
   werkstatt:
     kennung: Werkstatt
