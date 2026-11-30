@@ -1,7 +1,7 @@
 // The goal: night falls, and at the foot of the dyke stands the phone
 // like a barn door in the field, its screen lit (handytor.js). The
 // tractor rolls out to the left of it, lights on. What stands on the
-// screen is HTML (anchor tor-schirm): the real app icons, the questions,
+// screen is HTML (anchor tor-schirm): the questions,
 // the form.
 
 import { registriere } from 'kn/szene/buehne';
