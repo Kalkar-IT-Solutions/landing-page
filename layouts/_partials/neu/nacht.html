@@ -42,6 +42,10 @@
     <p class="kn-kennung">{{ $t.kennung }}</p>
     {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-nacht-titel") }}
     <p class="kn-text">{{ $t.text }}</p>
+    {{- /* On a phone in the ride a button opens the contact dialog instead:
+           a field in the rolling board would be scrolled away by the
+           keyboard (the scroll is the ride). nacht.css switches. */}}
+    <div class="kn-nacht__knopf">{{ partial "neu/anfrage.html" (dict "text" .g.anfrage) }}</div>
     <div class="kn-nacht__formular">
       {{ partial "kontakt-form.html" (dict "form" (merge site.Home.Params.form (dict "ok" .g.form_ok)) "id" "kn-tor" "page" .seite.RelPermalink "notes" true) }}
     </div>
