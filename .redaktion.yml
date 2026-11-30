@@ -4,47 +4,6 @@
 timezone: Europe/Berlin
 
 singletons:
-  - name: start
-    label: Startseite
-    icon: home
-    file: content/_index.md
-    fields:
-      - { name: title, label: Titel der Seite, type: string, required: true }
-      - { name: description, label: Beschreibung für Suchmaschinen, type: text }
-      - name: aufbau
-        label: Im Aufbau
-        type: boolean
-        hint: Zeigt nur den oberen Bereich; die Abschnitte darunter bleiben verborgen.
-      - name: hero
-        label: Kopf während des Aufbaus
-        type: object
-        fields:
-          - { name: kennung, label: Kennung, type: string }
-          - { name: title, label: Überschrift, type: string, required: true }
-          - { name: text, label: Text, type: text, hint: Markdown erlaubt, etwa Links. }
-          - { name: button, label: Knopf zum Kontaktformular, type: string, hint: Öffnet das Kontaktformular in einem Fenster. Leer lassen für keinen Knopf. }
-      - name: heroFull
-        label: Kopf der fertigen Seite
-        type: object
-        fields:
-          - { name: kennung, label: Kennung, type: string }
-          - { name: title, label: Überschrift, type: string, required: true }
-          - { name: text, label: Text, type: text }
-      - name: sections
-        label: Abschnitte
-        type: list
-        fields:
-          - { name: id, label: Anker, type: string, required: true, hint: "Kleinbuchstaben, für Links wie #kontakt" }
-          - { name: kennung, label: Kennung, type: string }
-          - { name: title, label: Überschrift, type: string, required: true }
-          - { name: text, label: Text, type: text }
-          - name: facts
-            label: Fakten
-            type: list
-            fields:
-              - { name: term, label: Begriff, type: string, required: true }
-              - { name: value, label: Wert, type: string, required: true }
-
   - name: kompakt
     label: Kalkar Kompakt
     icon: info
@@ -147,15 +106,15 @@ singletons:
           - { name: rate, label: Meldung bei zu vielen Anfragen, type: string }
           - { name: offline, label: Meldung ohne Verbindung, type: string }
 
-  # The new landing page at /neu/ (layouts/neu.html). Only the words under
+  # The start page (content/_index.md, layouts/neu.html). Only the words under
   # "texte" can be edited; the table "szenen" (order, times of day, scroll
   # ways) is layout and stays with the developer, as do the keys that tie a
   # line to the drawing or to data/preise.yaml (wert, auswahl, key, produkt,
   # flur, preis, preis_weitere): they survive every save unchanged.
-  - name: neu
-    label: Neue Startseite (Vorschau)
+  - name: start
+    label: Startseite
     icon: home
-    file: content/neu.md
+    file: content/_index.md
     fields:
       - { name: title, label: Titel der Seite, type: string, required: true }
       - { name: description, label: Beschreibung für Suchmaschinen, type: text }

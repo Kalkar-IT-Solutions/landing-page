@@ -1,12 +1,12 @@
 {{- /*
-  The new landing page at /neu/, a whole document beside the start page
-  (layouts/home.html stays as it is). One ride of a tractor along the dyke,
+  The start page of kalkar-it.de (content/_index.md), a whole document of its own
+  (the other pages keep baseof.html). One ride of a tractor along the dyke,
   from sunrise into the night: a fixed stage fills the screen (sky, sun and
   stars in CSS, the drawn land on a transparent canvas above them), and over
   it the scenes, each a tall see-through section with a sticky box that
   holds its drawing and its boards (.kn-tafel). The scroll is the throttle.
 
-  This file is the frame only. The table "szenen" in content/neu.md names
+  This file is the frame only. The table "szenen" in content/_index.md names
   the scenes in order; each one brings
     layouts/_partials/neu/<id>.html     the inside of its sticky box
     assets/css/neu/<id>.css             its rules, after base.css
@@ -17,7 +17,7 @@
     (dict "seite" <page> "t" <texte.<id>> "g" <texte.gemeinsam> "szene" <row of szenen>
           "preise" <false, or (dict "daten" data/preise.yaml "posten" <entry by id>)>)
   /neu-preise/ (content/neu-preise.md, a draft) is the same page with the
-  prices of data/preise.yaml beside the services; /neu/ names none.
+  prices of data/preise.yaml beside the services; the start page names none.
   Scripts are ES modules, published one by one and tied together by an
   import map ("kn/<path>" and "three"); nothing is bundled.
 
@@ -33,11 +33,11 @@
 */ -}}
 {{- /* The words and the scenes. A second version of the page (the one with
        prices, content/neu-preise.md) has no texte of its own and reads
-       title, description, szenen and texte from /neu/, so every word is
+       title, description, szenen and texte from the start page, so every word is
        written once. */ -}}
 {{- $quelle := . -}}
 {{- if not .Params.texte }}
-  {{- with site.GetPage "/neu" }}{{ $quelle = . }}{{ else }}{{ errorf "neu: %s has no texte and /neu/ is missing" .File.Path }}{{ end }}
+  {{- $quelle = site.Home }}{{ if not $quelle.Params.texte }}{{ errorf "neu: %s has no texte and the start page none either" .File.Path }}{{ end }}
 {{- end -}}
 {{- $p := $quelle.Params -}}
 {{- $g := $p.texte.gemeinsam -}}
@@ -104,7 +104,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ $quelle.Title }} · {{ site.Title }}</title>
   <meta name="description" content="{{ $quelle.Description }}">
+  {{- if .IsHome }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- else }}
   <meta name="robots" content="noindex">
+  {{- end }}
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="{{ $hz.color.neutral.light.bg }}">
   {{- if fileExists "static/neu/bild/vorschau.png" }}
