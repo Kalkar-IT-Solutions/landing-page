@@ -32,7 +32,7 @@
 {{- $mitte := `<g class="kn-hero__sonne"><path d="M72 558A88 88 0 0 1 248 558Z" fill="var(--kn-sonne)"/><path d="M121.3 558A38.7 38.7 0 0 1 198.7 558Z" fill="var(--kn-kern)"/></g>` | safeHTML -}}
 {{ partial "neu/bild.html" (dict "stufe" 0 "tx" 150 "mitte" $mitte "vorn" $vorn "fern" (slice
   (dict "name" "kirchturm" "farbe" "var(--kn-b-kirche)" "x" 600 "h" 150)
-  (dict "name" "rathaus" "farbe" "var(--kn-b-rathaus)" "x" 450 "h" 92)
+  (dict "name" "rathaus" "farbe" "icon" "x" 450 "h" 92)
   (dict "name" "kopfweide" "x" 1120 "h" 104)
   (dict "name" "kopfweide" "x" 1250 "h" 86)
   (dict "name" "kopfweide" "x" 1390 "h" 96))) }}
