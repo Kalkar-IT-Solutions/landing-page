@@ -586,7 +586,7 @@ html.kn-fahrt :is(.kn-tafel--display[data-kn-platz="traktor"], .kn-tafel--displa
 }
 .kn-tafel[data-kn-material="scheunentor"] {
   color-scheme: light;
-  background: #F1EFE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100L100 0' stroke='%23C79C63' stroke-opacity='.35' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  background: #F1EFE6;
   color: var(--kn-tinte);
   border: 10px solid #8C6638; border-top-width: 18px; border-radius: var(--r-2);
 }

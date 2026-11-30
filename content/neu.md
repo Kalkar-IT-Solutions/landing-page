@@ -190,7 +190,7 @@ texte:
         Blick, im Browser auf jedem Gerät, ohne Konto. Kein Angebot der Stadt Kalkar.
       link: { text: Kalkar Kompakt ansehen, ziel: "kompakt/" }
   betrieb:
-    blase: Im Hofladen soll man auch mit Karte zahlen können.
+    blase: In der Halle und im Stall haben wir kein WLAN.
     display_bild: "Am Weg: eine alte Webseite mit Besucherzähler und Baustellenschild."
     display: Besucherzähler war gestern. Heute zeigt die Hofladen-Seite, wann geöffnet ist.
     kennung: Betrieb und Hof
