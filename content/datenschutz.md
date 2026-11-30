@@ -25,6 +25,10 @@ Die Seite liegt auf einem Webspace bei do.de, einem Dienst der Greenmark IT GmbH
 
 Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Auslieferung der Seite (Art. 6 Abs. 1 lit. f DSGVO). Wir werten diese Protokolle nicht aus.
 
+## Einstellungen im Browser
+
+Die Startseite kann sich zwei Einstellungen in Ihrem Browser merken (im lokalen Speicher, „Local Storage“), aber nur, wenn Sie sie selbst wählen: „Bewegung anhalten“ (Eintrag `kn-ruhe`) und „Beim nächsten Mal direkt zur Seite“ am Ende der Fahrt (Eintrag `kn-fahrt-aus`). Die Einträge bleiben auf Ihrem Gerät und werden nicht an uns übertragen. Sie entfernen sie mit demselben Schalter, mit „Fahrt starten“ oder indem Sie die Websitedaten im Browser löschen. Grundlage ist § 25 Abs. 2 Nr. 2 TDDDG, weil die Einstellung für die von Ihnen gewünschte Darstellung unbedingt erforderlich ist.
+
 ## Kontakt per E-Mail
 
 Wenn Sie uns eine E-Mail schreiben, erhalten wir Ihre E-Mail-Adresse, Ihren Namen und Ihre Nachricht. Wir nutzen diese Angaben nur, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Auftrag oder dessen Anbahnung geht, sonst unser berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die Nachricht, sobald die Anfrage erledigt ist, es sei denn, gesetzliche Aufbewahrungspflichten stehen dem entgegen.

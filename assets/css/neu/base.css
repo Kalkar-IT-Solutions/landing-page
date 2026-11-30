@@ -870,7 +870,7 @@ html.kn-fahrt .kn-tafel--handy:is(.kn-anker, .kn-anker--immer) {
   html.kn-fahrt .kn-tafel--schild.kn-anker::after { display: none; }
 }
 
-/* ---- The short version (content/neu-kurz.md, html.kn-kurz) ------------ */
+/* ---- The short version (content/kurz.md, html.kn-kurz) ------------ */
 /* Only the first screen of the ride, standing still: the drawing of the
    start, its title and the request, nothing to scroll. No script runs, so
    the boards from p 0 show (see "Boards in the ride") and the sky of the

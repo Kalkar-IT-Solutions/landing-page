@@ -1,12 +1,13 @@
 {{- /*
-  The new landing page at /neu/, a whole document beside the start page
-  (layouts/home.html stays as it is). One ride of a tractor along the dyke,
+  The start page of kalkar-it.de (content/_index.md) and its short version
+  (content/kurz.md), a whole document beside the other pages
+  (impressum, kompakt and the others keep their own layouts). One ride of a tractor along the dyke,
   from sunrise into the night: a fixed stage fills the screen (sky, sun and
   stars in CSS, the drawn land on a transparent canvas above them), and over
   it the scenes, each a tall see-through section with a sticky box that
   holds its drawing and its boards (.kn-tafel). The scroll is the throttle.
 
-  This file is the frame only. The table "szenen" in content/neu.md names
+  This file is the frame only. The table "szenen" in content/_index.md names
   the scenes in order; each one brings
     layouts/_partials/neu/<id>.html     the inside of its sticky box
     assets/css/neu/<id>.css             its rules, after base.css
@@ -16,7 +17,7 @@
   Every partial gets
     (dict "seite" <page> "t" <texte.<id>> "g" <texte.gemeinsam> "szene" <row of szenen>
           "preise" <false, or (dict "daten" data/preise.yaml "posten" <entry by id>)>)
-  With "preise: true" in the front matter (content/neu.md) the page shows
+  With "preise: true" in the front matter (content/_index.md) the page shows
   the prices of data/preise.yaml beside the services; without it none.
   Scripts are ES modules, published one by one and tied together by an
   import map ("kn/<path>" and "three"); nothing is bundled.
@@ -33,14 +34,15 @@
 */ -}}
 {{- /* The words and the scenes. A second version of the page (another
        content file with layout neu) without texte of its own and reads
-       title, description, szenen and texte from /neu/, so every word is
+       title, description, szenen and texte from the start page, so every word is
        written once. */ -}}
 {{- $quelle := . -}}
 {{- if not .Params.texte }}
-  {{- with site.GetPage "/neu" }}{{ $quelle = . }}{{ else }}{{ errorf "neu: %s has no texte and /neu/ is missing" .File.Path }}{{ end }}
+  {{- with site.Home }}{{ if .Params.texte }}{{ $quelle = . }}{{ end }}{{ end }}
+  {{- if not $quelle.Params.texte }}{{ errorf "neu: %s has no texte and the start page has none" .File.Path }}{{ end }}
 {{- end -}}
 {{- $p := $quelle.Params -}}
-{{- /* "kurz: true" (content/neu-kurz.md): only the first screen of the ride,
+{{- /* "kurz: true" (content/kurz.md): only the first screen of the ride,
        standing still, without scripts, scrolling or ride; the drawing of the
        start, its title and the request, the legal links at the foot. */ -}}
 {{- $kurz := .Params.kurz -}}
@@ -109,7 +111,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ $quelle.Title }} · {{ site.Title }}</title>
   <meta name="description" content="{{ $quelle.Description }}">
+  {{- if not .IsHome }}
   <meta name="robots" content="noindex">
+  {{- end }}
   <meta name="color-scheme" content="light only">
   {{- /* Dark-mode extensions (Dark Reader and its kind) leave the page alone: it sets its own light and night. */}}
   <meta name="darkreader-lock">
@@ -134,7 +138,7 @@
          Should main.js not come up (kn-bereit) within 4 s after load, the
          page falls back to the reading version. */}}
   {{- if not $kurz }}
-  <script>(function(w,d){try{var q=/[?&]fahrt\b/.test(w.location.search);if(q)w.localStorage.removeItem('kn-fahrt-aus');else if(w.localStorage.getItem('kn-fahrt-aus')==='1'){w.location.replace('{{ "/" | relURL }}');return}}catch(e){}var c=d.documentElement.classList,r=false;c.add('kn-js');try{r=w.localStorage.getItem('kn-ruhe')==='1'}catch(e){}try{var n=w.navigator.connection,s=w.HTMLScriptElement;if(!r&&!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!(n&&n.saveData)&&'WebGL2RenderingContext' in w&&'IntersectionObserver' in w&&w.CSS&&CSS.supports('position','sticky')&&CSS.supports('color','light-dark(#000,#fff)')&&s&&s.supports&&s.supports('importmap')){c.add('kn-fahrt');w.addEventListener('load',function(){w.setTimeout(function(){if(!c.contains('kn-bereit'))c.remove('kn-fahrt')},4000)})}}catch(e){}})(window,document);</script>
+  <script>(function(w,d){try{var q=/[?&]fahrt\b/.test(w.location.search);if(q)w.localStorage.removeItem('kn-fahrt-aus');else if(w.localStorage.getItem('kn-fahrt-aus')==='1'){w.location.replace('{{ "kurz/" | relURL }}');return}}catch(e){}var c=d.documentElement.classList,r=false;c.add('kn-js');try{r=w.localStorage.getItem('kn-ruhe')==='1'}catch(e){}try{var n=w.navigator.connection,s=w.HTMLScriptElement;if(!r&&!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!(n&&n.saveData)&&'WebGL2RenderingContext' in w&&'IntersectionObserver' in w&&w.CSS&&CSS.supports('position','sticky')&&CSS.supports('color','light-dark(#000,#fff)')&&s&&s.supports&&s.supports('importmap')){c.add('kn-fahrt');w.addEventListener('load',function(){w.setTimeout(function(){if(!c.contains('kn-bereit'))c.remove('kn-fahrt')},4000)})}}catch(e){}})(window,document);</script>
   {{- if isset $imports "kn/main" }}
   {{- /* Written as a whole: the template engine would escape the quotes
          inside a script type it does not know. jsonify escapes "<". */}}
@@ -206,8 +210,8 @@
   {{- with and (not $kurz) $g.ziel }}
   <div class="kn-rahmen kn-fuss__ziel">
     <p class="kn-fuss__ziel-text">{{ .text }}{{ with .hinweis }}<small>{{ . }}</small>{{ end }}</p>
-    <a class="kn-knopf" href="{{ "/" | relURL }}">{{ .lesen }}</a>
-    <button type="button" class="kn-schalter" data-kn-direkt="{{ "/" | relURL }}">{{ .direkt }}</button>
+    <a class="kn-knopf" href="{{ "kurz/" | relURL }}">{{ .lesen }}</a>
+    <button type="button" class="kn-schalter" data-kn-direkt="{{ "kurz/" | relURL }}">{{ .direkt }}</button>
   </div>
   {{- end }}
   <div class="kn-rahmen kn-fuss__reihe">
@@ -217,6 +221,9 @@
       <li><a href="{{ "heimnetz/" | relURL }}">{{ $g.fuss_heimnetz }}</a></li>
       {{- range $links }}
       <li><a href="{{ .url }}">{{ .name }}</a></li>
+      {{- end }}
+      {{- if $kurz }}
+      <li><a href="{{ "/" | relURL }}?fahrt">{{ $g.schalter_wieder }}</a></li>
       {{- end }}
       <li class="kn-fuss__ruhe"><button type="button" class="kn-schalter" data-kn-ruhe data-kn-wieder="{{ $g.schalter_wieder }}">{{ $g.schalter }}</button></li>
     </ul>

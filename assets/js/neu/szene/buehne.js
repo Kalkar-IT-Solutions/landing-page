@@ -37,7 +37,7 @@ export const FASSUNG = 'fahrt';
 
 // The scenes of the page, in page order: one module each in szene/orte/.
 // Only those whose scene is on the page are built (the table szenen of
-// content/neu.md): a scene taken out there leaves no place on the way.
+// content/_index.md): a scene taken out there leaves no place on the way.
 const ORTE = ['hero', 'einstiege', 'zuhause', 'abo', 'heimnetz', 'betrieb', 'verein', 'netz', 'werkstatt', 'flur', 'weg', 'mensch', 'fragen', 'nacht']
   .filter((id) => document.querySelector(`[data-kn-szene]#${id}`));
 // Without the field of the projects the workshop drives on to where the
