@@ -1,0 +1,13 @@
+{{- /*
+  A speech bubble of a person by the way (szene/leute.js): it stands over
+  the head of the figure (anchor leute-<name>), its tail points down to it.
+  In the reading version it is a quote among the boards.
+
+    partial "neu/blase.html" (dict "name" "betrieb" "text" $t.blase "von" "0.04" "bis" "0.21")
+*/ -}}
+{{- with .text }}
+<div class="kn-tafel kn-tafel--blase kn-anker kn-anker--immer" data-kn-anker="leute-{{ $.name }}"
+  data-kn-von="{{ $.von }}" data-kn-bis="{{ $.bis }}" style="--kn-ax-fest: 72%; --kn-ay-fest: 56svh">
+  <div class="kn-tafel__inhalt"><p><span class="kn-nur-vorlesen">Am Weg sagt jemand: </span>„{{ . }}“</p></div>
+</div>
+{{- end }}

@@ -173,6 +173,7 @@ texte:
       Bausteine nehmen Sie dazu oder wählen sie wieder ab. Kinder können das
       Abo auch für ihre Eltern abschließen.
   heimnetz:
+    blase: Ist unser Router eigentlich sicher?
     kopf: Neu in Kalkar
     kennung: Schon da
     titel: ["Heimnetz sicher in 30 Minuten.", "Zehn Handgriffe zum Abhaken."]
@@ -189,6 +190,7 @@ texte:
         Blick, im Browser auf jedem Gerät, ohne Konto. Kein Angebot der Stadt Kalkar.
       link: { text: Kalkar Kompakt ansehen, ziel: "kompakt/" }
   betrieb:
+    blase: Im Hofladen soll man auch mit Karte zahlen können.
     display_bild: "Am Weg: eine alte Webseite mit Besucherzähler und Baustellenschild."
     display: Besucherzähler war gestern. Heute zeigt die Hofladen-Seite, wann geöffnet ist.
     kennung: Betrieb und Hof
@@ -214,6 +216,7 @@ texte:
       schon ausprobieren. [Mehr zu Redaktion](/redaktion-webseiten/)
     knopf: { text: Über Ihre Seite sprechen, nachricht: "Ich möchte über eine Webseite für meinen Betrieb sprechen. " }
   verein:
+    blase: Wer pflegt eigentlich unsere Webseite?
     display_bild: "Am Weg: eine Mitgliederliste im grauen Fenster und ein Stapel Disketten."
     display: Mitgliederliste auf Diskette? Heute stehen die Termine für alle online.
     kennung: Verein

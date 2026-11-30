@@ -29,6 +29,7 @@ import { baueKamera } from 'kn/szene/kamera';
 import { baueLand } from 'kn/szene/land';
 import { baueTraktor } from 'kn/szene/traktor';
 import { baueAltlasten } from 'kn/szene/altlast';
+import { baueLeute } from 'kn/szene/leute';
 import { sammle, schreibe, loesche } from 'kn/szene/anker';
 
 // layouts/neu.html starts the stage only with this line in this file.
@@ -149,6 +150,7 @@ export async function start({ canvas, mass, scroll, sparsam = false }) {
 
   baueLand(welt);
   baueAltlasten(welt);
+  baueLeute(welt);
   welt.traktor = baueTraktor(welt);
   // The places register themselves; they import this module, so they are
   // loaded only now that it has run.

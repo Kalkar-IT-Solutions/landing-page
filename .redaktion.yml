@@ -307,6 +307,7 @@ singletons:
             label: Heimnetz
             type: object
             fields:
+              - { name: blase, label: Sprechblase am Weg, type: string, hint: Was jemand am Wegesrand sagt; leer lassen für keine. }
               - { name: kopf, label: Kopfzeile der Zeitung, type: string }
               - { name: kennung, label: Kennung, type: string }
               - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
@@ -339,6 +340,7 @@ singletons:
             label: Betrieb und Hof
             type: object
             fields:
+              - { name: blase, label: Sprechblase am Weg, type: string, hint: Was jemand am Wegesrand sagt; leer lassen für keine. }
               - { name: display_bild, label: Beschreibung der Anzeige zum Vorlesen, type: string }
               - { name: display, label: Anzeige am Weg, type: string }
               - { name: kennung, label: Kennung, type: string }
@@ -363,6 +365,7 @@ singletons:
             label: Verein
             type: object
             fields:
+              - { name: blase, label: Sprechblase am Weg, type: string, hint: Was jemand am Wegesrand sagt; leer lassen für keine. }
               - { name: display_bild, label: Beschreibung der Anzeige zum Vorlesen, type: string }
               - { name: display, label: Anzeige am Weg, type: string }
               - { name: kennung, label: Kennung, type: string }
