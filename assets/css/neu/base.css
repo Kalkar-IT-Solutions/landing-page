@@ -74,6 +74,9 @@
   --kn-b-glas: #AFC7C3;
   --kn-b-fenster: var(--kn-b-glas);   /* a window of a house: glass by day, lit at night */
   --kn-b-licht: #F2B33D;
+  /* Church and town hall of Kalkar on the horizon: their brick in the haze. */
+  --kn-b-kirche: color-mix(in srgb, var(--kn-b-ziegel) 50%, var(--kn-b-fern));
+  --kn-b-rathaus: color-mix(in srgb, #A2452C 55%, var(--kn-b-fern));
   --kn-b-retro: #C9C9C2;    --kn-b-retro-hell: #F4F4EE;  --kn-b-retro-dunkel: #6E6F69;
 }
 @media (min-width: 840px) {

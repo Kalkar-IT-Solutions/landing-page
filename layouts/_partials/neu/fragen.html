@@ -29,7 +29,7 @@
 {{- end -}}
 {{- $mitte := printf `<g class="kn-fragen__sterne" fill="#E7E7E0">%s</g>%s%s<path d="M846 330L784 690H800L862 330Z" fill="var(--kn-b-holz-2)"/><path d="M1274 330L1336 690H1320L1258 330Z" fill="var(--kn-b-holz-2)"/><ellipse cx="1060" cy="702" rx="310" ry="18" fill="var(--kn-b-licht)" fill-opacity=".16"/><rect x="820" y="92" width="480" height="598" rx="58" fill="var(--kn-b-tinte)"/><rect x="836" y="108" width="448" height="566" rx="44" fill="#121311" stroke="var(--kn-b-licht)" stroke-opacity=".5" stroke-width="3"/><path d="M1056 118l6 5-6 5" fill="none" stroke="#9DB98C" stroke-width="2.5"/><rect x="1010" y="654" width="100" height="5" rx="2.5" fill="#656760"/>` $sterne (printf $haus 1370) (printf $haus 1416) -}}
 {{- $vorn := `<path d="M695 727L820 680V800Z" fill="var(--kn-b-licht)" fill-opacity=".14"/>` -}}
-{{ partial "neu/bild.html" (dict "stufe" 5 "tx" 520 "fern" (slice (dict "name" "kirchturm" "x" 300 "h" 120) (dict "name" "rathaus" "x" 430 "h" 76)) "mitte" ($mitte | safeHTML) "vorn" ($vorn | safeHTML)) }}
+{{ partial "neu/bild.html" (dict "stufe" 5 "tx" 520 "fern" (slice (dict "name" "kirchturm" "farbe" "var(--kn-b-kirche)" "x" 300 "h" 120) (dict "name" "rathaus" "farbe" "var(--kn-b-rathaus)" "x" 430 "h" 76)) "mitte" ($mitte | safeHTML) "vorn" ($vorn | safeHTML)) }}
 
 {{- /* ---- Arrived: a short head-up on the left ---- */}}
 {{- /* Not a headline: it would stand before "Kurz gefragt." and belong to
