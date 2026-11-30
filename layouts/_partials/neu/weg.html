@@ -8,12 +8,12 @@
   with the scroll (--kn-tp). The steps are one ordered list without
   visible numbers; in the reading version four columns from 840 px.
 
-  Words: texte.weg in content/neu.md (four steps, their times below).
+  Words: texte.weg in content/_index.md (four steps, their times below).
 */ -}}
 {{- $t := .t -}}
 {{- $s := .seite -}}
 {{- $zeiten := slice (slice "0.10" "0.30") (slice "0.31" "0.50") (slice "0.51" "0.70") (slice "0.71" "0.88") -}}
-{{- if ne (len $t.schritte) (len $zeiten) }}{{ errorf "neu/weg: the ride has times for %d steps, content/neu.md lists %d" (len $zeiten) (len $t.schritte) }}{{ end -}}
+{{- if ne (len $t.schritte) (len $zeiten) }}{{ errorf "neu/weg: the ride has times for %d steps, content/_index.md lists %d" (len $zeiten) (len $t.schritte) }}{{ end -}}
 
 {{- /* ---- The picture of the reading version ----
        The mill of Horizont behind the dyke, four milestones on the crown
