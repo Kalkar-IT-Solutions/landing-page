@@ -75,7 +75,7 @@
     </div>
     {{- with $t.meldung }}
     <div class="kn-heimnetz__meldung">
-      <div class="kn-heimnetz__rathaus" aria-hidden="true">{{ partial "kompakt/town-hall.html" . }}</div>
+      <div class="kn-heimnetz__rathaus" aria-hidden="true">{{ partial "horizont/app-icon.html" (dict "product" "kalkar-kompakt" "size" 64) }}</div>
       <h3 class="kn-heimnetz__h3">{{ .titel }}</h3>
       <p class="kn-heimnetz__meldungstext">{{ .text }}</p>
       {{- $link := .link }}
