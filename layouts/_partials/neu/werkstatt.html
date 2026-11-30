@@ -1,0 +1,131 @@
+{{- /*
+  Scene "werkstatt" of /neu/ (package D): late afternoon, walking pace past a
+  small workshop with a lean-to roof, its door open towards the camera. In
+  the door the two people of the start page (layouts/_partials/people.html):
+  one at the desk with the laptop, one standing with the phone; on the bench
+  a 3D printer that prints the sign >. The paint of the tractor turns willow
+  green, its rims golden. From here on the driver reads in a head-up in the
+  sky.
+
+  Inside of the sticky box only (the frame comes from layouts/neu.html), in
+  the order of the ride:
+    .kn-bild                  the drawing: workshop, people, printer, relic
+    Titel      0.08 to 0.34   head-up, right, carries the h2
+    Software   0.36 to 0.62   head-up, right: a laptop in lines with the town
+                              hall of Kalkar Kompakt on its screen
+    Lack       0.38 to 0.60   head-up status line, left, small, hidden from
+                              screen readers, from 840 px and in the ride only
+    3D-Druck   0.64 to 0.94   head-up, right: the board of the start page in
+                              lines and a housing printed layer by layer
+                              (--kn-tp, ride only), the button
+  The cards may roll where the screen is low.
+*/ -}}
+{{- $t := .t -}}
+{{- $soft := index $t.leistungen 0 -}}
+{{- $druck := index $t.leistungen 1 -}}
+
+{{- /* The workshop, foot on y 690, middle near x 840; the people of the
+       start page stand in its door (people.html, its own viewBox placed
+       in the door). */ -}}
+{{- $schuppen := `<g class="kn-werkstatt__schuppen">
+  <path d="M700 534L980 566V690H700Z" fill="var(--kn-b-holz)"/>
+  <path d="M700 676H980V690H700Z" fill="var(--kn-b-holz-2)"/>
+  <rect x="722" y="537" width="3" height="139" fill="var(--kn-b-holz-2)"/>
+  <rect x="930" y="560" width="3" height="116" fill="var(--kn-b-holz-2)"/>
+  <rect x="954" y="563" width="3" height="113" fill="var(--kn-b-holz-2)"/>
+  <path d="M688 522L992 556V570L688 536Z" fill="var(--kn-b-dach)"/>
+  <path d="M688 532L992 566V570L688 536Z" fill="var(--kn-b-dach-2)"/>
+  <rect x="740" y="572" width="180" height="118" fill="var(--kn-b-tinte)"/>
+  <path d="M920 572L944 578V690H920Z" fill="var(--kn-b-holz-2)"/>
+  <rect x="954" y="598" width="20" height="18" fill="var(--kn-b-fenster)"/>
+  <rect x="836" y="640" width="78" height="5" fill="var(--kn-b-holz)"/>
+  <rect x="840" y="645" width="4" height="45" fill="var(--kn-b-holz-2)"/>
+  <rect x="906" y="645" width="4" height="45" fill="var(--kn-b-holz-2)"/>
+  <g fill="none" stroke="var(--kn-b-metall)" stroke-width="2.5">
+    <rect x="848" y="588" width="56" height="52"/>
+    <path d="M848 600H904"/>
+  </g>
+  <rect x="870" y="600" width="12" height="7" fill="var(--kn-b-metall)"/>
+  <rect x="854" y="634" width="44" height="3" fill="var(--kn-b-metall)"/>
+  <path d="M866 614L882 622L866 630" fill="none" stroke="var(--kn-b-deich)" stroke-width="5" stroke-linecap="square"/>
+</g>` -}}
+{{- $leute := partial "people.html" (dict "body" "var(--kn-b-putz-2)" "device" "var(--kn-b-metall-2)") -}}
+{{- $leute = replace $leute `viewBox="3 0 55 66.7"` `x="748" y="598" width="76" height="92" viewBox="3 0 55 66.7"` -}}
+{{- $mitte := printf "%s%s" $schuppen $leute | safeHTML -}}
+{{ partial "neu/bild.html" (dict "stufe" 5 "tx" 560 "mitte" $mitte "vorn" (partial "neu/altlast.html" (dict "g" $.g "art" "monitor" "x" 1030 "y" 806 "h" 130)) "fern" (slice (dict "name" "kopfweide" "x" 380 "h" 90) (dict "name" "kirchturm" "x" 1320 "h" 120))) }}
+
+<div class="kn-tafel kn-tafel--hud" data-kn-platz="rechts" data-kn-rolle data-kn-von="0.08" data-kn-bis="0.34">
+  <div class="kn-tafel__inhalt">
+    <p class="kn-kennung">{{ $t.kennung }}</p>
+    {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-werkstatt-titel") }}
+    <p class="kn-text">{{ $t.text }}</p>
+  </div>
+</div>
+
+<article class="kn-tafel kn-tafel--hud" data-kn-platz="rechts" data-kn-rolle data-kn-von="0.36" data-kn-bis="0.62">
+  <div class="kn-tafel__inhalt">
+    {{- /* The laptop of the start page (scene.html) in lines, the town hall
+           of Kalkar Kompakt on its screen. */}}
+    {{- $rathaus := partial "kompakt/town-hall.html" . -}}
+    {{- $rathaus = replace $rathaus `class="kk-townhall"` `x="94" y="28" width="52" height="54" fill="#9DB98C"` }}
+    <svg class="kn-werkstatt__bild" viewBox="0 0 240 132" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#9DB98C" stroke-width="1.6" stroke-linejoin="round">
+        <rect x="40" y="4" width="160" height="102" rx="7"/>
+        <rect x="48" y="12" width="144" height="86" rx="2" stroke-opacity="0.55"/>
+        <path d="M48 82H192" stroke-opacity="0.55"/>
+        <path d="M30.7 106H209.3L220 121H20Z"/>
+        <path d="M36 110.5H204M33.5 114H206.5M31 117.5H209" stroke-opacity="0.45"/>
+        <path d="M20 121H220V123.5Q220 126 217.5 126H22.5Q20 126 20 123.5Z"/>
+      </g>
+      {{ $rathaus | safeHTML }}
+    </svg>
+    <h3 class="kn-gross">{{ $soft.name }}</h3>
+    <p class="kn-text">{{ $soft.text }}</p>
+  </div>
+</article>
+
+<div class="kn-tafel kn-tafel--hud kn-werkstatt__lack" data-kn-platz="links" data-kn-von="0.38" data-kn-bis="0.60" aria-hidden="true">
+  <div class="kn-tafel__inhalt">
+    <p class="kn-werkstatt__status"><span class="kn-zeichen">&gt;</span> {{ $t.lack }}</p>
+    <i class="kn-werkstatt__lauf"><b></b></i>
+  </div>
+</div>
+
+<article class="kn-tafel kn-tafel--hud" data-kn-platz="rechts" data-kn-rolle data-kn-von="0.64" data-kn-bis="0.94">
+  <div class="kn-tafel__inhalt">
+    {{- /* The board of the start page (scene.html) from above, in lines,
+           and beside it the housing for it, printed layer by layer. */}}
+    <svg class="kn-werkstatt__bild" viewBox="0 0 280 132" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#9DB98C" stroke-width="1.6" stroke-linejoin="round">
+        <rect x="8" y="30" width="120" height="80" rx="4"/>
+        <circle cx="13" cy="35" r="2"/><circle cx="95" cy="35" r="2"/><circle cx="13" cy="105" r="2"/><circle cx="95" cy="105" r="2"/>
+        <rect x="42" y="56" width="22" height="22" rx="1"/>
+        <rect x="70" y="59" width="12" height="16" rx="1"/>
+        <rect x="23" y="63" width="9" height="9" rx="1"/>
+        <path d="M105 33h26v20h-26zM105 59h26v20h-26zM104 85h27v22h-27z"/>
+        <path d="M18 108v5h12v-5M37 108v4h10v-4M52 108v4h10v-4"/>
+      </g>
+      <g fill="#9DB98C">
+        {{- range $i := seq 0 13 }}
+        <rect x="{{ add 21 (mul $i 5) }}" y="36" width="2.4" height="2.4"/><rect x="{{ add 21 (mul $i 5) }}" y="40" width="2.4" height="2.4"/>
+        {{- end }}
+      </g>
+      <g fill="none" stroke="#9DB98C" stroke-width="1.6">
+        <path d="M156 6H272V126H156Z" stroke-opacity="0.55"/>
+        <path d="M166 114H262"/>
+      </g>
+      {{- range $i := seq 0 7 }}
+      <path class="kn-werkstatt__lage" style="--n: {{ $i }}" d="M186 {{ sub 110 (mul $i 6) }}H244" stroke="#9DB98C" stroke-width="4"/>
+      {{- end }}
+      <g class="kn-werkstatt__duese">
+        <path d="M158 54H270" stroke="#9DB98C" stroke-width="1.6" stroke-opacity="0.55"/>
+        <path d="M208 48h12v8l-6 6l-6 -6z" fill="#E7E7E0"/>
+      </g>
+    </svg>
+    <h3 class="kn-gross">{{ $druck.name }}</h3>
+    <p class="kn-text">{{ $druck.text }}</p>
+    <div class="kn-knoepfe">
+      {{ partial "neu/anfrage.html" (dict "text" $t.knopf.text "nachricht" $t.knopf.nachricht) }}
+    </div>
+  </div>
+</article>

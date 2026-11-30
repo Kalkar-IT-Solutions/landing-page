@@ -1,0 +1,19 @@
+{{- /*
+  A price of data/preise.yaml beside a service: the word before it ("ab"),
+  the amount in tabular figures, what it is for ("je Stunde"), and what
+  comes on top each month (laufend). A price without amount shows its text
+  ("auf Angebot"). Only for the version with prices (.preise).
+
+    (dict "preis" <preis> "laufend" <laufend or nil> "klasse" <extra class>)
+*/ -}}
+{{- $pr := .preis -}}
+<span class="kn-preis{{ with .klasse }} {{ . }}{{ end }}">
+  {{- if $pr.text -}}
+  <span class="kn-preis__text">{{ $pr.text }}</span>
+  {{- else -}}
+  {{- with $pr.zusatz }}<span class="kn-preis__leise">{{ . }}</span> {{ end -}}
+  <span class="kn-preis__betrag">{{ partial "neu/betrag.html" $pr.betrag }}</span>
+  {{- with $pr.einheit }} <span class="kn-preis__leise">{{ . }}</span>{{ end -}}
+  {{- end -}}
+  {{- with .laufend }} <span class="kn-preis__laufend">+ <span class="kn-preis__betrag">{{ partial "neu/betrag.html" .betrag }}</span>{{ with .einheit }} <span class="kn-preis__leise">{{ . }}</span>{{ end }}</span>{{ end -}}
+</span>

@@ -1,0 +1,230 @@
+# The one source of all prices of Kalkar IT Solutions. The price list
+# (layouts/preisliste.html, content/preisliste.md) reads everything from
+# here; nothing else may carry an amount of its own.
+#
+# A price ("preis", "laufend") is a map:
+#   betrag   the amount in euro as a number
+#   einheit  what it is for: "je Stunde", "je Person", "im Monat"
+#   zusatz   a word before the amount: "ab"
+#   text     instead of an amount: "nach Menge", "auf Angebot"
+# "{preis}" in a text is replaced by the price of the same entry, "{stand}"
+# by the date below.
+#
+# Every entry has a stable key (id). The ids of the building blocks of the
+# Haus-IT-Abo are the values of the checkboxes on the landing page
+# (kn-abo-<id>): wlan, telefon, handy, computer, sicherung, smarthome.
+# The examples of the Abo only name building blocks; their sum is
+# calculated in the template (base plus blocks), never written down.
+
+stand: November 2026
+
+einzelleistungen:
+  name: Einzelleistungen
+  hinweis: Abrechnung im 15-Minuten-Takt
+  posten:
+    - id: hausbesuch
+      name: Hausbesuch
+      text: Einrichten, Fehler suchen, erklären. Bei Ihnen zu Hause, mit Ihren Geräten.
+      preis: { betrag: 49, einheit: je Stunde }
+    - id: fernhilfe
+      name: Fernhilfe
+      text: Per Telefon oder Bildschirmfreigabe, wenn es schnell gehen soll. Mindestens 15 Minuten.
+      preis: { betrag: 45, einheit: je Stunde }
+    - id: anfahrt
+      name: Anfahrt in Kalkar
+      text: Alle Ortsteile. Umliegende Orte nach Absprache.
+      preis: { betrag: 8 }
+    - id: mindestauftrag
+      name: Mindestauftrag vor Ort
+      text: Kleine Hilfen von bis zu 30 Minuten, Anfahrt schon enthalten.
+      preis: { betrag: 29 }
+    - id: kurs-internet
+      name: Kurs „Sicher im Internet“
+      text: "Vier Abende in kleiner Gruppe: WhatsApp, Online-Banking, Betrugsmaschen erkennen, Fotos sichern."
+      preis: { betrag: 49, einheit: je Person }
+
+pauschalen:
+  name: Pauschalen
+  posten:
+    - id: handy-neu
+      name: Neues Handy oder Tablet
+      preis: { betrag: 59 }
+      punkte:
+        - Daten, Fotos und WhatsApp vom alten Gerät übertragen
+        - Konten, Bank-App und Sicherung einrichten
+    - id: computer-neu
+      name: Neuer Computer
+      preis: { betrag: 89 }
+      punkte:
+        - Einrichten, Daten übernehmen, Drucker anschließen
+        - Virenschutz und Sicherung einrichten
+    - id: wlan-haus
+      name: WLAN im ganzen Haus
+      preis: { zusatz: ab, betrag: 149 }
+      punkte:
+        - Messen, wo das WLAN schwach ist
+        - Mesh oder Access Points einrichten, Gäste-WLAN
+        - Geräte zum Einkaufspreis, Aufschlag offen genannt
+    - id: glasfaser
+      name: Umstieg auf Glasfaser
+      preis: { betrag: 119 }
+      punkte:
+        - Hilfe bei Tarif und Termin für den Hausanschluss
+        - Router, Telefon und alle Geräte umstellen
+    - id: daten-retten
+      name: Fotos und Daten retten
+      preis: { zusatz: ab, betrag: 39 }
+      punkte:
+        - Altes Handy, Festplatte oder Speicherkarte auslesen
+        - Kein Erfolg, keine Arbeitskosten
+    - id: vorsorge
+      name: Digitale Vorsorge
+      preis: { betrag: 99 }
+      punkte:
+        - Konten, Passwörter und Fotos für die Familie ordnen
+        - Notfallzugänge einrichten, Mappe zum Ablegen
+    - id: digitalisieren
+      name: Dias, Negative und Videos digitalisieren
+      preis: { text: nach Menge }
+      punkte:
+        - Gescannt wird beim Fotofachgeschäft, ich hole und bringe die Kiste
+        - Danach sortiert, benannt und datiert, als Familienarchiv mit Sicherung und Zugang für die Verwandten
+
+abo:
+  name: Haus-IT-Abo
+  grundlage:
+    id: grundlage
+    name: Grundlage
+    hinweis: immer dabei
+    preis: { betrag: 5, einheit: im Monat }
+    punkte:
+      - text: Direkter Draht per Telefon oder WhatsApp, Antwort am selben Werktag
+      - id: vorzugspreis
+        text: Hausbesuch zum Vorzugspreis von {preis}, Anfahrt in Kalkar frei
+        preis: { betrag: 39, einheit: je Stunde }
+      - text: Einmal im Jahr ein Technik-Check bei Ihnen zu Hause
+      - text: Übersicht über Ihre Geräte, Zugänge und Verträge, bei mir hinterlegt
+  bausteine_name: Bausteine
+  bausteine_hinweis: Je Baustein im Monat, frei kombinierbar
+  bausteine:
+    - id: wlan
+      name: Heimnetz und WLAN
+      preis: { betrag: 4, einheit: im Monat }
+      punkte:
+        - Router und WLAN aus der Ferne im Blick
+        - Updates und sichere Einstellungen
+        - Neue Geräte ins Netz bringen
+    - id: telefon
+      name: Telefon und Internet
+      preis: { betrag: 3, einheit: im Monat }
+      punkte:
+        - Festnetz, Anschluss und Router beim Anbieter klären
+        - Hilfe bei Störung und Vertragswechsel
+        - Jährlicher Blick auf Tarif und Kosten
+    - id: handy
+      name: Handy und Tablet
+      preis: { betrag: 4, einheit: im Monat }
+      punkte:
+        - Für bis zu drei Geräte im Haushalt
+        - Updates, Speicher, Sicherung prüfen
+        - Fernhilfe bis 30 Minuten im Monat inklusive
+    - id: computer
+      name: Computer und Drucker
+      preis: { betrag: 4, einheit: im Monat }
+      punkte:
+        - Updates und Virenschutz aus der Ferne
+        - Drucker und Scanner am Laufen halten
+        - Fernhilfe bis 30 Minuten im Monat inklusive
+    - id: sicherung
+      name: Sicherung und Fotos
+      preis: { betrag: 3, einheit: im Monat }
+      punkte:
+        - Monatliche Kontrolle, ob die Sicherung läuft
+        - Hilfe beim Wiederherstellen
+        - Speicherplatz beim Anbieter nicht enthalten
+    - id: smarthome
+      name: Smart Home und Energie
+      preis: { betrag: 8, einheit: im Monat }
+      punkte:
+        - "Home Assistant oder KNX: Updates und Sicherung"
+        - PV, Speicher und Wallbox im Blick
+        - Kleine Änderungen bis 30 Minuten im Monat
+  beispiele_name: So kann es aussehen
+  beispiele_hinweis: Grundlage und Bausteine, zusammengezählt
+  beispiele:
+    - id: eltern
+      name: Für die Eltern
+      bausteine: [handy, telefon]
+      text: Die Kinder können das Abo auch für die Eltern abschließen.
+    - id: homeoffice
+      name: Familie mit Homeoffice
+      bausteine: [wlan, computer, sicherung]
+    - id: pv
+      name: Haus mit PV-Anlage
+      bausteine: [wlan, handy, smarthome]
+
+betriebe:
+  name: Webseite und Auftritt
+  hinweis: Einmalig, dazu Betreuung im Monat
+  posten:
+    - id: vereinsseite
+      name: Vereinsseite
+      text: Termine, Ansprechpartner, Mitgliedschaft. Hosting, Domain und Pflege inklusive.
+      preis: { zusatz: ab, betrag: 249 }
+      laufend: { betrag: 15, einheit: im Monat }
+    - id: betriebsseite
+      name: Webseite für Betriebe
+      text: Bis fünf Seiten, Google-Profil, Kontaktformular, Impressum und Datenschutz eingebaut.
+      preis: { zusatz: ab, betrag: 590 }
+      laufend: { betrag: 25, einheit: im Monat }
+    - id: buchung
+      name: Buchung oder Kalender
+      text: Für Ferienwohnungen, Termine oder Hofladen-Vorbestellung, als Ergänzung zur Webseite.
+      preis: { zusatz: ab, betrag: 190 }
+    - id: mail-domain
+      name: E-Mail mit eigener Domain
+      text: Einrichten auf allen Geräten, Umzug vom alten Postfach.
+      preis: { zusatz: ab, betrag: 79 }
+
+netz:
+  name: Netz und Smart Home
+  hinweis: Nach Aufwand oder als Festpreis
+  posten:
+    - id: beratung-haus
+      name: Beratung „Was kann mein Haus?“
+      text: Bestandsaufnahme vor Ort, bis zwei Stunden. Wird bei Auftrag angerechnet.
+      preis: { betrag: 89 }
+    - id: home-assistant
+      name: Home Assistant einrichten
+      text: Heizung, PV, Wallbox und Strompreis auf einer Oberfläche, mit Einweisung.
+      preis: { zusatz: ab, betrag: 390 }
+    - id: knx
+      name: KNX-Programmierung
+      text: Für Bauherren und Elektrobetriebe, mit ETS-Projekt zur Übergabe.
+      preis: { betrag: 65, einheit: je Stunde }
+    - id: hofnetz
+      name: Netz für Hof, Halle und Vereinsheim
+      text: Richtfunk, Access Points und Kameras über größere Strecken, Angebot nach Besichtigung.
+      preis: { text: auf Angebot }
+
+gut_zu_wissen:
+  name: Gut zu wissen
+  punkte:
+    - id: preis-vorher
+      name: Preis vorher
+      text: Bevor ich anfange, sage ich, was es ungefähr kostet. Lohnt sich eine Reparatur nicht, sage ich das auch.
+    - id: abo-kuendbar
+      name: Abo kündbar
+      text: Das Haus-IT-Abo läuft monatlich und ist jederzeit zum Monatsende kündbar. Bausteine lassen sich jederzeit dazunehmen oder abwählen.
+    - id: geraete
+      name: Geräte
+      text: Hardware kaufe ich auf Wunsch ein und berechne den Einkaufspreis mit offen genanntem Aufschlag.
+    - id: abrechnung
+      name: Abrechnung
+      text: Zeit im 15-Minuten-Takt, Rechnung per E-Mail oder Papier, Zahlung per Überweisung.
+    - id: zugaenge
+      name: Zugänge
+      text: Passwörter bleiben bei Ihnen. Ich notiere nur, wo etwas liegt, nicht die Zugangsdaten selbst.
+    - id: endpreise
+      name: Endpreise
+      text: Alle Preise in Euro sind Endpreise. Stand {stand}, Änderungen vorbehalten.

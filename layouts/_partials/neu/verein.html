@@ -1,0 +1,117 @@
+{{- /*
+  Scene "verein" of /neu/ (package D): the clubhouse with its porch and flag
+  pole, behind it the pitch with white lines, two goals and floodlights. By
+  the way a member list in a grey window and a stack of floppy disks; the
+  cab display tells of them. The tractor stops at the board of the club.
+
+  Inside of the sticky box only (the frame comes from layouts/neu.html), in
+  the order of the ride:
+    .kn-bild                  the drawing: clubhouse, flag pole, pitch with
+                              lines, two floodlight masts with their light
+    display  0.04 to 0.21     cab display over the tractor (place traktor)
+    halt     0.24 to 0.88     the club board (material vereinstafel), carries
+                              the h2; on top the pitch in chalk, whose four
+                              floodlights come on one after the other
+                              (--kn-tp, ride only)
+  The grey program window stays light on the dark board; the card "mache"
+  takes the surface of the dark ground (base.css does both).
+*/ -}}
+{{- $t := .t -}}
+{{- $g := .g -}}
+
+{{- /* Pitch behind, then the clubhouse in front of it, foot on y 690,
+       middle near x 840. */ -}}
+{{- $heim := `<g class="kn-verein__platz">
+  <path d="M470 648H1290L1236 604H524Z" fill="var(--kn-b-land-2)"/>
+  <path d="M492 644H1268L1224 608H536Z" fill="none" stroke="var(--kn-b-putz)" stroke-width="2"/>
+  <path d="M880 608V644" stroke="var(--kn-b-putz)" stroke-width="2"/>
+  <path d="M506 634l-8 0l3 -14l8 0M1254 634l8 0l-3 -14l-8 0" fill="none" stroke="var(--kn-b-putz)" stroke-width="3"/>
+  <path d="M458 436L404 648H560L482 436Z" fill="var(--kn-b-licht)" fill-opacity="0.22"/>
+  <path d="M1278 436L1200 648H1356L1302 436Z" fill="var(--kn-b-licht)" fill-opacity="0.22"/>
+  <rect x="468" y="430" width="4" height="218" fill="var(--kn-b-metall-2)"/>
+  <rect x="456" y="420" width="28" height="12" fill="var(--kn-b-tinte)"/>
+  <rect x="459" y="423" width="6" height="6" fill="var(--kn-b-licht)"/><rect x="467" y="423" width="6" height="6" fill="var(--kn-b-licht)"/><rect x="475" y="423" width="6" height="6" fill="var(--kn-b-licht)"/>
+  <rect x="1288" y="430" width="4" height="218" fill="var(--kn-b-metall-2)"/>
+  <rect x="1276" y="420" width="28" height="12" fill="var(--kn-b-tinte)"/>
+  <rect x="1279" y="423" width="6" height="6" fill="var(--kn-b-licht)"/><rect x="1287" y="423" width="6" height="6" fill="var(--kn-b-licht)"/><rect x="1295" y="423" width="6" height="6" fill="var(--kn-b-licht)"/>
+</g>
+<g class="kn-verein__heim">
+  <rect x="650" y="590" width="370" height="14" fill="var(--kn-b-dach)"/>
+  <rect x="1020" y="596" width="78" height="8" fill="var(--kn-b-dach-2)"/>
+  <rect x="1088" y="604" width="5" height="86" fill="var(--kn-b-tinte)"/>
+  <rect x="660" y="604" width="350" height="86" fill="var(--kn-b-putz)"/>
+  <rect x="660" y="678" width="350" height="12" fill="var(--kn-b-putz-2)"/>
+  <rect x="680" y="620" width="34" height="26" fill="var(--kn-b-fenster)"/>
+  <rect x="724" y="620" width="34" height="26" fill="var(--kn-b-fenster)"/>
+  <rect x="768" y="620" width="34" height="26" fill="var(--kn-b-fenster)"/>
+  <rect x="812" y="620" width="34" height="26" fill="var(--kn-b-fenster)"/>
+  <rect x="856" y="620" width="34" height="26" fill="var(--kn-b-fenster)"/>
+  <rect x="900" y="620" width="34" height="26" fill="var(--kn-b-fenster)"/>
+  <rect x="958" y="628" width="32" height="62" fill="var(--kn-b-holz-2)"/>
+  <rect x="1130" y="540" width="4" height="150" fill="var(--kn-b-metall-2)"/>
+  <path d="M1134 544H1178L1169 558L1178 572H1134Z" fill="var(--kn-b-laub)"/>
+  <circle cx="1132" cy="539" r="3" fill="var(--kn-b-metall-2)"/>
+</g>` -}}
+{{- $vorn := printf "%s%s" (partial "neu/altlast.html" (dict "g" $.g "art" "liste" "x" 980 "y" 806 "h" 150)) (partial "neu/altlast.html" (dict "g" $.g "art" "disketten" "x" 1110 "y" 806 "h" 110)) | safeHTML -}}
+{{ partial "neu/bild.html" (dict "stufe" 3 "tx" 560 "mitte" ($heim | safeHTML) "vorn" $vorn "fern" (slice (dict "name" "kopfweide" "x" 300 "h" 90) (dict "name" "pappeln" "x" 1450 "h" 112))) }}
+
+<div class="kn-tafel kn-tafel--display kn-verein__display" data-kn-platz="traktor" data-kn-von="0.04" data-kn-bis="0.21" style="--kn-ax-fest: 41%">
+  <div class="kn-tafel__kopf" aria-hidden="true"><span>&gt;</span><i class="kn-verein__cursor"></i></div>
+  <div class="kn-tafel__inhalt">
+    <p>{{ with $t.display_bild }}<span class="kn-nur-vorlesen">{{ . }} </span>{{ end }}{{ $t.display }}</p>
+  </div>
+</div>
+
+<div class="kn-tafel kn-tafel--halt" data-kn-material="vereinstafel" data-kn-platz="halt" data-kn-rolle data-kn-von="0.24" data-kn-bis="0.88">
+  <div class="kn-tafel__inhalt">
+    <div class="kn-verein__kopf">
+      <div>
+        <p class="kn-kennung">{{ $t.kennung }}</p>
+        {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-verein-titel") }}
+      </div>
+      {{- /* The pitch in chalk, a little in perspective, four floodlights at
+             its corners; in the ride they come on one after the other. */}}
+      <svg class="kn-verein__kreide" viewBox="0 0 360 170" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#E7E7E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 152H320L284 72H76Z"/>
+          <path d="M180 72V152"/>
+          <ellipse cx="180" cy="110" rx="32" ry="11"/>
+          <path d="M49 132H89L101 90H67M311 132H271L259 90H293"/>
+          <path d="M24 152V30M64 72V22M336 152V30M296 72V22" stroke-width="2.5"/>
+        </g>
+        {{- range $i, $l := slice "64 22 -1" "296 22 1" "24 30 -1" "336 30 1" }}
+        {{- $v := split $l " " }}{{ $x := index $v 0 | float }}{{ $y := index $v 1 | float }}{{ $s := index $v 2 | float }}
+        <g class="kn-verein__licht" style="--n: {{ $i }}">
+          <path d="M{{ $x }} {{ add $y 4 }}L{{ add $x (mul $s -6) }} {{ add $y 4 }}L{{ add 180 (mul $s 70) }} 140L{{ add 180 (mul $s 12) }} 140Z" fill="#F2B33D" fill-opacity="0.16"/>
+          <rect x="{{ sub $x 9 }}" y="{{ sub $y 6 }}" width="18" height="10" rx="1" fill="#F2B33D"/>
+        </g>
+        <rect class="kn-verein__kopf-aus" x="{{ sub $x 9 }}" y="{{ sub $y 6 }}" width="18" height="10" rx="1" fill="none" stroke="#E7E7E0" stroke-width="2"/>
+        {{- end }}
+      </svg>
+    </div>
+    <div class="kn-station">
+      <div class="kn-station__kennen">
+        <h3 class="kn-station__kopf">{{ $g.kennen_kopf }}</h3>
+        <p>{{ $t.kennen }}</p>
+        <p class="kn-station__ok" aria-hidden="true"><span>{{ $g.ok }}</span></p>
+      </div>
+      <div class="kn-station__mache">
+        <h3 class="kn-station__kopf">{{ $g.mache_kopf }}</h3>
+        <p>{{ $t.mache }}</p>
+      </div>
+    </div>
+    <dl class="kn-leistungen">
+      {{- range $t.leistungen }}
+      {{ partial "neu/leistung.html" (dict "l" . "preise" $.preise) }}
+      {{- end }}
+    </dl>
+    {{- with .preise }}
+    {{ partial "neu/preishinweis.html" (dict "preise" . "hinweis" .daten.betriebe.hinweis) }}
+    {{- else }}
+    <p class="kn-preisnotiz">{{ $t.preisnotiz }}</p>
+    {{- end }}
+    <div class="kn-knoepfe">
+      {{ partial "neu/anfrage.html" (dict "text" $t.knopf.text "nachricht" $t.knopf.nachricht) }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+/* Scene "betrieb" of /neu/ (layouts/_partials/neu/betrieb.html): the farm,
+   the cab display that tells of the old web page, the barn door where the
+   tractor stops. Every selector starts with .kn-betrieb; the shared blocks
+   (boards, materials, station, services) live in base.css. The resting
+   state is the finished one; movement only under html.kn-fahrt. */
+
+/* The head line of the cab display: the sign and a cursor that waits. */
+.kn-betrieb .kn-tafel--display > .kn-tafel__kopf { display: flex; align-items: center; gap: var(--s-8); }
+.kn-betrieb__cursor { display: inline-block; width: 0.6em; height: 2px; margin-top: 0.7em; background: currentColor; }
+.kn-betrieb__display .kn-tafel__inhalt { padding-block: var(--s-16) var(--s-24); }
+
+/* The barn door: kennung and headline, the shop sign beside them. */
+.kn-betrieb__kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-16) var(--kn-spalte); }
+.kn-betrieb__kopf > div { display: grid; gap: var(--s-16); }
+.kn-betrieb__schild { display: block; width: clamp(6rem, 26vw, 10rem); height: auto; }
+@media (min-width: 840px) { .kn-betrieb__schild { width: clamp(7rem, 11vw, 10.5rem); } }
+.kn-betrieb .kn-tafel--halt .kn-leistungen { margin-top: var(--s-8); }
+.kn-betrieb__hinweis a { color: var(--kn-weide-text); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.kn-betrieb__hinweis a:hover { text-decoration-thickness: 2px; }
+.kn-betrieb__zeile { max-width: 22em; text-wrap: balance; }
+.kn-betrieb .kn-preisnotiz { margin-top: var(--s-8); }
+
+/* In the ride the board is half the frame wide: the station and the
+   services stand in one column there, so the grey window keeps its line
+   length. */
+html.kn-fahrt .kn-betrieb .kn-tafel--halt .kn-station { grid-template-columns: minmax(0, 1fr); gap: var(--s-16); }
+@media (max-width: 1199px) {
+  html.kn-fahrt .kn-betrieb .kn-tafel--halt .kn-leistungen > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The new web page on the shop sign builds up in four steps while the
+   tractor stands, before the board starts to roll (--kn-tp 0.04 to 0.40):
+   header, picture, three lines, the button. */
+html.kn-fahrt .kn-betrieb__stufe {
+  opacity: clamp(0, (var(--kn-tp, 1) - 0.04 - var(--n) * 0.1) * 16, 1);
+  translate: 0 calc((1 - clamp(0, (var(--kn-tp, 1) - 0.04 - var(--n) * 0.1) * 16, 1)) * 6px);
+}
+
+/* The reading version: the drawing beside the headline a little larger
+   (the display stands as a card; base.css draws its pointer in the ride only). */
+@media (min-width: 840px) { html:not(.kn-fahrt) .kn-betrieb__schild { width: 13rem; } }

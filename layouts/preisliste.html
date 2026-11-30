@@ -1,0 +1,383 @@
+{{- /*
+  The price list of Kalkar IT Solutions at /preisliste/: a print piece of
+  four A4 sheets in the look of the new landing page, readable on a screen
+  as well. A complete document of its own, one file: the CSS
+  (assets/css/preisliste.css) goes into a <style> element.
+
+  Every amount, every service and its wording come from data/preise.yaml,
+  the words of the sheets and the sender from content/preisliste.md. The
+  sums of the Abo examples are calculated here (base plus blocks).
+
+  The page is a draft (prices are not public yet), so build it with -D
+  into a folder of its own and make the files to hand out from it:
+
+    hugo --source . -D --destination <out> --quiet
+    sed -E 's#url\("/fonts/[A-Za-z]+/#url("fonts/#g' <out>/preisliste/index.html > <ziel>/preisliste.html
+    cp  <horizont>/web/fonts/<family>/*.woff2  <ziel>/fonts/        (flat)
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
+      --no-pdf-header-footer --print-to-pdf=<ziel>/preisliste.pdf file://<ziel>/preisliste.html
+
+  The sheets are fixed: what stands on which sheet is decided here, not by
+  the browser. After a change of the data, look at the PDF sheet by sheet.
+  Only functions of Hugo 0.154.5 (site.Data).
+*/ -}}
+{{- $d := site.Data.preise -}}
+{{- $p := .Params -}}
+{{- $stand := $d.stand -}}
+{{- $von := 4 -}}
+{{- $css := resources.Get "css/preisliste.css" -}}
+{{- $fuss := dict "inhaber" $p.inhaber "web" $p.web "mail" site.Params.contactMail "telefon" $p.telefon "von" $von -}}
+{{- /* The building blocks of the Abo by id, for the examples. */ -}}
+{{- $bausteine := dict -}}
+{{- range $d.abo.bausteine }}{{ $bausteine = merge $bausteine (dict .id .) }}{{ end -}}
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ site.Title }} · {{ .Title }}</title>
+<meta name="description" content="{{ .Description }}">
+<style>
+{{ $css.Content | safeCSS }}
+</style>
+</head>
+<body class="pl">
+<main>
+
+{{- /* Sheet: the ride starts, single services. */}}
+<section class="pl-seite" aria-labelledby="pl-titel">
+  <div class="pl-himmel">
+    {{ partial "preisliste/kopf.html" (dict "stand" $stand) }}
+    <div class="pl-einstieg">
+      <p class="pl-kennung">{{ $p.titel.kennung }}</p>
+      <h1 class="pl-titel pl-titel--riese" id="pl-titel">{{ partial "preisliste/titel.html" $p.titel }}</h1>
+    </div>
+    <figure class="pl-bild" aria-hidden="true">
+      {{- /* 10 units are 1 mm on paper. The horizon line lies at y = 440,
+             above it the picture is open: the sky is the ground behind.
+             Morning: the sun rises on the left, the old-timer sets off. */}}
+      <svg viewBox="0 0 2100 760" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs><clipPath id="pl-ueber"><rect x="0" y="0" width="2100" height="440"/></clipPath></defs>
+        <g clip-path="url(#pl-ueber)">
+          <circle cx="610" cy="440" r="150" fill="var(--sonne)"/>
+          <circle cx="610" cy="440" r="78" fill="var(--kern)"/>
+        </g>
+        <svg x="1500" y="110" width="305" height="330" overflow="visible">{{ partial "horizont/silhouette.html" (dict "name" "kirchturm" "height" 330 "color" "var(--b-fern)") }}</svg>
+        <svg x="1840" y="290" width="138" height="150" overflow="visible">{{ partial "horizont/silhouette.html" (dict "name" "kopfweide" "height" 150 "color" "var(--b-fern)") }}</svg>
+        <svg x="1975" y="326" width="105" height="114" overflow="visible">{{ partial "horizont/silhouette.html" (dict "name" "kopfweide" "height" 114 "color" "var(--b-fern)") }}</svg>
+        <svg x="900" y="306" width="124" height="134" overflow="visible">{{ partial "horizont/silhouette.html" (dict "name" "kopfweide" "height" 134 "color" "var(--b-fern)") }}</svg>
+        <rect x="0" y="440" width="2100" height="320" fill="var(--b-land)"/>
+        <path d="M1060 440H1330L2100 548V596H1560Z" fill="var(--b-acker)"/>
+        <path d="M380 440H640L470 596H0V560Z" fill="var(--b-acker-2)"/>
+        <rect x="0" y="596" width="2100" height="38" fill="var(--b-deich)"/>
+        <rect x="0" y="634" width="2100" height="36" fill="var(--b-weg)"/>
+        <rect x="0" y="670" width="2100" height="90" fill="var(--b-deich-2)"/>
+        <svg x="70" y="270" width="305" height="330" overflow="visible">{{ partial "horizont/silhouette.html" (dict "name" "kopfweide" "height" 330 "color" "var(--b-laub)") }}</svg>
+        {{ partial "preisliste/traktor.html" (dict "stufe" 0 "x" 1010 "y" 658 "h" 270) }}
+      </svg>
+    </figure>
+  </div>
+  <p class="pl-lese">{{ $p.titel.text }}</p>
+
+  {{ partial "preisliste/posten.html" (dict "gruppe" $d.einzelleistungen "id" "pl-einzel") }}
+
+  {{ partial "preisliste/fuss.html" (merge $fuss (dict "seite" 1 "land" (slice
+      (dict "art" "kopfweide" "x" "4%" "h" 2.3)
+      (dict "art" "kopfweide" "x" "9.5%" "h" 1.7)))) }}
+</section>
+
+{{- /* Sheet: fixed prices. */}}
+<section class="pl-seite" aria-labelledby="pl-pauschalen-titel">
+  {{ partial "preisliste/kopf.html" (dict "stand" $stand "text" $p.titel.kennung) }}
+  <div class="pl-einstieg">
+    <p class="pl-kennung">{{ $d.pauschalen.name }}</p>
+    <h2 class="pl-titel" id="pl-pauschalen-titel">{{ partial "preisliste/titel.html" $p.pauschalen }}</h2>
+  </div>
+
+  <div class="pl-pauschalen">
+    {{- range $d.pauschalen.posten }}
+    <article class="pl-pauschale" id="pl-{{ .id }}">
+      <h3>{{ .name }}</h3>
+      <ul class="pl-liste">{{ range .punkte }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ partial "preisliste/preis.html" (dict "preis" .preis) }}
+    </article>
+    {{- end }}
+  </div>
+
+  {{ partial "preisliste/fuss.html" (merge $fuss (dict "seite" 2 "land" (slice
+      (dict "art" "kirchturm" "x" "6%" "h" 3.2)
+      (dict "art" "traktor" "stufe" 2 "x" "34%" "h" 3)
+      (dict "art" "kopfweide" "x" "90%" "h" 2.1)))) }}
+</section>
+
+{{- /* Sheet: the Abo, its base, its blocks, three examples. */}}
+<section class="pl-seite pl-seite--dicht" aria-labelledby="pl-abo-titel">
+  {{ partial "preisliste/kopf.html" (dict "stand" $stand "text" $p.titel.kennung) }}
+  <div class="pl-einstieg">
+    <p class="pl-kennung">{{ $d.abo.name }}</p>
+    <h2 class="pl-titel" id="pl-abo-titel">{{ partial "preisliste/titel.html" $p.abo }}</h2>
+    <p class="pl-lese">{{ $p.abo.text }}</p>
+  </div>
+
+  {{- with $d.abo.grundlage }}
+  <div class="pl-grundlage" id="pl-{{ .id }}">
+    <div>
+      <div class="pl-grundlage__kopf"><h3>{{ .name }}</h3><p class="pl-hinweis">{{ .hinweis }}</p></div>
+      <ul class="pl-liste">
+        {{- range .punkte }}
+        <li>{{ if .preis }}{{ replace .text "{preis}" (partial "preisliste/preistext.html" .preis) }}{{ else }}{{ .text }}{{ end }}</li>
+        {{- end }}
+      </ul>
+    </div>
+    {{ partial "preisliste/preis.html" (dict "preis" .preis) }}
+  </div>
+  {{- end }}
+
+  <div class="pl-abschnitt">
+    <div class="pl-abschnitt__kopf"><h2>{{ $d.abo.bausteine_name }}</h2><p class="pl-hinweis">{{ $d.abo.bausteine_hinweis }}</p></div>
+    <div class="pl-bausteine">
+      {{- range $d.abo.bausteine }}
+      <article class="pl-baustein" id="pl-abo-{{ .id }}">
+        <div class="pl-baustein__kopf"><h3>{{ .name }}</h3>{{ partial "preisliste/preis.html" (dict "preis" .preis) }}</div>
+        <ul class="pl-liste">{{ range .punkte }}<li>{{ . }}</li>{{ end }}</ul>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+
+  <div class="pl-abschnitt">
+    <div class="pl-abschnitt__kopf"><h2>{{ $d.abo.beispiele_name }}</h2><p class="pl-hinweis">{{ $d.abo.beispiele_hinweis }}</p></div>
+    <div class="pl-beispiele">
+      {{- range $d.abo.beispiele }}
+      {{- $bsp := . -}}
+      {{- $summe := $d.abo.grundlage.preis.betrag -}}
+      <article class="pl-beispiel" id="pl-beispiel-{{ .id }}">
+        <h3>{{ .name }}</h3>
+        <dl class="pl-beispiel__rechnung">
+          <div><dt>{{ $d.abo.grundlage.name }}</dt><dd>{{ partial "preisliste/preistext.html" (dict "betrag" $d.abo.grundlage.preis.betrag) }}</dd></div>
+          {{- range .bausteine }}
+          {{- $b := index $bausteine . -}}
+          {{- if not $b }}{{ errorf "data/preise.yaml: example %q names the unknown building block %q" $bsp.id . }}{{ end -}}
+          {{- $summe = add $summe $b.preis.betrag }}
+          <div><dt>{{ $b.name }}</dt><dd>{{ partial "preisliste/preistext.html" (dict "betrag" $b.preis.betrag) }}</dd></div>
+          {{- end }}
+        </dl>
+        <p class="pl-beispiel__summe"><span>zusammen</span> {{ partial "preisliste/preis.html" (dict "preis" (dict "betrag" $summe "einheit" $d.abo.grundlage.preis.einheit)) }}</p>
+        {{- with .text }}<p class="pl-beispiel__text">{{ . }}</p>{{ end }}
+      </article>
+      {{- end }}
+    </div>
+  </div>
+
+  {{ partial "preisliste/fuss.html" (merge $fuss (dict "seite" 3 "land" (slice
+      (dict "art" "kopfweide" "x" "12%" "h" 2)
+      (dict "art" "traktor" "stufe" 4 "x" "58%" "h" 2.5)
+      (dict "art" "kopfweide" "x" "93%" "h" 1.7)) "hoch" 2.5)) }}
+</section>
+
+{{- /* Sheet: businesses, farms and clubs, network, what is good to know. */}}
+<section class="pl-seite" aria-labelledby="pl-betriebe-titel">
+  {{ partial "preisliste/kopf.html" (dict "stand" $stand "text" $p.titel.kennung) }}
+  <div class="pl-einstieg">
+    <p class="pl-kennung">{{ $p.betriebe.kennung }}</p>
+    <h2 class="pl-titel" id="pl-betriebe-titel">{{ partial "preisliste/titel.html" $p.betriebe }}</h2>
+    <p class="pl-lese">{{ $p.betriebe.text }}</p>
+  </div>
+
+  <div class="pl-zwei">
+    {{ partial "preisliste/posten.html" (dict "gruppe" $d.betriebe "id" "pl-web") }}
+    {{ partial "preisliste/posten.html" (dict "gruppe" $d.netz "id" "pl-netz") }}
+  </div>
+
+  <div class="pl-abschnitt">
+    <div class="pl-abschnitt__kopf"><h2>{{ $d.gut_zu_wissen.name }}</h2></div>
+    <dl class="pl-wissen">
+      {{- range $d.gut_zu_wissen.punkte }}
+      <div id="pl-{{ .id }}"><dt>{{ .name }}</dt><dd>{{ replace .text "{stand}" $stand }}</dd></div>
+      {{- end }}
+    </dl>
+  </div>
+
+  {{- /* Evening: the sun sets on the right, the tractor of today has
+         arrived at the sign. */}}
+  {{ partial "preisliste/fuss.html" (merge $fuss (dict "seite" 4 "land" (slice
+      (dict "art" "kopfweide" "x" "5%" "h" 2.1)
+      (dict "art" "kirchturm" "x" "22%" "h" 3)
+      (dict "art" "sonne" "x" "56%" "h" 2.3)
+      (dict "art" "traktor" "stufe" 5 "x" "78%" "h" 3.2)
+      (dict "art" "zeichen" "x" "94.5%" "h" 2.7)))) }}
+</section>
+
+</main>
+</body>
+</html>
+
+{{- /* ---- Parts ----------------------------------------------------------- */ -}}
+
+{{- /* The line at the top of a sheet: mark and name, what this is, the date. */ -}}
+{{- define "_partials/preisliste/kopf.html" -}}
+<header class="pl-kopf">
+  <span class="pl-marke"><span class="pl-zeichen" aria-hidden="true">&gt;</span> {{ site.Title }}</span>
+  <span class="pl-kopf__stand">{{ with .text }}{{ . }} · {{ end }}Stand {{ .stand }}</span>
+</header>
+{{- end -}}
+
+{{- /* The two parts of a headline ("eins", "zwei"), every word in one piece,
+       so a line never breaks at the hyphen of "E-Mail". */ -}}
+{{- define "_partials/preisliste/titel.html" -}}
+<span class="pl-titel__eins">{{ range $i, $w := split .eins " " }}{{ if $i }} {{ end }}<span class="pl-titel__wort">{{ $w }}</span>{{ end }}</span> <span class="pl-titel__zwei">{{ range $i, $w := split .zwei " " }}{{ if $i }} {{ end }}<span class="pl-titel__wort">{{ $w }}</span>{{ end }}</span>
+{{- end -}}
+
+{{- /* A price as one line of text, for sums and for prices inside a
+       sentence: "ab 149 €", "39 € je Stunde", "nach Menge". */ -}}
+{{- define "_partials/preisliste/preistext.html" -}}
+{{- $s := "" -}}
+{{- if .text }}{{ $s = .text }}{{ else -}}
+  {{- $b := float .betrag -}}
+  {{- $z := cond (eq $b (math.Round $b)) (printf "%d" (int $b)) (lang.FormatNumber 2 $b) -}}
+  {{- $s = printf "%s €" $z -}}
+  {{- with .zusatz }}{{ $s = printf "%s %s" . $s }}{{ end -}}
+  {{- with .einheit }}{{ $s = printf "%s %s" $s . }}{{ end -}}
+{{- end -}}
+{{- return $s -}}
+{{- end -}}
+
+{{- /* A price set as a figure: the word before it, the amount, what it is
+       for, and below it what comes on top each month ("laufend"). */ -}}
+{{- define "_partials/preisliste/preis.html" -}}
+{{- $pr := .preis -}}
+<span class="pl-preis{{ if $pr.text }} pl-preis--text{{ end }}">
+  {{- if $pr.text -}}
+  <span class="pl-preis__wert">{{ $pr.text }}</span>
+  {{- else -}}
+  <span class="pl-preis__wert">{{ with $pr.zusatz }}<span class="pl-preis__zusatz">{{ . }}</span> {{ end }}{{ partial "preisliste/preistext.html" (dict "betrag" $pr.betrag) }}</span>
+  {{- with $pr.einheit }}<span class="pl-preis__einheit">{{ . }}</span>{{ end }}
+  {{- end }}
+  {{- with .laufend }}<span class="pl-preis__laufend">+ {{ partial "preisliste/preistext.html" (dict "betrag" .betrag) }} <span>{{ .einheit }}</span></span>{{ end -}}
+</span>
+{{- end -}}
+
+{{- /* A group of services: head, then name, text and price a line. */ -}}
+{{- define "_partials/preisliste/posten.html" -}}
+<div class="pl-abschnitt">
+  <div class="pl-abschnitt__kopf"><h2 id="{{ .id }}">{{ .gruppe.name }}</h2>{{ with .gruppe.hinweis }}<p class="pl-hinweis">{{ . }}</p>{{ end }}</div>
+  <dl class="pl-posten">
+    {{- range .gruppe.posten }}
+    <div class="pl-posten__zeile" id="pl-{{ .id }}">
+      <dt>{{ .name }}</dt>
+      <dd class="pl-posten__text">{{ .text }}</dd>
+      <dd class="pl-posten__preis">{{ partial "preisliste/preis.html" (dict "preis" .preis "laufend" .laufend) }}</dd>
+    </div>
+    {{- end }}
+  </dl>
+</div>
+{{- end -}}
+
+{{- /* The foot of a sheet: the horizon line with what stands on it (the
+       tractor drives on from sheet to sheet and gets more modern), below it
+       the sender and the page number. */ -}}
+{{- define "_partials/preisliste/fuss.html" -}}
+<footer class="pl-fuss">
+  <div class="pl-land" aria-hidden="true"{{ with .hoch }} style="{{ printf "--hoch:%v" . | safeCSS }}"{{ end }}>
+    {{- range .land }}
+    <span class="pl-land__ding" style="{{ printf "left:%s;--h:%v" .x .h | safeCSS }}">
+      {{- if eq .art "traktor" -}}
+      <svg viewBox="-12 -186 204 186" focusable="false">{{ partial "preisliste/traktor.html" (dict "stufe" .stufe "h" 176) }}</svg>
+      {{- else if eq .art "sonne" -}}
+      <svg viewBox="0 0 200 100" focusable="false"><path d="M0 100a100 100 0 0 1 200 0z" fill="var(--sonne)"/><path d="M48 100a52 52 0 0 1 104 0z" fill="var(--kern)"/></svg>
+      {{- else if eq .art "zeichen" -}}
+      <svg viewBox="0 0 60 110" focusable="false"><rect x="27" y="38" width="5" height="72" fill="var(--b-tinte)"/><path d="M18 8l22 15-22 15" fill="none" stroke="var(--weide)" stroke-width="8" stroke-linecap="square"/></svg>
+      {{- else -}}
+      {{ partial "horizont/silhouette.html" (dict "name" .art "height" 100 "color" "var(--b-fern)") }}
+      {{- end -}}
+    </span>
+    {{- end }}
+  </div>
+  <p class="pl-fuss__zeile">
+    <span class="pl-fuss__absender"><span>{{ site.Title }}</span> · <span>Inhaber {{ .inhaber }}</span> · <span>{{ .web }}</span> · <span>{{ .mail }}</span> · <span>{{ .telefon }}</span></span>
+    <span class="pl-fuss__seite">{{ .seite }} / {{ .von }}</span>
+  </p>
+</footer>
+{{- end -}}
+
+{{- /*
+  The tractor of the ride as a flat drawing, seen from the side, driving to
+  the right: the same parts and stages as the tractor of the landing page
+  (layouts/_partials/neu/traktor.html), with the tones of this piece.
+
+    partial "preisliste/traktor.html" (dict "stufe" 0 "x" 820 "y" 806 "h" 170)
+
+  stufe  0 old-timer: open seat, upright exhaust, narrow wheels, orange rims
+         1 with mudguard, headlight and roll bar
+         2 with a cab
+         3 with wide tyres
+         4 with side exhaust, work lights, beacon and GPS aerial
+         5 painted willow green, golden rims, front weight, light bar, the sign
+  x, y   where the rear wheel touches the ground
+  h      height of the stage-5 tractor (default 176, one unit a unit)
+  Emits one <g>.
+*/ -}}
+{{- define "_partials/preisliste/traktor.html" -}}
+{{- $st := .stufe | default 0 | int -}}
+{{- $s := div (.h | default 176 | float) 176.0 -}}
+{{- $gross := ge $st 3 -}}
+{{- $lack := cond (ge $st 5) "var(--b-laub)" "var(--b-metall-2)" -}}
+{{- $lack2 := cond (ge $st 5) "var(--b-laub-2)" "var(--b-tinte)" -}}
+{{- $felge := cond (ge $st 5) "var(--kern)" "var(--sonne)" -}}
+{{- $hr := cond $gross 46 38 -}}
+{{- $vr := cond $gross 28 20 -}}
+{{- $hoch := cond $gross -8 0 -}}
+{{- $kr := cond $gross 52 44 -}}
+<g transform="translate({{ .x | default 0 }} {{ .y | default 0 }}) scale({{ printf "%.4f" $s }})">
+  <g transform="translate(0 {{ $hoch }})">
+    {{- if lt $st 4 }}
+    <rect x="132" y="-124" width="6" height="42" fill="var(--b-tinte)"/>
+    <rect x="129" y="-128" width="12" height="5" fill="var(--b-tinte)"/>
+    {{- end }}
+    {{- if ge $st 2 }}
+    <path d="M20 -80V-146H70L88 -104V-80Z" fill="var(--b-glas)" stroke="var(--b-tinte)" stroke-width="5" stroke-linejoin="miter"/>
+    <rect x="14" y="-154" width="64" height="9" fill="{{ $lack }}"/>
+    {{- else }}
+    <rect x="26" y="-104" width="6" height="26" fill="var(--b-tinte)"/>
+    <rect x="28" y="-84" width="26" height="6" fill="var(--b-tinte)"/>
+    {{- end }}
+    {{- if eq $st 1 }}
+    <path d="M22 -78V-138H42" fill="none" stroke="var(--b-tinte)" stroke-width="5"/>
+    {{- end }}
+    {{- if ge $st 4 }}
+    <rect x="88" y="-150" width="5" height="60" fill="var(--b-tinte)"/>
+    <rect x="42" y="-164" width="4" height="10" fill="var(--b-tinte)"/>
+    <ellipse cx="44" cy="-166" rx="10" ry="4" fill="var(--b-hell)"/>
+    <rect x="20" y="-163" width="9" height="9" fill="var(--sonne)"/>
+    <rect x="68" y="-150" width="8" height="5" fill="var(--b-licht)"/>
+    {{- end }}
+    <path d="M74 -84L62 -106" fill="none" stroke="var(--b-tinte)" stroke-width="4"/>
+    <rect x="52" y="-109" width="20" height="5" fill="var(--b-tinte)" transform="rotate(-28 62 -106)"/>
+    <rect x="30" y="-54" width="132" height="12" fill="var(--b-tinte)"/>
+    <rect x="84" y="-50" width="66" height="18" fill="var(--b-tinte)"/>
+    <rect x="78" y="-86" width="82" height="36" rx="4" fill="{{ $lack }}"/>
+    <rect x="152" y="-86" width="8" height="36" fill="{{ $lack2 }}"/>
+    {{- if ge $st 1 }}
+    <circle cx="162" cy="-76" r="5" fill="var(--b-licht)"/>
+    <path d="M{{ sub 40 $kr }} -40A{{ $kr }} {{ $kr }} 0 0 1 {{ add 40 $kr }} -40" fill="none" stroke="{{ $lack }}" stroke-width="8"/>
+    {{- end }}
+    {{- if ge $st 5 }}
+    <rect x="166" y="-62" width="11" height="22" fill="var(--b-tinte)"/>
+    <rect x="150" y="-90" width="12" height="4" fill="var(--b-hell)"/>
+    <path d="M104 -79L117 -68L104 -57" fill="none" stroke="var(--bg)" stroke-width="5" stroke-linecap="square"/>
+    {{- end }}
+  </g>
+  <circle cx="40" cy="{{ sub 0 $hr }}" r="{{ $hr }}" fill="var(--b-tinte)"/>
+  <circle cx="40" cy="{{ sub 0 $hr }}" r="{{ cond $gross 26 24 }}" fill="{{ $felge }}"/>
+  <circle cx="40" cy="{{ sub 0 $hr }}" r="7" fill="var(--b-tinte)"/>
+  <circle cx="{{ cond $gross 152 150 }}" cy="{{ sub 0 $vr }}" r="{{ $vr }}" fill="var(--b-tinte)"/>
+  <circle cx="{{ cond $gross 152 150 }}" cy="{{ sub 0 $vr }}" r="{{ cond $gross 14 11 }}" fill="{{ $felge }}"/>
+  <circle cx="{{ cond $gross 152 150 }}" cy="{{ sub 0 $vr }}" r="4" fill="var(--b-tinte)"/>
+  {{- if lt $st 4 }}
+  <g fill="var(--b-fern)" transform="translate(0 {{ $hoch }})">
+    <circle cx="131" cy="-140" r="6"/><circle cx="122" cy="-154" r="8"/><circle cx="108" cy="-170" r="10"/>
+  </g>
+  {{- end }}
+</g>
+{{- end -}}

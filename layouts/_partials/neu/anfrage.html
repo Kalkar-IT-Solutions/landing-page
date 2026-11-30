@@ -1,0 +1,16 @@
+{{- /*
+  A button that asks for something. With scripts it opens the contact dialog
+  (assets/js/kontakt.js, the dialog stands in the section "nacht") and puts
+  a first line into the message field (assets/js/neu/main.js); without
+  scripts it is a mailto link with its label as the subject.
+
+    partial "neu/anfrage.html" (dict "text" "Hausbesuch anfragen" "nachricht" "Ich möchte einen Hausbesuch anfragen. Es geht um: ")
+
+  text       the label, also the subject of the e-mail
+  nachricht  optional: what the message field starts with
+  klasse     optional: classes besides kn-knopf (kn-knopf--zweit, kn-knopf--klein)
+  id         optional: an id, for a section module that changes data-kn-nachricht
+*/ -}}
+{{- $mail := site.Params.contactMail -}}
+{{- $href := printf "mailto:%s?subject=%s" $mail (replace (.text | urlquery) "+" "%20") -}}
+<a class="kn-knopf{{ with .klasse }} {{ . }}{{ end }}"{{ with .id }} id="{{ . }}"{{ end }} href="{{ $href | safeURL }}" data-kit-dialog="kit-kontakt"{{ with .nachricht }} data-kn-nachricht="{{ . }}"{{ end }}>{{ .text }}</a>

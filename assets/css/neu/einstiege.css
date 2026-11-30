@@ -1,0 +1,98 @@
+/* Section "einstiege" of /neu/ (layouts/_partials/neu/einstiege.html). Every
+   selector starts with .kn-einstiege; the shared building blocks live in
+   base.css.
+
+   The signpost at the crossing: no board of its own but planks of wood on
+   one post. A plank with the headline, three arms that point ahead (the
+   stations lie in the direction of the ride), a plank with the quiet line.
+   From 840 px the headline plank stands left of the arms, so the whole
+   sign fits into the sky of a low screen; below it all stands stacked. */
+
+.kn-einstiege .kn-einstiege__wegweiser {
+  --kn-tafel-b: 46rem; --kn-tafel-lesen: 46rem;
+  --kn-holz: #C79C63; --kn-holz-dunkel: #8C6638;
+  background: none; border-radius: 0;
+}
+/* The post, behind the planks; in the ride base.css carries it on below
+   the sign down to the edge of the sky, on the same line. */
+.kn-einstiege .kn-einstiege__wegweiser::before {
+  content: ""; position: absolute; z-index: 0;
+  left: 50%; right: auto; top: 0; bottom: 0; height: auto;
+  width: 14px; margin-left: -7px;
+  background: var(--kn-holz-dunkel); border: 0; opacity: 1;
+}
+html.kn-fahrt .kn-einstiege .kn-einstiege__wegweiser::after { width: 14px; margin-left: -7px; }
+.kn-einstiege .kn-einstiege__wegweiser > .kn-tafel__inhalt { padding: 0; gap: var(--s-8); }
+
+/* A plank: wood with a darker lower edge. */
+.kn-einstiege .kn-einstiege__brett {
+  position: relative;
+  padding: var(--s-16) var(--s-24);
+  background: var(--kn-holz);
+  border-bottom: 4px solid var(--kn-holz-dunkel); border-radius: var(--r-6);
+}
+.kn-einstiege .kn-einstiege__kopf { display: grid; gap: var(--s-8); }
+.kn-einstiege .kn-einstiege__kopf .kn-titel { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); }
+.kn-einstiege .kn-einstiege__leise { font-size: var(--kn-t-klein); line-height: 1.45; }
+.kn-einstiege .kn-einstiege__leise a { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.kn-einstiege .kn-einstiege__leise a:hover { text-decoration-thickness: 2px; }
+
+/* The arms: each one whole link, a plank with its tip to the right. The
+   wood is drawn by ::before (clipped to the arrow), the frame for pointer
+   and focus by ::after behind it, so the focus ring itself is never cut. */
+.kn-einstiege .kn-einstiege__arme { display: grid; gap: var(--s-8); }
+.kn-einstiege .kn-einstiege__arm {
+  --kn-spitze: 30px;
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: var(--s-12);
+  min-height: 72px;
+  padding: var(--s-8) calc(var(--kn-spitze) + var(--s-12)) var(--s-8) var(--s-8);
+  color: var(--kn-tinte); text-decoration: none;
+  transition: translate var(--motion-fast) var(--ease-standard);
+}
+.kn-einstiege .kn-einstiege__arm::before,
+.kn-einstiege .kn-einstiege__arm::after {
+  content: ""; position: absolute; pointer-events: none;
+  clip-path: polygon(0 0, calc(100% - var(--kn-spitze)) 0, 100% 50%, calc(100% - var(--kn-spitze)) 100%, 0 100%);
+}
+.kn-einstiege .kn-einstiege__arm::before {
+  inset: 0; z-index: -1;
+  /* Wood and its darker lower edge: two flat tones. */
+  background: linear-gradient(var(--kn-holz) calc(100% - 4px), var(--kn-holz-dunkel) 0);
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+.kn-einstiege .kn-einstiege__arm::after {
+  inset: -3px -4px -3px -3px; z-index: -2;
+  background: #47633D; opacity: 0;
+  transition: opacity var(--motion-fast) var(--ease-standard);
+}
+.kn-einstiege .kn-einstiege__arm:is(:hover, :focus-visible) { translate: 2px 0; }
+.kn-einstiege .kn-einstiege__arm:is(:hover, :focus-visible)::before { background: linear-gradient(color-mix(in srgb, var(--kn-holz) 72%, #FAFAF7) calc(100% - 4px), var(--kn-holz-dunkel) 0); }
+.kn-einstiege .kn-einstiege__arm:is(:hover, :focus-visible)::after { opacity: 1; }
+.kn-einstiege .kn-einstiege__bild { display: block; width: 88px; height: auto; border-radius: var(--r-2); }
+.kn-einstiege .kn-einstiege__text { display: grid; gap: 2px; }
+.kn-einstiege .kn-einstiege__wort { font: 600 1.1875rem/1.2 var(--font-sans); letter-spacing: -0.005em; }
+.kn-einstiege .kn-einstiege__zeile { font-size: var(--kn-t-klein); line-height: 1.4; }
+
+@media (min-width: 600px) {
+  .kn-einstiege .kn-einstiege__arm { grid-template-columns: 120px minmax(0, 1fr); gap: var(--s-16); min-height: 92px; padding-block: var(--s-12); }
+  .kn-einstiege .kn-einstiege__bild { width: 120px; }
+}
+/* From 840 px: the headline plank (and the quiet line under it) left of
+   the arms; the post stands where the arms begin. */
+@media (min-width: 840px) {
+  .kn-einstiege .kn-einstiege__wegweiser > .kn-tafel__inhalt {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+    grid-template-areas: "kopf arme" "leise arme";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .kn-einstiege .kn-einstiege__kopf { grid-area: kopf; }
+  .kn-einstiege .kn-einstiege__arme { grid-area: arme; }
+  .kn-einstiege .kn-einstiege__leise { grid-area: leise; }
+  /* The sign fits the sky of the desk; the tips and the post may reach
+     over its edge. On a very low window it rolls instead. */
+}
+@media (min-width: 840px) and (min-height: 620px) {
+  html.kn-fahrt .kn-einstiege .kn-tafel.kn-einstiege__wegweiser { overflow: visible; }
+}

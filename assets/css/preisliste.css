@@ -1,0 +1,284 @@
+/* The price list of Kalkar IT Solutions (layouts/preisliste.html): a print
+   piece on A4 in the look of the new landing page, readable on a screen as
+   well. The layout puts this file into a <style> element, so the page is
+   one file. Every size is in rem: on paper 1rem is 10pt and a sheet is
+   exactly A4, on a screen 1rem is 17px and the sheets flow. Nothing is
+   set smaller than 1rem, so nothing on paper is smaller than 10pt: the
+   piece is read by older people. Colours and fonts are those of Horizont,
+   as the landing page uses them: headlines and amounts in Literata Light,
+   text in Mona Sans, Kennungen in Monaspace Argon. No heavy display face,
+   no capitals by CSS, no nesting. */
+
+@font-face { font-family: "Literata"; src: url("/fonts/Literata/Literata-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; }
+@font-face { font-family: "Literata"; src: url("/fonts/Literata/Literata-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; }
+@font-face { font-family: "Mona Sans"; src: url("/fonts/MonaSans/MonaSans-Regular.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Mona Sans"; src: url("/fonts/MonaSans/MonaSans-Medium.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Mona Sans"; src: url("/fonts/MonaSans/MonaSans-SemiBold.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Monaspace Argon"; src: url("/fonts/Monaspace/MonaspaceArgon-Regular.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Monaspace Argon"; src: url("/fonts/Monaspace/MonaspaceArgon-SemiBold.woff2") format("woff2"); font-weight: 600; }
+
+@page { size: A4; margin: 0; }
+
+:root {
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --sunken: #F1F1EC;
+  --line: #E3E3DC;
+  --line-strong: #8A8B84;
+  --text: #1B1C19;
+  --text-muted: #5C5E57;
+  --weide: #5A7A4E;         /* the sign >, lines, grounds */
+  --weide-text: #47633D;    /* willow green as a text colour */
+  --sonne: #D9692A;
+  --kern: #F2B33D;
+
+  /* The dark ground of the Abo band. */
+  --nacht: #121311;
+  --nacht-text: #E7E7E0;
+  --nacht-muted: #A0A398;
+  --nacht-weide: #9DB98C;
+
+  /* The drawn landscape, two tones a surface (the picture tones of the
+     landing page). */
+  --b-himmel: #DCE5E6;
+  --b-dunst: #F6E3CF;
+  --b-land: #B4C7A2;
+  --b-acker: #C9B892;   --b-acker-2: #B7A57F;
+  --b-deich: #9DB98C;   --b-deich-2: #88A777;
+  --b-weg: #E3E3DC;
+  --b-fern: #BCC2AD;
+  --b-metall-2: #7F8176;
+  --b-laub: #5A7A4E;    --b-laub-2: #47633D;
+  --b-tinte: #3A3B35;
+  --b-glas: #AFC7C3;
+  --b-licht: #F2B33D;
+  --b-hell: #F4F4EE;
+
+  --font-serif: "Literata", Georgia, ui-serif, serif;
+  --font-sans: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Monaspace Argon", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --rand: clamp(1rem, 5vw, 4.6rem);   /* side margin of a sheet, 16 mm on paper */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 17px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--sunken);
+  color: var(--text);
+  font: 400 1rem/1.45 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+svg { display: block; }
+
+/* ---- Sheet ------------------------------------------------------------ */
+
+.pl-seite {
+  position: relative;
+  display: flex; flex-direction: column;
+  width: min(100%, 59.53rem);
+  margin: 0 auto 1.5rem;
+  padding: 0 var(--rand);
+  background: var(--bg);
+  overflow: hidden;
+}
+.pl-seite:first-child { margin-top: 1.5rem; }
+
+/* The sign > in willow green. */
+.pl-zeichen { font: 600 1em/1 var(--font-mono); color: var(--weide-text); }
+
+/* The line at the top of a sheet: the sign and the name, the date. */
+.pl-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; padding: 2rem 0 0; }
+.pl-marke { display: inline-flex; align-items: baseline; gap: 0.45rem; white-space: nowrap; font: 600 1.05rem/1.3 var(--font-sans); }
+.pl-kopf__stand { font: 400 1rem/1.3 var(--font-mono); color: var(--text-muted); }
+
+/* Kennung: a word or two over a headline, the sign before it. */
+.pl-kennung { font: 600 1rem/1.3 var(--font-mono); letter-spacing: 0.02em; color: var(--text-muted); }
+.pl-kennung::before { content: "> "; color: var(--weide-text); }
+
+/* Headline in two parts, both in Literata Light as on the landing page:
+   the first upright, the second smaller, italic and willow green. */
+.pl-titel { margin-top: 0.7rem; font-family: var(--font-serif); font-weight: 300; font-size: clamp(2.1rem, 8vw, 3.5rem); line-height: 1; letter-spacing: -0.025em; font-variant-numeric: oldstyle-nums; text-wrap: balance; overflow-wrap: break-word; }
+.pl-titel--riese { font-size: clamp(2.4rem, 9.5vw, 4.7rem); line-height: 0.96; }
+.pl-titel__eins { display: block; }
+.pl-titel__wort { white-space: nowrap; }   /* no break at the hyphen of a word */
+.pl-titel__zwei { display: block; margin-top: 0.22em; font-size: 0.58em; line-height: 1.12; font-style: italic; letter-spacing: -0.01em; color: var(--weide-text); }
+
+.pl-einstieg { padding-top: 2rem; }
+.pl-lese { margin-top: 1rem; font: 300 1.15rem/1.45 var(--font-serif); text-wrap: pretty; }
+.pl-himmel + .pl-lese { margin-top: 1.5rem; max-width: 37em; font-size: 1.25rem; }
+
+/* ---- First sheet: the sky, the land, the tractor ----------------------- */
+
+.pl-himmel {
+  margin: 0 calc(-1 * var(--rand));
+  padding: 0 var(--rand);
+  background: linear-gradient(to bottom, var(--b-himmel) 0, var(--b-dunst) 62%, var(--b-dunst) 100%);
+}
+.pl-himmel .pl-einstieg { position: relative; z-index: 1; padding-top: 2.6rem; }
+.pl-bild { margin: 0.4rem calc(-1 * var(--rand)) 0; }
+.pl-bild > svg { width: 100%; height: auto; min-height: 9rem; }
+
+/* ---- Sections and their lists ------------------------------------------ */
+
+.pl-abschnitt { margin-top: 1.7rem; }
+.pl-abschnitt__kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.1rem 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--text); }
+.pl-abschnitt__kopf h2 { font: 600 1.5rem/1.2 var(--font-sans); letter-spacing: -0.01em; }
+.pl-hinweis { font: 400 1rem/1.3 var(--font-mono); color: var(--text-muted); }
+
+/* A price: a word before it, the amount, what it is for. The amount is
+   set like the headlines, with lining figures so a 1 reads as a 1. */
+.pl-preis { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; text-align: right; white-space: nowrap; }
+.pl-preis__wert { font: 300 1.9rem/1 var(--font-serif); letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
+.pl-preis__zusatz { margin-right: 0.1em; font-size: 0.62em; font-style: italic; letter-spacing: 0; }
+.pl-preis__einheit { font: 400 1rem/1.2 var(--font-sans); color: var(--text-muted); }
+.pl-preis--text .pl-preis__wert { font-size: 1.5rem; line-height: 1.27; font-style: italic; letter-spacing: 0; }
+.pl-preis__laufend { font: 500 1rem/1.2 var(--font-sans); font-variant-numeric: tabular-nums; }
+.pl-preis__laufend span { font-weight: 400; color: var(--text-muted); }
+
+/* Services by name, a line of text, the price on the right. */
+.pl-posten__zeile { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.6rem; align-items: start; padding: 0.75rem 0 0.8rem; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.pl-posten dt { grid-column: 1; font: 600 1.15rem/1.3 var(--font-sans); }
+.pl-posten__text { grid-column: 1 / -1; margin-top: 0.15rem; max-width: 38em; color: var(--text-muted); text-wrap: pretty; }
+.pl-posten__preis { grid-column: 2; grid-row: 1; }
+/* With room, the text stays beside the price. */
+@media (min-width: 640px), print {
+  .pl-posten__text { grid-column: 1; }
+  .pl-posten__preis { grid-row: 1 / span 2; }
+}
+
+/* Two groups side by side on paper and on a wide screen: the text of a
+   service then runs below its name and price. */
+.pl-zwei { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.2rem; }
+@media (min-width: 760px), print {
+  .pl-zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pl-zwei .pl-abschnitt__kopf { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+  /* One height for all, so the lines of both groups meet. */
+  .pl-zwei .pl-posten__zeile { column-gap: 1rem; min-height: 7.9rem; padding: 0.65rem 0 0.7rem; align-content: start; }
+  .pl-zwei .pl-preis { gap: 0.15rem; }
+  .pl-zwei .pl-posten__text { grid-column: 1 / -1; margin-top: 0.3rem; }
+  .pl-zwei .pl-posten__preis { grid-row: 1; }
+}
+
+/* A list with the sign > before each line. */
+.pl-liste li { position: relative; padding-left: 1.2em; }
+.pl-liste li + li { margin-top: 0.15rem; }
+.pl-liste li::before { content: ">"; position: absolute; left: 0; font: 600 0.9em/1.62 var(--font-mono); color: var(--weide-text); }
+
+/* Fixed prices: the name, what belongs to it, the price. */
+.pl-pauschalen { margin-top: 2rem; border-top: 2px solid var(--text); }
+.pl-pauschale { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1.6rem; align-items: start; padding: 1.4rem 0 1.45rem; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.pl-pauschale h3 { grid-column: 1; font: 600 1.25rem/1.3 var(--font-sans); }
+.pl-pauschale .pl-liste { grid-column: 1 / -1; color: var(--text-muted); }
+.pl-pauschale .pl-preis { grid-column: 2; grid-row: 1; }
+@media (min-width: 640px), print {
+  .pl-pauschale .pl-liste { grid-column: 1; }
+  .pl-pauschale .pl-preis { grid-row: 1 / span 2; }
+}
+
+/* ---- Abo ---------------------------------------------------------------- */
+
+/* The base on the one dark band of the piece, from edge to edge. */
+.pl-grundlage {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem 2.4rem;
+  margin: 1.5rem calc(-1 * var(--rand)) 0;
+  padding: 1.2rem var(--rand) 1.3rem;
+  background: var(--nacht); color: var(--nacht-text);
+}
+.pl-grundlage__kopf { display: flex; align-items: baseline; gap: 0.8rem; }
+.pl-grundlage h3 { font: 600 1.5rem/1.2 var(--font-sans); letter-spacing: -0.01em; }
+.pl-grundlage .pl-hinweis { color: var(--nacht-muted); }
+.pl-grundlage .pl-liste { margin-top: 0.5rem; }
+.pl-grundlage .pl-liste li::before { color: var(--nacht-weide); }
+.pl-grundlage .pl-preis { align-self: center; align-items: flex-start; gap: 0.45rem; }
+.pl-grundlage .pl-preis__wert { font-size: 4.6rem; line-height: 0.85; letter-spacing: -0.03em; }
+.pl-grundlage .pl-preis__einheit { color: var(--nacht-muted); }
+@media (min-width: 640px), print {
+  .pl-grundlage { grid-template-columns: minmax(0, 1fr) auto; }
+  .pl-grundlage .pl-preis { align-items: flex-end; }
+}
+
+.pl-bausteine { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin-top: 0.9rem; }
+@media (min-width: 640px), print { .pl-bausteine { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* A card: an opaque ground with one outline, no shadow. */
+.pl-baustein { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.7rem 1rem 0.8rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 0.8rem; break-inside: avoid; }
+.pl-baustein__kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
+.pl-baustein h3 { font: 600 1.15rem/1.3 var(--font-sans); text-wrap: balance; }
+.pl-baustein .pl-preis__wert { font-size: 1.7rem; }
+.pl-baustein .pl-preis__einheit { display: none; }
+.pl-baustein .pl-liste { color: var(--text-muted); line-height: 1.4; }
+.pl-baustein .pl-liste li + li { margin-top: 0.05rem; }
+
+/* Examples as small bills: the base, the blocks, the sum. */
+.pl-beispiele { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem 1.6rem; margin-top: 0.8rem; }
+@media (min-width: 640px), print { .pl-beispiele { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pl-beispiel { display: flex; flex-direction: column; break-inside: avoid; }
+.pl-beispiel h3 { font: italic 300 1.35rem/1.2 var(--font-serif); }
+.pl-beispiel__rechnung { margin-top: 0.3rem; line-height: 1.35; }
+.pl-beispiel__rechnung div { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.14rem 0 0.16rem; border-bottom: 1px solid var(--line); }
+.pl-beispiel__rechnung dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pl-beispiel__summe { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; margin-top: 0.4rem; }
+.pl-beispiel__summe .pl-preis { flex-direction: row; align-items: baseline; gap: 0.4rem; }
+.pl-beispiel__summe .pl-preis__wert { font-size: 1.9rem; }
+.pl-beispiel__text { margin-top: 0.3rem; color: var(--text-muted); line-height: 1.4; }
+
+/* ---- Good to know ------------------------------------------------------- */
+
+/* The name runs into its text, as in a book. */
+.pl-wissen { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.2rem; }
+@media (min-width: 640px), print { .pl-wissen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pl-wissen div { padding: 0.6rem 0 0.65rem; border-bottom: 1px solid var(--line); break-inside: avoid; text-wrap: pretty; }
+.pl-wissen dt { display: inline; font-weight: 600; }
+.pl-wissen dt::after { content: ". "; }
+.pl-wissen dd { display: inline; color: var(--text-muted); }
+
+/* The Abo sheet carries the most: a little less air between its parts. */
+.pl-seite--dicht .pl-einstieg { padding-top: 1.5rem; }
+.pl-seite--dicht .pl-grundlage { margin-top: 1.2rem; padding-top: 0.95rem; padding-bottom: 1rem; }
+.pl-seite--dicht .pl-grundlage .pl-liste li + li { margin-top: 0.1rem; }
+.pl-seite--dicht .pl-abschnitt { margin-top: 1.25rem; }
+.pl-seite--dicht .pl-bausteine { gap: 0.5rem; margin-top: 0.7rem; }
+.pl-seite--dicht .pl-baustein { gap: 0.2rem; padding-top: 0.5rem; padding-bottom: 0.6rem; }
+.pl-seite--dicht .pl-baustein .pl-liste { line-height: 1.36; }
+.pl-seite--dicht .pl-beispiele { margin-top: 0.6rem; }
+.pl-seite--dicht .pl-beispiel__rechnung div { padding: 0.1rem 0 0.12rem; }
+.pl-seite--dicht .pl-beispiel__summe { margin-top: 0.3rem; }
+.pl-seite--dicht .pl-beispiel__text { margin-top: 0.15rem; line-height: 1.36; }
+.pl-seite--dicht .pl-fuss { padding-top: 0.8rem; }
+
+/* ---- Foot: the horizon line, what stands on it, the sender --------------- */
+
+.pl-fuss { margin-top: auto; padding: 1.2rem 0 1.5rem; }
+.pl-land { position: relative; height: calc(var(--hoch, 3.2) * 1rem); border-bottom: 2px solid var(--text); }
+.pl-land__ding { position: absolute; bottom: 0; height: calc(var(--h, 2) * 1rem); }
+.pl-land__ding svg { width: auto; height: 100%; overflow: visible; }
+.pl-fuss__zeile { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1.5rem; padding-top: 0.55rem; color: var(--text-muted); line-height: 1.4; }
+.pl-fuss__absender span { white-space: nowrap; }
+.pl-fuss__seite { font: 400 1rem/1.4 var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* On a screen the sheets are one page: the running head only at the top,
+   the sender only at the end, no page numbers. */
+@media screen {
+  .pl-seite:not(:first-child) .pl-kopf { display: none; }
+  .pl-seite:not(:first-child) .pl-einstieg { padding-top: 2.6rem; }
+  .pl-seite:not(:last-child) .pl-fuss__zeile { display: none; }
+  .pl-seite:not(:last-child) .pl-fuss { padding-bottom: 2rem; }
+  .pl-fuss__seite { display: none; }
+}
+
+/* ---- Paper -------------------------------------------------------------- */
+
+@media print {
+  html { font-size: 10pt; }
+  body { background: var(--bg); }
+  :root { --rand: 4.6rem; }
+  .pl-seite, .pl-seite:first-child { width: 210mm; height: 297mm; margin: 0; break-after: page; }
+  .pl-seite:last-child { break-after: auto; }
+  /* The open sky of the picture lies behind the headline. */
+  .pl-bild { margin-top: -1.2rem; }
+}

@@ -147,6 +147,362 @@ singletons:
           - { name: rate, label: Meldung bei zu vielen Anfragen, type: string }
           - { name: offline, label: Meldung ohne Verbindung, type: string }
 
+  # The new landing page at /neu/ (layouts/neu.html). Only the words under
+  # "texte" can be edited; the table "szenen" (order, times of day, scroll
+  # ways) is layout and stays with the developer, as do the keys that tie a
+  # line to the drawing or to data/preise.yaml (wert, auswahl, key, produkt,
+  # flur, preis, preis_weitere): they survive every save unchanged.
+  - name: neu
+    label: Neue Startseite (Vorschau)
+    icon: home
+    file: content/neu.md
+    fields:
+      - { name: title, label: Titel der Seite, type: string, required: true }
+      - { name: description, label: Beschreibung für Suchmaschinen, type: text }
+      - name: texte
+        label: Texte
+        type: object
+        fields:
+          - name: gemeinsam
+            label: Für die ganze Seite
+            type: object
+            fields:
+              - { name: kennen_kopf, label: Überschrift „Das kennen Sie“, type: string }
+              - { name: mache_kopf, label: Überschrift „Das mache ich daraus“, type: string }
+              - { name: ok, label: Knopf in den alten Fenstern, type: string, hint: Steht in den gezeichneten Fehlerfenstern am Weg. }
+              - name: altlast
+                label: Wörter in den alten Programmen
+                type: object
+                fields:
+                  - { name: fehler, label: Fehler, type: string }
+                  - { name: liste, label: Liste, type: string }
+                  - { name: besucher, label: Besucher, type: string }
+              - { name: sprung, label: Link „Zum Inhalt“, type: string, hint: Nur für Tastatur und Vorleseprogramme sichtbar. }
+              - { name: marke, label: Name oben links, type: string }
+              - { name: nav, label: Name der Navigation, type: string, hint: Hört nur, wer sich die Seite vorlesen lässt. }
+              - { name: anfrage, label: Knopf zum Kontaktformular, type: string }
+              - { name: schalter, label: Schalter für weniger Bewegung, type: string }
+              - { name: fuss_absender, label: Absender in der Fußzeile, type: string }
+              - { name: fuss_heimnetz, label: Link zur Heimnetz-Anleitung, type: string }
+              - { name: form_ok, label: Meldung nach dem Senden, type: string }
+          - name: hero
+            label: Start
+            type: object
+            fields:
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - { name: zeile, label: Zeile darunter, type: string }
+              - name: knopf
+                label: Hauptknopf
+                type: object
+                fields:
+                  - { name: text, label: Beschriftung, type: string }
+              - name: zweitknopf
+                label: Zweiter Knopf
+                type: object
+                fields:
+                  - { name: text, label: Beschriftung, type: string }
+                  - { name: ziel, label: Ziel, type: string, hint: "Ein Abschnitt mit #, etwa #einstiege." }
+              - { name: leise, label: Kleine Zeile unter den Knöpfen, type: string }
+              - { name: hinweis, label: Hinweis zum Scrollen, type: string }
+              - { name: vorlesen, label: Einleitung zum Vorlesen, type: text, hint: Hört nur, wer sich die Seite vorlesen lässt. }
+              - { name: schild_bild, label: Beschreibung des Schilds zum Vorlesen, type: string }
+              - { name: schild, label: Schild am Weg, type: string }
+              - name: plakat
+                label: Plakat
+                type: object
+                fields:
+                  - { name: titel, label: Überschrift, type: string }
+                  - { name: text, label: Text, type: text }
+          - name: einstiege
+            label: Für wen
+            type: object
+            fields:
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - name: arme
+                label: Wegweiser
+                type: list
+                fields:
+                  - { name: wort, label: Wort auf dem Schild, type: string, required: true }
+                  - { name: zeile, label: Zeile darunter, type: string }
+                  - { name: ziel, label: Ziel, type: string, hint: "Ein Abschnitt mit #, etwa #zuhause." }
+              - { name: leise, label: Kleine Zeile darunter, type: text, hint: "Links mit [Text](#abschnitt)." }
+          - name: zuhause
+            label: Zuhause
+            type: object
+            fields:
+              - { name: schild_bild, label: Beschreibung des Schilds zum Vorlesen, type: string }
+              - { name: schild, label: Schild am Weg, type: string }
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - { name: kennen, label: Das kennen Sie, type: text }
+              - { name: mache, label: Das mache ich daraus, type: text }
+              - { name: leistungen_titel, label: Überschrift der Leistungen, type: string }
+              - name: leistungen
+                label: Leistungen
+                type: list
+                fields:
+                  - { name: name, label: Leistung, type: string, required: true }
+                  - { name: text, label: Beschreibung, type: string }
+              - { name: weitere, label: Weitere Leistungen in einem Satz, type: text }
+              - { name: preisnotiz, label: Satz zu den Preisen, type: string, hint: Steht dort, solange die Seite keine Preise zeigt. }
+              - { name: hinweis, label: Hinweis aufs Abo, type: string, hint: "Links mit [Text](#abschnitt)." }
+              - name: knopf
+                label: Knopf
+                type: object
+                fields:
+                  - { name: text, label: Beschriftung, type: string }
+                  - { name: nachricht, label: Anfang der Nachricht im Formular, type: string }
+          - name: abo
+            label: Abo
+            type: object
+            fields:
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - { name: text, label: Text, type: text }
+              - { name: hinweis, label: Hinweis über den Bausteinen, type: string }
+              - { name: grundlage_titel, label: Überschrift der Grundlage, type: string }
+              - { name: grundlage_leise, label: Zusatz zur Grundlage, type: string }
+              - { name: grundlage, label: Was zur Grundlage gehört, type: list, hint: Eine Zeile je Punkt. }
+              - { name: bausteine_legende, label: Überschrift der Bausteine, type: string }
+              - name: bausteine
+                label: Bausteine
+                type: list
+                hint: Reihenfolge und Anzahl hängen an der Zeichnung des Hauses; bitte nur die Texte ändern.
+                fields:
+                  - { name: name, label: Baustein, type: string, required: true }
+                  - { name: zeile, label: Zeile darunter, type: string }
+              - { name: vorschlaege_leise, label: Überschrift der Beispiele, type: string }
+              - name: vorschlaege
+                label: Beispiele
+                type: list
+                hint: Welche Bausteine ein Beispiel wählt, legt der Entwickler fest.
+                fields:
+                  - { name: name, label: Beschriftung, type: string, required: true }
+              - { name: auswahl_anfang, label: Anfang der Zusammenfassung, type: string }
+              - { name: auswahl_leer, label: Zusammenfassung ohne Bausteine, type: string }
+              - { name: preisnotiz, label: Satz zu den Preisen, type: string, hint: Steht dort, solange die Seite keine Preise zeigt. }
+              - { name: summe, label: Wort vor der Summe, type: string, hint: Nur in der Fassung mit Preisen. }
+              - name: knopf
+                label: Knopf
+                type: object
+                fields:
+                  - { name: text, label: Beschriftung, type: string }
+                  - { name: nachricht, label: Nachricht ohne Auswahl, type: string }
+              - { name: nachricht_anfang, label: Anfang der Nachricht mit Auswahl, type: string, hint: Danach folgen die gewählten Bausteine. }
+              - { name: leise, label: Kleine Zeile unten, type: text }
+          - name: heimnetz
+            label: Heimnetz
+            type: object
+            fields:
+              - { name: kopf, label: Kopfzeile der Zeitung, type: string }
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - { name: text, label: Text, type: text }
+              - name: knopf_anleitung
+                label: Knopf zur Anleitung
+                type: object
+                fields:
+                  - { name: text, label: Beschriftung, type: string }
+                  - { name: ziel, label: Ziel, type: string, hint: Pfad ohne Schrägstrich am Anfang, etwa heimnetz/. }
+              - name: link_pdf
+                label: Link zum PDF
+                type: object
+                fields:
+                  - { name: text, label: Beschriftung, type: string }
+                  - { name: ziel, label: Ziel, type: string, hint: Pfad ohne Schrägstrich am Anfang. }
+              - name: meldung
+                label: Meldung daneben
+                type: object
+                fields:
+                  - { name: titel, label: Überschrift, type: string }
+                  - { name: text, label: Text, type: text }
+                  - name: link
+                    label: Link
+                    type: object
+                    fields:
+                      - { name: text, label: Beschriftung, type: string }
+                      - { name: ziel, label: Ziel, type: string, hint: Pfad ohne Schrägstrich am Anfang, etwa kompakt/. }
+          - name: betrieb
+            label: Betrieb und Hof
+            type: object
+            fields:
+              - { name: display_bild, label: Beschreibung der Anzeige zum Vorlesen, type: string }
+              - { name: display, label: Anzeige am Weg, type: string }
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - { name: kennen, label: Das kennen Sie, type: text }
+              - { name: mache, label: Das mache ich daraus, type: text }
+              - name: leistungen
+                label: Leistungen
+                type: list
+                fields:
+                  - { name: name, label: Leistung, type: string, required: true }
+                  - { name: text, label: Beschreibung, type: string }
+              - { name: preisnotiz, label: Satz zu den Preisen, type: string, hint: Steht dort, solange die Seite keine Preise zeigt. }
+              - { name: hinweis, label: Hinweis auf Redaktion, type: text, hint: "Links mit [Text](/pfad/)." }
+              - name: knopf
+                label: Knopf
+                type: object
+                fields:
+                  - { name: text, label: Beschriftung, type: string }
+                  - { name: nachricht, label: Anfang der Nachricht im Formular, type: string }
+          - name: verein
+            label: Verein
+            type: object
+            fields:
+              - { name: display_bild, label: Beschreibung der Anzeige zum Vorlesen, type: string }
+              - { name: display, label: Anzeige am Weg, type: string }
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - { name: kennen, label: Das kennen Sie, type: text }
+              - { name: mache, label: Das mache ich daraus, type: text }
+              - name: leistungen
+                label: Leistungen
+                type: list
+                fields:
+                  - { name: name, label: Leistung, type: string, required: true }
+                  - { name: text, label: Beschreibung, type: string }
+              - { name: preisnotiz, label: Satz zu den Preisen, type: string, hint: Steht dort, solange die Seite keine Preise zeigt. }
+              - name: knopf
+                label: Knopf
+                type: object
+                fields:
+                  - { name: text, label: Beschriftung, type: string }
+                  - { name: nachricht, label: Anfang der Nachricht im Formular, type: string }
+          - name: netz
+            label: Netz und Smart Home
+            type: object
+            fields:
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - { name: anlage, label: Teile der Anlage, type: list, hint: Vier Wörter auf der Oberfläche in der Zeichnung. }
+              - { name: netz_zeile, label: Zeile zum Netz, type: string }
+              - { name: kennen, label: Das kennen Sie, type: text }
+              - { name: mache, label: Das mache ich daraus, type: text }
+              - name: leistungen
+                label: Leistungen
+                type: list
+                fields:
+                  - { name: name, label: Leistung, type: string, required: true }
+                  - { name: text, label: Beschreibung, type: string }
+              - { name: zeile_kennung, label: Kennung über dem Satz für Elektrobetriebe, type: string }
+              - { name: zeile, label: Satz für Elektrobetriebe, type: string }
+              - { name: hinweis, label: Hinweis auf die Projekte, type: string, hint: "Links mit [Text](#abschnitt)." }
+              - name: knopf
+                label: Knopf
+                type: object
+                fields:
+                  - { name: text, label: Beschriftung, type: string }
+                  - { name: nachricht, label: Anfang der Nachricht im Formular, type: string }
+          - name: werkstatt
+            label: Werkstatt
+            type: object
+            fields:
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - { name: text, label: Text, type: text }
+              - name: leistungen
+                label: Leistungen
+                type: list
+                hint: Genau zwei, die Software zuerst, dann der 3D-Druck.
+                fields:
+                  - { name: name, label: Leistung, type: string, required: true }
+                  - { name: text, label: Beschreibung, type: text }
+              - { name: lack, label: Zeile auf dem Bildschirm, type: string }
+              - name: knopf
+                label: Knopf
+                type: object
+                fields:
+                  - { name: text, label: Beschriftung, type: string }
+                  - { name: nachricht, label: Anfang der Nachricht im Formular, type: string }
+          - name: flur
+            label: Projekte
+            type: object
+            fields:
+              - { name: sprung, label: Link zum Überspringen, type: string, hint: Nur für Tastatur und Vorleseprogramme sichtbar. }
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - { name: text, label: Text, type: text }
+              - name: reife
+                label: Wörter für den Stand
+                type: object
+                fields:
+                  - { name: laeuft, label: Läuft, type: string }
+                  - { name: vorschau, label: Vorschau, type: string }
+                  - { name: arbeit, label: In Arbeit, type: string }
+              - name: projekte
+                label: Projekte
+                type: list
+                hint: Zeichen, Feld und Stand eines Projekts legt der Entwickler fest; hier nur die Texte.
+                fields:
+                  - { name: gattung, label: Art des Programms, type: string, required: true }
+                  - { name: text, label: Beschreibung, type: text }
+                  - { name: linktext, label: Beschriftung des Links, type: string }
+                  - { name: seite, label: Seite auf kalkar-it.de, type: string, hint: "Pfad mit Schrägstrich, etwa /kompakt. Leer lassen, wenn es keine gibt." }
+              - { name: zeile, label: Zeile darunter, type: text }
+              - name: knopf
+                label: Knopf
+                type: object
+                fields:
+                  - { name: text, label: Beschriftung, type: string }
+                  - { name: nachricht, label: Anfang der Nachricht im Formular, type: string }
+          - name: weg
+            label: So läuft es
+            type: object
+            fields:
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - name: schritte
+                label: Schritte
+                type: list
+                fields:
+                  - { name: wort, label: Schritt, type: string, required: true }
+                  - { name: text, label: Text, type: text }
+              - { name: danach, label: Satz danach, type: string, hint: "Links mit [Text](#abschnitt)." }
+          - name: mensch
+            label: Wer dahintersteht
+            type: object
+            fields:
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - { name: brief, label: Brief, type: list, hint: Ein Eintrag je Absatz. }
+              - { name: unterschrift, label: Unterschrift, type: string }
+              - name: zusagen
+                label: Zusagen
+                type: list
+                fields:
+                  - { name: satz, label: Zusage, type: string, required: true }
+                  - { name: text, label: Erklärung, type: string }
+          - name: fragen
+            label: Fragen
+            type: object
+            fields:
+              - name: angekommen
+                label: Ankunft
+                type: object
+                fields:
+                  - { name: titel, label: Überschrift, type: string }
+                  - { name: text, label: Text, type: text }
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - name: fragen
+                label: Fragen und Antworten
+                type: list
+                fields:
+                  - { name: frage, label: Frage, type: string, required: true }
+                  - { name: antwort, label: Antwort, type: text, required: true }
+                  - { name: antwort_preise, label: Antwort in der Fassung mit Preisen, type: text, hint: Leer lassen, wenn die Antwort für beide passt. }
+          - name: nacht
+            label: Kontakt
+            type: object
+            fields:
+              - { name: kennung, label: Kennung, type: string }
+              - { name: titel, label: Überschrift, type: list, hint: Zwei Zeilen, die zweite erscheint leiser. }
+              - { name: text, label: Text, type: text }
+              - { name: mail_vor, label: Worte vor der E-Mail-Adresse, type: string }
+
   - name: impressum
     label: Impressum
     icon: legal

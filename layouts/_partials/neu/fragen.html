@@ -1,0 +1,84 @@
+{{- /*
+  Scene "fragen" of /neu/ (package E): arrival at night. A large phone
+  stands in the field like a barn door, its screen lit; the tractor rolls
+  up with its lights on and stops in front of it. First a short head-up on
+  the left ("arrived"), then the screen shows the home screen with the real
+  app icons of Horizont, then the frequent questions on the same screen
+  (details and summary: works without JavaScript, several may be open).
+  The stop goes on into "nacht", where the screen carries the form.
+
+  The screen is a rectangle anchor of the stage (tor-schirm); without the
+  stage the board stands at its own fallback (--kn-*-fest). Words:
+  texte.fragen in content/neu.md.
+*/ -}}
+{{- $t := .t -}}
+{{- $hz := site.Data.horizont -}}
+
+{{- /* ---- The app icons as small files (the same files as in "flur") ---- */ -}}
+{{- $apps := slice "kalkar-it" "kalkar-kompakt" "knx" "panzergefecht" "landbote" "gemarkung" "streuwerk" -}}
+{{- $icons := slice -}}
+{{- range $apps }}
+  {{- $datei := partial "horizont/app-icon.html" (dict "product" . "size" 64) | replaceRE `hzi[0-9]+` "hzi" | resources.FromString (printf "neu/app/%s.svg" .) | minify | fingerprint }}
+  {{- $icons = $icons | append $datei.RelPermalink }}
+{{- end -}}
+
+{{- /* ---- The picture of the reading version ----
+       Night: the phone gate right of the middle, propped up like a barn
+       door, a pool of light before it, the real icons on its screen; the
+       tractor in front with its lights on; far off church tower, town hall
+       and two lit roofs. The stars are for the reading version only (the
+       stage has its own sky). */ -}}
+{{- $haus := `<g transform="translate(%d 558)"><path d="M0 0V-24L16 -37L32 -24V0Z" fill="var(--kn-b-fern)"/><rect x="6" y="-18" width="6" height="7" fill="var(--kn-b-licht)"/><rect x="20" y="-18" width="6" height="7" fill="var(--kn-b-licht)"/></g>` -}}
+{{- $sterne := "" -}}
+{{- range slice "120 90 1.6" "260 210 1.2" "410 60 1.4" "560 150 1" "700 40 1.5" "840 236 1.1" "980 96 1.3" "1120 30 1" "1260 180 1.6" "1390 80 1.1" "1500 250 1.3" "620 320 1" "180 360 1.1" "1330 360 1" }}
+  {{- $p := split . " " }}
+  {{- $sterne = printf `%s<circle cx="%s" cy="%s" r="%s"/>` $sterne (index $p 0) (index $p 1) (index $p 2) }}
+{{- end -}}
+{{- $kacheln := "" -}}
+{{- range $i, $u := $icons }}
+  {{- $kacheln = printf `%s<image href="%s" x="%d" y="%d" width="72" height="72"/>` $kacheln $u (add 874 (mul (mod $i 4) 100)) (add 170 (mul (div $i 4) 100)) }}
+{{- end -}}
+{{- $mitte := printf `<g class="kn-fragen__sterne" fill="#E7E7E0">%s</g>%s%s<path d="M846 330L784 690H800L862 330Z" fill="var(--kn-b-holz-2)"/><path d="M1274 330L1336 690H1320L1258 330Z" fill="var(--kn-b-holz-2)"/><ellipse cx="1060" cy="702" rx="310" ry="18" fill="var(--kn-b-licht)" fill-opacity=".16"/><rect x="820" y="92" width="480" height="598" rx="58" fill="var(--kn-b-tinte)"/><rect x="836" y="108" width="448" height="566" rx="44" fill="#121311" stroke="var(--kn-b-licht)" stroke-opacity=".5" stroke-width="3"/><path d="M1056 118l6 5-6 5" fill="none" stroke="#9DB98C" stroke-width="2.5"/><rect x="1010" y="654" width="100" height="5" rx="2.5" fill="#656760"/>%s` $sterne (printf $haus 1370) (printf $haus 1416) $kacheln -}}
+{{- $vorn := `<path d="M695 727L820 680V800Z" fill="var(--kn-b-licht)" fill-opacity=".14"/>` -}}
+{{ partial "neu/bild.html" (dict "stufe" 5 "tx" 520 "fern" (slice (dict "name" "kirchturm" "x" 300 "h" 120) (dict "name" "rathaus" "x" 430 "h" 76)) "mitte" ($mitte | safeHTML) "vorn" ($vorn | safeHTML)) }}
+
+{{- /* ---- Arrived: a short head-up on the left ---- */}}
+{{- /* Not a headline: it would stand before "Kurz gefragt." and belong to
+       the scene before in the outline. */}}
+<div class="kn-tafel kn-tafel--hud kn-fragen__angekommen" data-kn-platz="links" data-kn-von="0.02" data-kn-bis="0.18" data-kn-von-m="0.02" data-kn-bis-m="0.11">
+  <div class="kn-tafel__inhalt">
+    <p class="kn-fragen__angekommen-titel">{{ $t.angekommen.titel }}</p>
+    <p class="kn-text">{{ $t.angekommen.text }}</p>
+  </div>
+</div>
+
+{{- /* ---- The screen lights up: the home screen with the real icons (decoration) ---- */}}
+{{- $tor := "--kn-ax-fest: 52.3%; --kn-ay-fest: 11svh; --kn-aw-fest: 28vw; --kn-ah-fest: 63svh" }}
+<div class="kn-tafel kn-tafel--handy kn-anker kn-anker--immer kn-fragen__start" data-kn-anker="tor-schirm" data-kn-platz="halt"
+  data-kn-von="0.04" data-kn-bis="0.20" data-kn-von-m="0.12" data-kn-bis-m="0.20" aria-hidden="true" style="{{ $tor | safeCSS }}">
+  <div class="kn-tafel__inhalt">
+    <ul class="kn-fragen__apps">
+      {{- range $i, $u := $icons }}
+      <li style="{{ printf "--kn-i: %d" $i | safeCSS }}"><img src="{{ $u }}" width="56" height="56" alt=""></li>
+      {{- end }}
+    </ul>
+    <span class="kn-fragen__punkte"><i></i><i></i><i></i></span>
+  </div>
+</div>
+
+{{- /* ---- The questions on the screen ---- */}}
+<div class="kn-tafel kn-tafel--handy kn-anker kn-anker--immer kn-fragen__fragen" data-kn-anker="tor-schirm" data-kn-platz="halt" data-kn-rolle
+  data-kn-von="0.20" data-kn-bis="0.96" style="{{ $tor | safeCSS }}">
+  <div class="kn-tafel__inhalt">
+    <p class="kn-kennung">{{ $t.kennung }}</p>
+    {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-fragen-titel") }}
+    <div class="kn-fragen__liste">
+      {{- range $t.fragen }}
+      <details class="kn-fragen__frage">
+        <summary>{{ .frage }}</summary>
+        <p class="kn-fragen__antwort">{{ cond (and $.preise .antwort_preise) .antwort_preise .antwort }}</p>
+      </details>
+      {{- end }}
+    </div>
+  </div>
+</div>

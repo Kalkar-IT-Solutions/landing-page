@@ -1,0 +1,167 @@
+{{- /*
+  Scene "flur" of /neu/ (package E): the own projects as seven fields
+  behind the dyke, in the evening. The tractor stops in front of the middle
+  field; the head-up on the left names the field, small wooden signs stand
+  over the parcels (from 840 px, bound to the anchors feld-<key> of the
+  stage), and on the right one head-up card after the other tells what
+  grows there. Ripeness, name, colour and address come from the pages and
+  the data of Horizont, never from this file:
+
+    seite: in the texts   the page exists: its title and address; while its
+                          Params.arbeit.status is set "Vorschau", else "läuft"
+                          (Kalkar Kompakt läuft, Redaktion shows its demo)
+    flur: in the texts    site.Data.flur.gemarkungen by id: name and address
+                          from the entry; status Vorschau -> "Vorschau", else
+                          "läuft" (Busclear, Panzergefecht)
+    neither               "in Arbeit", no link, name from Horizont's product
+
+  Words: texte.flur in content/neu.md. The app icons are Horizont's
+  (horizont/app-icon.html), published once as small SVG files and used as
+  images; Redaktion has no icon of its own and takes the sign of Kalkar IT
+  (horizont/mark.html) on a tile. The stage reads data-kn-reife of the cards
+  for the height of the stalks.
+*/ -}}
+{{- $t := .t -}}
+{{- $hz := site.Data.horizont -}}
+{{- $wort := $t.reife -}}
+
+{{- /* ---- The projects, derived ---- */ -}}
+{{- $projekte := slice -}}
+{{- range $t.projekte }}
+  {{- $reife := "arbeit" }}{{ $url := "" }}{{ $name := "" }}
+  {{- $farbe := "" }}{{ $farbeHell := "" }}
+  {{- with .produkt }}{{ with index $hz.color.product . }}
+    {{- $name = .name }}{{ $farbe = .dark.accent }}{{ $farbeHell = .light.accent }}
+  {{- end }}{{ end }}
+  {{- with .seite }}{{ with site.GetPage . }}
+    {{- $name = .Title }}{{ $url = .RelPermalink }}
+    {{- $status := "" }}{{ with .Params.arbeit }}{{ $status = .status | default "" }}{{ end }}
+    {{- $reife = cond (ne (string $status) "") "vorschau" "laeuft" }}
+  {{- end }}{{ end }}
+  {{- with .flur }}{{ $id := . }}{{ range site.Data.flur.gemarkungen }}{{ if eq .id $id }}
+    {{- $name = .name }}{{ $url = printf "%s%s" .site .path }}
+    {{- $reife = cond (eq .status "Vorschau") "vorschau" "laeuft" }}
+  {{- end }}{{ end }}{{ end }}
+  {{- /* No product of Horizont (Redaktion): the willow green of Kalkar IT. */}}
+  {{- if not $farbe }}
+    {{- $farbe = index $hz.color.mark "kalkar-it" "prompt" "dark" }}
+    {{- $farbeHell = index $hz.color.mark "kalkar-it" "prompt" "light" }}
+  {{- end }}
+  {{- if not $name }}{{ errorf "neu/flur: no name for the project %q" .key }}{{ end }}
+  {{- $projekte = $projekte | append (dict "key" .key "produkt" .produkt "name" $name "url" $url "reife" $reife
+      "farbe" $farbe "farbeHell" $farbeHell "gattung" .gattung "text" .text "linktext" .linktext) }}
+{{- end -}}
+{{- if ne (len $projekte) 7 }}{{ errorf "neu/flur: the headline says seven fields, content/neu.md lists %d projects" (len $projekte) }}{{ end -}}
+
+{{- /* ---- App icons as small files, one per project ---- */ -}}
+{{- $icons := dict -}}
+{{- range $projekte }}
+  {{- $svg := "" }}
+  {{- with .produkt }}
+    {{- $svg = partial "horizont/app-icon.html" (dict "product" . "size" 64) | replaceRE `hzi[0-9]+` "hzi" }}
+  {{- else }}
+    {{- $mk := index $hz.color.mark "kalkar-it" }}
+    {{- $svg = printf "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" rx=\"22.4\" fill=\"%s\"/>%s</svg>" $mk.icon.field (partial "horizont/mark.html" (dict "product" "kalkar-it" "size" 100 "color" $mk.prompt.dark)) }}
+  {{- end }}
+  {{- /* Stable ids inside the file, so every scene gets the same file. */}}
+  {{- $datei := $svg | resources.FromString (printf "neu/app/%s.svg" (.produkt | default .key)) | minify | fingerprint }}
+  {{- $icons = merge $icons (dict .key $datei.RelPermalink) }}
+{{- end -}}
+
+{{- /* ---- The picture of the reading version ----
+       Seven strips running to the horizon, each in the colour of its
+       project, the stalks as high as the project is ripe, a sign post at
+       the near edge. The low sun on the right is for the reading version
+       only (the stage has its own). */ -}}
+{{- $hoehe := dict "laeuft" 1.0 "vorschau" 0.55 "arbeit" 0.2 -}}
+{{- $mitte := `<g class="kn-flur__sonne"><path d="M1296.2 558A52 52 0 1 1 1383.8 558Z" fill="var(--kn-sonne)"/><circle cx="1340" cy="530" r="23" fill="var(--kn-kern)"/></g>` -}}
+{{- range $i, $f := $projekte }}
+  {{- $nl := add 85.0 (mul (float $i) 205.714) }}{{ $nr := sub (add 80.0 (mul (float (add $i 1)) 205.714)) 5.0 }}
+  {{- $fl := add 502.0 (mul (float $i) 85.714) }}{{ $fr := sub (add 500.0 (mul (float (add $i 1)) 85.714)) 2.0 }}
+  {{- $m := index $hoehe .reife }}
+  {{- $halme := "" }}
+  {{- range $tt := slice 0.1 0.28 0.46 0.64 0.82 }}
+    {{- $y := add 598.0 (mul $tt 174.0) }}
+    {{- $li := add $fl (mul (sub $nl $fl) $tt) }}{{ $re := add $fr (mul (sub $nr $fr) $tt) }}
+    {{- $h := mul $m (add 8.0 (mul 40.0 $tt)) }}
+    {{- range $k := seq 0 6 }}
+      {{- $x := add $li (mul (sub $re $li) (div (add (float $k) 0.5) 7.0)) }}
+      {{- $halme = printf "%sM%.1f %.1fv-%.1f" $halme $x $y $h }}
+    {{- end }}
+  {{- end }}
+  {{- $pf := add $nl (div (sub $nr $nl) 2.0) }}
+  {{- $mitte = printf `%s<path d="M%.1f 598H%.1fL%.1f 772H%.1fZ" style="fill:color-mix(in srgb, %s 34%%, var(--kn-b-acker))"/><path d="%s" fill="none" stroke="%s" stroke-width="3" stroke-linecap="round"/><rect x="%.1f" y="738" width="5" height="34" fill="var(--kn-b-holz-2)"/><rect x="%.1f" y="726" width="34" height="18" rx="2" fill="var(--kn-b-holz)"/><rect x="%.1f" y="731" width="8" height="8" fill="%s"/>`
+      $mitte $fl $fr $nr $nl .farbeHell $halme .farbeHell (sub $pf 2.5) (sub $pf 17.0) (sub $pf 12.0) .farbeHell }}
+{{- end -}}
+{{ partial "neu/bild.html" (dict "stufe" 5 "tx" 705 "fern" (slice (dict "name" "pappeln" "x" 230 "h" 96) (dict "name" "pappeln" "x" 1440 "h" 84)) "mitte" ($mitte | safeHTML)) }}
+
+{{- /* ---- Head-up on the left: what grows here ---- */}}
+<div class="kn-tafel kn-tafel--hud kn-flur__titel" data-kn-platz="links" data-kn-rolle data-kn-von="0.04" data-kn-bis="0.24" data-kn-von-m="0.04" data-kn-bis-m="0.20">
+  <div class="kn-tafel__inhalt">
+    <a class="kn-link kn-flur__sprung" href="#weg">{{ $t.sprung }}</a>
+    <p class="kn-kennung">{{ $t.kennung }}</p>
+    {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-flur-titel") }}
+    <p class="kn-text">{{ $t.text }}</p>
+    <ul class="kn-flur__legende">
+      {{- range slice "laeuft" "vorschau" "arbeit" }}
+      <li class="kn-flur__reife" data-kn-reife="{{ . }}"><span class="kn-flur__halme" aria-hidden="true"><i></i><i></i><i></i></span>{{ index $wort . }}</li>
+      {{- end }}
+    </ul>
+  </div>
+</div>
+
+{{- /* ---- Signs over the parcels: from 840 px in the ride, decoration (the cards say the same) ---- */}}
+{{- range $i, $f := $projekte }}
+<div class="kn-tafel kn-tafel--schild kn-anker kn-flur__schild" data-kn-anker="feld-{{ .key }}" data-kn-feld="{{ .key }}" data-kn-reife="{{ .reife }}"
+  data-kn-von="0.20" data-kn-bis="0.90" aria-hidden="true"
+  style="{{ printf "--kn-projekt: %s; --kn-ax-fest: %.1f%%; --kn-ay-fest: 60svh" .farbeHell (add 10.0 (mul (float $i) 13.333)) | safeCSS }}">
+  <div class="kn-tafel__inhalt">
+    <img class="kn-flur__schildicon" src="{{ index $icons .key }}" width="40" height="40" alt="">
+    <p class="kn-flur__schildname">{{ .name }}</p>
+    <p class="kn-flur__reife"><span class="kn-flur__halme"><i></i><i></i><i></i></span>{{ index $wort .reife }}</p>
+  </div>
+</div>
+{{- end }}
+
+{{- /* ---- One head-up card per project, on the right; in the reading version a grid ---- */}}
+{{- $zeiten := slice (slice "0.24" "0.33") (slice "0.33" "0.42") (slice "0.42" "0.51") (slice "0.51" "0.60") (slice "0.60" "0.69") (slice "0.69" "0.78") (slice "0.78" "0.87") }}
+{{- $shot := resources.Get "screens/knx-overview-phone.png" }}
+<div class="kn-flur__karten">
+  {{- range $i, $f := $projekte }}
+  {{- $z := index $zeiten $i }}
+  {{- $handy := and (eq .key "busclear") $shot }}
+  <article class="kn-tafel kn-tafel--hud kn-flur__karte{{ if $handy }} kn-flur__karte--handy{{ end }}" data-kn-platz="rechts" data-kn-rolle
+    data-kn-zeig="{{ .key }}" data-kn-reife="{{ .reife }}" data-kn-von="{{ index $z 0 }}" data-kn-bis="{{ index $z 1 }}" data-kn-da
+    style="{{ printf "--kn-projekt: %s" .farbe | safeCSS }}">
+    <div class="kn-tafel__inhalt">
+      <img class="kn-flur__icon" src="{{ index $icons .key }}" width="64" height="64" alt="">
+      <div class="kn-flur__kopf">
+        <h3 class="kn-gross">{{ .name }}</h3>
+        <p class="kn-flur__unter"><span class="kn-flur__gattung">{{ .gattung }}</span> <span class="kn-flur__reife"><span class="kn-flur__halme" aria-hidden="true"><i></i><i></i><i></i></span>{{ index $wort .reife }}</span></p>
+      </div>
+      <p class="kn-text kn-flur__text">{{ .text }}</p>
+      {{- if and .url .linktext }}
+      <p class="kn-flur__link"><a class="kn-link" href="{{ .url }}">{{ .linktext }}</a></p>
+      {{- end }}
+      {{- if $handy }}
+      {{- /* The real overview of Busclear in its phone, as in scene.html. */}}
+      {{- $s1 := $shot.Resize "200x webp" }}{{ $s2 := $shot.Resize "400x webp" }}
+      <figure class="hz-device hz-device--iphone kn-flur__handy" aria-hidden="true">
+        <div class="hz-device-screen">
+          <img src="{{ $s1.RelPermalink }}" srcset="{{ $s1.RelPermalink }} 200w, {{ $s2.RelPermalink }} 400w" sizes="96px"
+            width="{{ $s1.Width }}" height="{{ $s1.Height }}" alt="" loading="lazy" decoding="async">
+        </div>
+      </figure>
+      {{- end }}
+    </div>
+  </article>
+  {{- end }}
+</div>
+
+{{- /* ---- Something similar? ---- */}}
+<div class="kn-tafel kn-tafel--hud kn-flur__aehnlich" data-kn-platz="rechts" data-kn-von="0.88" data-kn-bis="0.96">
+  <div class="kn-tafel__inhalt">
+    <p class="kn-text">{{ $t.zeile }}</p>
+    <div class="kn-knoepfe">{{ partial "neu/anfrage.html" $t.knopf }}</div>
+  </div>
+</div>

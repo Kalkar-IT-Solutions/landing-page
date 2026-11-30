@@ -1,0 +1,139 @@
+{{- /*
+  Scene "betrieb" of /neu/ (package D): a farm on the Lower Rhine with a
+  farm shop by the way. The tractor gets its wide tyres, reads in the cab
+  display that an old web page still hangs at the shop, and stops in front
+  of the barn door: what one knows, what becomes of it, the services.
+
+  Inside of the sticky box only (the frame comes from layouts/neu.html), in
+  the order of the ride:
+    .kn-bild                  the drawing (reading version, and the ride until
+                              the stage has drawn): farmhouse with a half-hipped
+                              roof, barn, two silos, the shop sign with the new
+                              web page; the old one stands by the way
+    display  0.04 to 0.21     cab display over the tractor (place traktor)
+    halt     0.24 to 0.88     the barn door (material scheunentor), carries the h2;
+                              on top the shop sign, where a new web page builds
+                              up from lines in four steps (--kn-tp, ride only)
+  Every word comes from texte.betrieb and texte.gemeinsam in content/neu.md.
+*/ -}}
+{{- $t := .t -}}
+{{- $g := .g -}}
+
+{{- /* The farm, foot on y 690, middle near x 860: silos, barn, house, and the
+       farm shop by the dyke with its sign. Tones of base.css, so it turns to
+       night by itself. */ -}}
+{{- $hof := `<g class="kn-betrieb__hof">
+  <rect x="1094" y="486" width="36" height="204" fill="var(--kn-b-metall)"/>
+  <rect x="1114" y="486" width="16" height="204" fill="var(--kn-b-metall-2)"/>
+  <path d="M1094 486a18 14 0 0 1 36 0z" fill="var(--kn-b-metall-2)"/>
+  <rect x="1136" y="514" width="30" height="176" fill="var(--kn-b-metall)"/>
+  <rect x="1152" y="514" width="14" height="176" fill="var(--kn-b-metall-2)"/>
+  <path d="M1136 514a15 12 0 0 1 30 0z" fill="var(--kn-b-metall-2)"/>
+  <path d="M832 612L864 462H1064L1094 612Z" fill="var(--kn-b-dach)"/>
+  <path d="M832 612L864 462H878L848 612Z" fill="var(--kn-b-dach-2)"/>
+  <rect x="844" y="612" width="238" height="78" fill="var(--kn-b-holz)"/>
+  <rect x="1046" y="612" width="36" height="78" fill="var(--kn-b-holz-2)"/>
+  <rect x="922" y="626" width="86" height="64" fill="var(--kn-b-holz-2)"/>
+  <path d="M922 626L1008 690M1008 626L922 690" stroke="var(--kn-b-holz)" stroke-width="5"/>
+  <rect x="868" y="630" width="26" height="20" fill="var(--kn-b-fenster)"/>
+  <path d="M620 610L730 486L840 610Z" fill="var(--kn-b-ziegel)"/>
+  <path d="M640 610H820L770 540H690Z" fill="var(--kn-b-putz)"/>
+  <path d="M690 540L730 494L770 540Z" fill="var(--kn-b-ziegel-2)"/>
+  <rect x="640" y="608" width="180" height="82" fill="var(--kn-b-putz)"/>
+  <rect x="640" y="676" width="180" height="14" fill="var(--kn-b-putz-2)"/>
+  <rect x="718" y="558" width="24" height="24" fill="var(--kn-b-fenster)"/>
+  <rect x="656" y="624" width="24" height="30" fill="var(--kn-b-fenster)"/>
+  <rect x="694" y="624" width="24" height="30" fill="var(--kn-b-fenster)"/>
+  <rect x="734" y="634" width="28" height="56" fill="var(--kn-b-holz-2)"/>
+  <rect x="780" y="624" width="24" height="30" fill="var(--kn-b-fenster)"/>
+</g>
+<g class="kn-betrieb__laden">
+  <rect x="1250" y="700" width="6" height="70" fill="var(--kn-b-holz-2)"/>
+  <rect x="1334" y="700" width="6" height="70" fill="var(--kn-b-holz-2)"/>
+  <rect x="1238" y="630" width="114" height="76" rx="3" fill="var(--kn-b-holz-2)"/>
+  <rect x="1244" y="636" width="102" height="64" rx="1" fill="var(--kn-b-putz)"/>
+  <rect x="1250" y="641" width="90" height="7" fill="var(--kn-b-tinte)"/>
+  <rect x="1250" y="653" width="40" height="28" fill="var(--kn-b-land-2)"/>
+  <rect x="1296" y="655" width="42" height="4" fill="var(--kn-b-metall-2)"/>
+  <rect x="1296" y="663" width="36" height="4" fill="var(--kn-b-metall-2)"/>
+  <rect x="1296" y="671" width="40" height="4" fill="var(--kn-b-metall-2)"/>
+  <rect x="1296" y="683" width="24" height="10" rx="2" fill="var(--kn-b-laub)"/>
+  <rect x="1262" y="736" width="70" height="6" fill="var(--kn-b-holz)"/>
+  <rect x="1266" y="742" width="5" height="28" fill="var(--kn-b-holz-2)"/>
+  <rect x="1323" y="742" width="5" height="28" fill="var(--kn-b-holz-2)"/>
+  <rect x="1268" y="722" width="26" height="14" fill="var(--kn-b-holz-2)"/>
+  <rect x="1300" y="722" width="26" height="14" fill="var(--kn-b-holz-2)"/>
+  <circle cx="1275" cy="721" r="5" fill="var(--kn-b-ziegel)"/><circle cx="1286" cy="721" r="5" fill="var(--kn-b-ziegel-2)"/>
+  <circle cx="1307" cy="720" r="6" fill="var(--kn-b-laub)"/><circle cx="1319" cy="721" r="5" fill="var(--kn-b-laub-2)"/>
+</g>` -}}
+{{- $vorn := partial "neu/altlast.html" (dict "g" $.g "art" "webseite" "x" 1040 "y" 806 "h" 150) -}}
+{{ partial "neu/bild.html" (dict "stufe" 3 "tx" 560 "mitte" ($hof | safeHTML) "vorn" $vorn "fern" (slice (dict "name" "kopfweide" "x" 360 "h" 92) (dict "name" "pappeln" "x" 1440 "h" 116))) }}
+
+<div class="kn-tafel kn-tafel--display kn-betrieb__display" data-kn-platz="traktor" data-kn-von="0.04" data-kn-bis="0.21" style="--kn-ax-fest: 41%">
+  <div class="kn-tafel__kopf" aria-hidden="true"><span>&gt;</span><i class="kn-betrieb__cursor"></i></div>
+  <div class="kn-tafel__inhalt">
+    <p>{{ with $t.display_bild }}<span class="kn-nur-vorlesen">{{ . }} </span>{{ end }}{{ $t.display }}</p>
+  </div>
+</div>
+
+<div class="kn-tafel kn-tafel--halt" data-kn-material="scheunentor" data-kn-platz="halt" data-kn-rolle data-kn-von="0.24" data-kn-bis="0.88">
+  <div class="kn-tafel__inhalt">
+    <div class="kn-betrieb__kopf">
+      <div>
+        <p class="kn-kennung">{{ $t.kennung }}</p>
+        {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-betrieb-titel") }}
+      </div>
+      {{- /* The shop sign: a new web page builds up from lines, header,
+             picture, three lines of text, a button in willow green. */}}
+      <svg class="kn-betrieb__schild" viewBox="0 0 360 190" aria-hidden="true" focusable="false">
+        <rect x="76" y="150" width="10" height="40" fill="#8C6638"/>
+        <rect x="274" y="150" width="10" height="40" fill="#8C6638"/>
+        <rect x="38" y="6" width="284" height="150" rx="4" fill="#8C6638"/>
+        <rect x="48" y="16" width="264" height="130" rx="2" fill="#FAFAF7"/>
+        <g class="kn-betrieb__stufe" style="--n: 0">
+          <rect x="60" y="27" width="240" height="16" rx="2" fill="none" stroke="#3A3B35" stroke-width="2"/>
+          <circle cx="71" cy="35" r="4" fill="#3A3B35"/>
+          <path d="M232 35h14M252 35h14M272 35h18" stroke="#3A3B35" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g class="kn-betrieb__stufe" style="--n: 1">
+          <rect x="60" y="53" width="112" height="80" rx="2" fill="#B4C7A2"/>
+          <path d="M60 110Q92 94 124 106T172 100V133H60Z" fill="#9DB98C"/>
+        </g>
+        <g class="kn-betrieb__stufe" style="--n: 2">
+          <path d="M186 60h104M186 75h90M186 90h98" stroke="#8A8B84" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="kn-betrieb__stufe" style="--n: 3">
+          <rect x="186" y="108" width="68" height="24" rx="5" fill="#5A7A4E"/>
+        </g>
+      </svg>
+    </div>
+    <div class="kn-station">
+      <div class="kn-station__kennen">
+        <h3 class="kn-station__kopf">{{ $g.kennen_kopf }}</h3>
+        <p>{{ $t.kennen }}</p>
+        <p class="kn-station__ok" aria-hidden="true"><span>{{ $g.ok }}</span></p>
+      </div>
+      <div class="kn-station__mache">
+        <h3 class="kn-station__kopf">{{ $g.mache_kopf }}</h3>
+        <p>{{ $t.mache }}</p>
+      </div>
+    </div>
+    <dl class="kn-leistungen">
+      {{- range $t.leistungen }}
+      {{ partial "neu/leistung.html" (dict "l" . "preise" $.preise) }}
+      {{- end }}
+    </dl>
+    {{- with .preise }}
+    {{ partial "neu/preishinweis.html" (dict "preise" . "hinweis" .daten.betriebe.hinweis) }}
+    {{- else }}
+    <p class="kn-preisnotiz">{{ $t.preisnotiz }}</p>
+    {{- end }}
+    <p class="kn-text kn-betrieb__hinweis">{{ .seite.RenderString (dict "display" "inline") $t.hinweis }}</p>
+    {{- with $t.zeile }}
+    <p class="kn-gross kn-betrieb__zeile">{{ . }}</p>
+    {{- end }}
+    <div class="kn-knoepfe">
+      {{ partial "neu/anfrage.html" (dict "text" $t.knopf.text "nachricht" $t.knopf.nachricht) }}
+    </div>
+  </div>
+</div>

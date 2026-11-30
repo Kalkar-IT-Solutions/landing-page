@@ -1,0 +1,40 @@
+/* Section "nacht" of /neu/ (layouts/_partials/neu/nacht.html): the goal.
+   The contact form on the screen of the phone gate (kn-tafel--handy,
+   base.css), and in the sky, where the sun rose, the sign > with a cursor
+   blinking once a second. Every selector starts with .kn-nacht. */
+
+/* ---- The sign in the sky (ride only) ----------------------------------- */
+
+/* As large as the sun of the morning, its middle where the sun rose
+   (10vw), standing on the horizon line, behind the boards. */
+.kn-nacht .kn-nacht__zeichen { display: none; }
+html.kn-fahrt .kn-nacht .kn-nacht__zeichen {
+  --kn-z: clamp(72px, 11vw, 168px);
+  display: block; z-index: 1;
+  left: calc(10vw - var(--kn-z) * 0.34); top: calc(var(--kn-horizont) - var(--kn-z));
+  width: auto; max-height: none; overflow: visible;
+  color: #9DB98C;
+}
+.kn-nacht .kn-nacht__prompt { display: block; height: var(--kn-z, 120px); width: auto; overflow: visible; }
+.kn-nacht .kn-nacht__prompt path { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: square; }
+.kn-nacht .kn-nacht__strich { fill: currentColor; }
+html.kn-fahrt:not(.kn-ruhe) .kn-nacht .kn-nacht__zeichen[data-kn-an] .kn-nacht__strich { animation: kn-nacht-blinken 1s steps(1) infinite; }
+@keyframes kn-nacht-blinken {
+  50% { opacity: 0; }
+}
+
+/* ---- The form on the screen ---------------------------------------------- */
+
+.kn-nacht .kn-nacht__kontakt .kn-titel--tafel { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); }
+.kn-nacht .kn-nacht__formular { padding-top: var(--s-8); }
+.kn-nacht .kn-nacht__mail { overflow-wrap: anywhere; }
+/* On a phone the screen fills the sky, like the phone it is. */
+@media (max-width: 839px) {
+  html.kn-fahrt .kn-nacht .kn-nacht__kontakt { height: calc(var(--kn-tafel-unten) - var(--kn-oben)); }
+}
+
+/* ---- The picture ------------------------------------------------------- */
+
+/* Stars and the sign of the drawing are for the reading version; in the
+   ride the stage has the stars and the sign stands in the sky above. */
+html.kn-fahrt .kn-nacht :is(.kn-nacht__sterne, .kn-nacht__bildzeichen) { display: none; }

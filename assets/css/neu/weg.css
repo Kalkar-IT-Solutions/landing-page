@@ -1,0 +1,50 @@
+/* Section "weg" of /neu/ (layouts/_partials/neu/weg.html): four steps
+   as head-ups, the title on the left while the steps change on the right.
+   Over each step a strip of four milestones: passed ones ticked in willow
+   green, the current one light, the way to the next one filling with the
+   scroll (--kn-tp, ride only). Every selector starts with .kn-weg. */
+
+/* ---- The strip of stones (decoration) ------------------------------------ */
+
+.kn-weg .kn-weg__leiste {
+  display: flex; align-items: flex-end;
+  padding-top: clamp(18px, 2.6vw, 34px); padding-bottom: 0;
+}
+.kn-weg .kn-weg__stein { flex: none; display: block; width: 20px; height: 24px; fill: none; stroke: #656760; stroke-width: 1.5; }
+.kn-weg .kn-weg__stein--hinter { fill: #9DB98C; stroke: #9DB98C; }
+.kn-weg .kn-weg__stein--jetzt { fill: #E7E7E0; stroke: #E7E7E0; }
+.kn-weg .kn-weg__haken { fill: none; stroke: #121311; stroke-width: 2.2; stroke-linecap: square; }
+.kn-weg .kn-weg__strecke {
+  position: relative; flex: 1 1 0; max-width: 64px; height: 2px; margin: 0 6px 5px;
+  background: #2B2D28; overflow: hidden;
+}
+.kn-weg .kn-weg__strecke i { position: absolute; inset: 0; background: #9DB98C; transform-origin: left center; scale: 0 1; }
+.kn-weg .kn-weg__strecke--hinter i { scale: 1 1; }
+html.kn-fahrt .kn-weg .kn-weg__strecke--jetzt i { scale: var(--kn-tp, 0) 1; }
+
+/* ---- The steps ---------------------------------------------------------- */
+
+.kn-weg .kn-weg__schritt > .kn-tafel__inhalt { gap: var(--s-12); }
+.kn-weg .kn-weg__wort { font-family: var(--font-serif); font-weight: 300; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.05; letter-spacing: -0.02em; }
+.kn-weg .kn-weg__danach a { color: var(--kn-weide-text); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.kn-weg .kn-weg__danach a:hover { text-decoration-thickness: 2px; }
+
+/* ---- The picture ------------------------------------------------------- */
+
+html.kn-fahrt .kn-weg .kn-weg__sonne { display: none; }
+
+/* ---- Reading version: the four steps side by side ------------------------- */
+
+html:not(.kn-fahrt) .kn-weg .kn-weg__schritte {
+  display: grid; gap: var(--kn-spalte);
+  width: min(100% - 2 * var(--kn-rand), var(--kn-breite));
+}
+html:not(.kn-fahrt) .kn-weg .kn-weg__schritte > .kn-tafel { width: auto; }
+@media (min-width: 600px) {
+  html:not(.kn-fahrt) .kn-weg .kn-weg__schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 840px) {
+  html:not(.kn-fahrt) .kn-weg .kn-weg__schritte { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html:not(.kn-fahrt) .kn-weg .kn-weg__schritt > .kn-tafel__inhalt { padding: var(--s-24); }
+  html:not(.kn-fahrt) .kn-weg .kn-weg__leiste { padding-inline: var(--s-24); }
+}

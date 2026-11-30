@@ -1,0 +1,67 @@
+{{- /*
+  Scene "einstiege" of /neu/: the inside of its sticky box; the frame comes
+  from layouts/neu.html. A field way crosses the dyke, at its far edge a
+  signpost with three arms; the old-timer stops in front of the crossing
+  (p 0.30 to 0.78) and ticks over.
+
+    the drawing     the crossing: the field way as a strip to the horizon and
+                    down the near slope, the signpost with three empty arms
+                    in wood, the old-timer before it
+    Wegweiser       one wooden board on a post that carries the h2: a plank
+                    with kennung and headline, three arms as links that
+                    point the way the tractor drives (each with a small
+                    drawing of house, farm or club house), and a plank with
+                    the quiet line below. In the ride it hangs at the tip of
+                    the signpost (anchor einstiege-wegweiser); on a phone it
+                    stands at the top of the sky.
+
+  A click on an arm goes to the stop of its station (main.js turns links to
+  a scene into a jump of the ride); without scripts the anchor does it.
+  Every word comes from texte.einstiege (.t) in content/neu.md.
+*/ -}}
+{{- $t := .t -}}
+{{- $seite := .seite -}}
+{{- /* The crossing: the field way behind the dyke runs to the horizon (two
+       tones: the way and the grass between the tracks) ... */ -}}
+{{- $mitte := `<path d="M671 770L722 558H730L781 770Z" fill="var(--kn-b-weg)"/><path d="M718 770L725 558H727L734 770Z" fill="var(--kn-b-land-2)"/>` | safeHTML -}}
+{{- /* ... and down the near slope; at the far edge of the way the signpost,
+       2.6 m, with three empty arms pointing ahead. */ -}}
+{{- $vorn := `<path d="M671 826H781L801 900H651Z" fill="var(--kn-b-weg)"/>
+    <rect x="779" y="652" width="11" height="154" fill="var(--kn-b-holz-2)"/>
+    <path d="M776 652H793L784.5 642Z" fill="var(--kn-b-holz-2)"/>
+    <g fill="var(--kn-b-holz)"><path d="M752 660H846L858 669L846 678H752Z"/><path d="M752 686H838L850 695L838 704H752Z"/><path d="M752 712H842L854 721L842 730H752Z"/></g>
+    <g fill="var(--kn-b-holz-2)"><rect x="752" y="675" width="94" height="3"/><rect x="752" y="701" width="86" height="3"/><rect x="752" y="727" width="90" height="3"/></g>` | safeHTML -}}
+{{ partial "neu/bild.html" (dict "stufe" 0 "tx" 520 "mitte" $mitte "vorn" $vorn "fern" (slice
+  (dict "name" "kopfweide" "x" 300 "h" 92)
+  (dict "name" "kopfweide" "x" 1040 "h" 104)
+  (dict "name" "kopfweide" "x" 1160 "h" 84)
+  (dict "name" "pappeln" "x" 1400 "h" 120))) }}
+{{- /* Small drawings on the arms, 120 x 72: a house with hedge and mailbox,
+       a farm with its barn and silo, the club house with its flag pole. */ -}}
+{{- $bilder := dict
+  "zuhause" `<rect width="120" height="72" rx="4" fill="#F1EFE6"/><rect y="62" width="120" height="10" fill="#9DB98C"/><rect x="4" y="50" width="24" height="13" rx="6" fill="#5A7A4E"/><rect x="34" y="36" width="56" height="27" fill="#FAFAF7"/><rect x="62" y="36" width="28" height="27" fill="#D3D1C6"/><path d="M28 38L62 13L96 38Z" fill="#BF5E43"/><path d="M62 13L96 38H62Z" fill="#A7523C"/><rect x="76" y="17" width="6" height="12" fill="#A7523C"/><rect x="40" y="42" width="10" height="9" fill="#AFC7C3"/><rect x="72" y="42" width="10" height="9" fill="#AFC7C3"/><rect x="56" y="47" width="10" height="16" fill="#8C6638"/><rect x="103" y="50" width="3" height="13" fill="#3A3B35"/><rect x="99" y="44" width="11" height="7" rx="2" fill="#5A7A4E"/>`
+  "betrieb" `<rect width="120" height="72" rx="4" fill="#F1EFE6"/><rect y="62" width="120" height="10" fill="#9DB98C"/><rect x="6" y="40" width="30" height="23" fill="#FAFAF7"/><path d="M3 42L21 26L39 42Z" fill="#BF5E43"/><rect x="11" y="46" width="7" height="7" fill="#AFC7C3"/><rect x="24" y="46" width="7" height="7" fill="#AFC7C3"/><rect x="42" y="34" width="54" height="29" fill="#A7523C"/><path d="M38 36L69 14L100 36Z" fill="#4E5058"/><path d="M69 14L100 36H69Z" fill="#3A3B35"/><rect x="58" y="42" width="22" height="21" fill="#8C6638"/><path d="M58 42L80 63M80 42L58 63" stroke="#C79C63" stroke-width="2"/><rect x="102" y="24" width="12" height="39" fill="#B9BBAF"/><rect x="108" y="24" width="6" height="39" fill="#7F8176"/><path d="M102 24A6 6 0 0 1 114 24Z" fill="#7F8176"/>`
+  "verein" `<rect width="120" height="72" rx="4" fill="#F1EFE6"/><rect y="62" width="120" height="10" fill="#9DB98C"/><rect x="8" y="42" width="80" height="21" fill="#FAFAF7"/><rect x="62" y="42" width="26" height="21" fill="#D3D1C6"/><rect x="4" y="37" width="88" height="6" fill="#4E5058"/><rect x="26" y="43" width="34" height="4" fill="#3A3B35"/><rect x="14" y="49" width="9" height="7" fill="#AFC7C3"/><rect x="66" y="49" width="9" height="7" fill="#AFC7C3"/><rect x="40" y="49" width="10" height="14" fill="#8C6638"/><rect x="102" y="8" width="2.5" height="55" fill="#3A3B35"/><path d="M104.5 10H118L114 15L118 20H104.5Z" fill="#5A7A4E"/>` -}}
+<div class="kn-tafel kn-tafel--schild kn-anker kn-einstiege__wegweiser" data-kn-anker="einstiege-wegweiser" data-kn-platz="himmel" data-kn-rolle
+  data-kn-von="0.22" data-kn-bis="0.90" style="--kn-ax-fest: 49%; --kn-ay-fest: 66svh">
+  <div class="kn-tafel__inhalt">
+    <div class="kn-einstiege__brett kn-einstiege__kopf">
+      <p class="kn-kennung">{{ $t.kennung }}</p>
+      {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-einstiege-titel") }}
+    </div>
+    <ul class="kn-einstiege__arme">
+      {{- range $t.arme }}
+      {{- $ziel := .ziel }}{{ if not (hasPrefix $ziel "#") }}{{ $ziel = relURL $ziel }}{{ end }}
+      <li>
+        <a class="kn-einstiege__arm" href="{{ $ziel }}">
+          {{- with index $bilder (strings.TrimPrefix "#" .ziel) }}
+          <svg class="kn-einstiege__bild" viewBox="0 0 120 72" width="120" height="72" aria-hidden="true" focusable="false">{{ . | safeHTML }}</svg>
+          {{- end }}
+          <span class="kn-einstiege__text"><span class="kn-einstiege__wort">{{ .wort }}</span> <span class="kn-einstiege__zeile">{{ .zeile }}</span></span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    <p class="kn-einstiege__brett kn-einstiege__leise">{{ $seite.RenderString $t.leise }}</p>
+  </div>
+</div>

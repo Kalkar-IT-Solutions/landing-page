@@ -1,0 +1,139 @@
+{{- /*
+  Scene "netz" of /neu/ (package D): no stop, walking pace past a hall with
+  solar panels and a dish at its gable, a house with a carport and wallbox,
+  a radio mast. The tractor gets its side exhaust, work lights, beacon and
+  GPS aerial, and its cab display turns the pages like an on-board computer:
+  four boards on the same place over the cab, one after the other.
+
+  Inside of the sticky box only (the frame comes from layouts/neu.html), in
+  the order of the ride:
+    .kn-bild                  the drawing: hall with PV, house with carport,
+                              mast, the radio link dashed out to the left,
+                              three lines from PV, wallbox and heat pump into
+                              one point at the house
+    Anlage        0.06 to 0.30   carries the h2; below it (hidden from screen
+                              readers) four readings, each a bar that fills
+                              with --kn-tp, then the line netz_zeile
+    Vorher, nachher  0.31 to 0.50
+    Leistungen    0.51 to 0.78   rolls if needed
+    Elektrobetriebe  0.79 to 0.95
+  One pointer (.kn-netz__zeiger) stands under the display from the roof of
+  the tractor while any page is on, so the four pages read as one screen;
+  the boards themselves drop their own pointer (netz.css) and may roll.
+*/ -}}
+{{- $t := .t -}}
+{{- $g := .g -}}
+
+{{- /* Hall, house with carport and heat pump, mast; foot on y 690. */ -}}
+{{- $anlage := `<g class="kn-netz__anlage-bild">
+  <path d="M600 578L0 516" stroke="var(--kn-b-tinte)" stroke-width="2.5" stroke-dasharray="10 9" fill="none"/>
+  <path d="M934 590L1252 478" stroke="var(--kn-b-tinte)" stroke-width="2.5" stroke-dasharray="10 9" fill="none"/>
+  <rect x="594" y="572" width="332" height="10" fill="var(--kn-b-dach-2)"/>
+  <rect x="600" y="582" width="320" height="108" fill="var(--kn-b-metall)"/>
+  <rect x="884" y="582" width="36" height="108" fill="var(--kn-b-metall-2)"/>
+  <rect x="640" y="610" width="92" height="80" fill="var(--kn-b-metall-2)"/>
+  <rect x="640" y="622" width="92" height="3" fill="var(--kn-b-metall)"/>
+  <rect x="640" y="638" width="92" height="3" fill="var(--kn-b-metall)"/>
+  <rect x="640" y="654" width="92" height="3" fill="var(--kn-b-metall)"/>
+  <rect x="640" y="670" width="92" height="3" fill="var(--kn-b-metall)"/>
+  <rect x="760" y="640" width="26" height="50" fill="var(--kn-b-tinte)"/>
+  <rect x="804" y="600" width="66" height="14" fill="var(--kn-b-fenster)"/>
+  <path d="M604 572l6 -14h20l-6 14zM630 572l6 -14h20l-6 14zM656 572l6 -14h20l-6 14zM682 572l6 -14h20l-6 14zM708 572l6 -14h20l-6 14zM734 572l6 -14h20l-6 14zM760 572l6 -14h20l-6 14zM786 572l6 -14h20l-6 14zM812 572l6 -14h20l-6 14zM838 572l6 -14h20l-6 14zM864 572l6 -14h20l-6 14zM890 572l6 -14h20l-6 14z" fill="var(--kn-b-dach)"/>
+  <rect x="920" y="588" width="8" height="4" fill="var(--kn-b-tinte)"/>
+  <ellipse cx="932" cy="590" rx="5" ry="11" fill="var(--kn-b-metall-2)"/>
+  <rect x="592" y="576" width="8" height="4" fill="var(--kn-b-tinte)"/>
+  <ellipse cx="590" cy="578" rx="4" ry="9" fill="var(--kn-b-metall-2)"/>
+  <rect x="900" y="640" width="80" height="6" fill="var(--kn-b-dach-2)"/>
+  <rect x="904" y="646" width="4" height="44" fill="var(--kn-b-tinte)"/>
+  <rect x="972" y="646" width="4" height="44" fill="var(--kn-b-tinte)"/>
+  <path d="M972 630L992 584H1078L1098 630Z" fill="var(--kn-b-ziegel)"/>
+  <path d="M998 622L1008 594H1062L1072 622Z" fill="var(--kn-b-dach)"/>
+  <path d="M1004 610H1066" stroke="var(--kn-b-glas)" stroke-width="1.5"/>
+  <rect x="980" y="630" width="110" height="60" fill="var(--kn-b-putz)"/>
+  <rect x="980" y="680" width="110" height="10" fill="var(--kn-b-putz-2)"/>
+  <rect x="1012" y="652" width="22" height="22" fill="var(--kn-b-fenster)"/>
+  <rect x="1052" y="652" width="22" height="22" fill="var(--kn-b-fenster)"/>
+  <rect x="983" y="650" width="10" height="16" rx="1" fill="var(--kn-b-tinte)"/>
+  <rect x="1094" y="662" width="24" height="28" fill="var(--kn-b-metall)"/>
+  <circle cx="1106" cy="676" r="7" fill="var(--kn-b-metall-2)"/>
+  <path d="M1040 612V638M988 650V638H1100V662" fill="none" stroke="var(--kn-b-laub)" stroke-width="2.5"/>
+  <circle cx="1040" cy="638" r="5" fill="var(--kn-b-laub)"/>
+  <path d="M1250 690L1259 430H1265L1274 690Z" fill="var(--kn-b-metall-2)"/>
+  <path d="M1254 640L1270 600M1270 640L1254 600M1256 590L1268 550M1268 590L1256 550M1258 540L1266 500M1266 540L1258 500" stroke="var(--kn-b-metall)" stroke-width="1.5"/>
+  <ellipse cx="1254" cy="478" rx="5" ry="11" fill="var(--kn-b-metall)"/>
+  <ellipse cx="1270" cy="502" rx="5" ry="10" fill="var(--kn-b-metall)"/>
+</g>` -}}
+{{- $vorn := partial "neu/altlast.html" (dict "g" $.g "art" "modem" "x" 900 "y" 806 "h" 90) -}}
+{{ partial "neu/bild.html" (dict "stufe" 4 "tx" 540 "mitte" ($anlage | safeHTML) "vorn" $vorn "fern" (slice (dict "name" "pappeln" "x" 380 "h" 104) (dict "name" "kopfweide" "x" 1440 "h" 92))) }}
+
+{{- /* Small signs of the four readings, in willow green. */ -}}
+{{- $zeichen := slice
+  `<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>`
+  `<rect x="6" y="6" width="12" height="15" rx="2"/><path d="M9.5 3h5v3M9 12h6M9 16h6"/>`
+  `<rect x="4" y="3" width="11" height="18" rx="2"/><circle cx="9.5" cy="9" r="2.5"/><path d="M15 14h3a2 2 0 0 1 2 2v5"/>`
+  `<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M7.5 6v12M12 6v12M16.5 6v12M5 18v3M19 18v3"/>`
+-}}
+
+<div class="kn-tafel kn-tafel--display kn-netz__seite kn-netz__seite--1" data-kn-platz="traktor" data-kn-rolle data-kn-von="0.06" data-kn-bis="0.30" style="--kn-ax-fest: 40%">
+  <div class="kn-tafel__kopf kn-netz__kopf" aria-hidden="true"><span>&gt;</span><span class="kn-netz__seiten"><i></i><i></i><i></i><i></i></span></div>
+  <div class="kn-tafel__inhalt">
+    <p class="kn-kennung">{{ $t.kennung }}</p>
+    {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-netz-titel") }}
+    <div class="kn-netz__anzeige" aria-hidden="true">
+      <ul class="kn-netz__werte">
+        {{- range $i, $wort := $t.anlage }}
+        <li style="--n: {{ $i }}">
+          <svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{{ index $zeichen (mod $i 4) | safeHTML }}</svg>
+          <span>{{ $wort }}</span>
+          <i class="kn-netz__balken"><b></b></i>
+        </li>
+        {{- end }}
+      </ul>
+      <p class="kn-netz__zeile">{{ $t.netz_zeile }}</p>
+    </div>
+  </div>
+</div>
+
+<article class="kn-tafel kn-tafel--display kn-netz__seite kn-netz__seite--2" data-kn-platz="traktor" data-kn-rolle data-kn-von="0.31" data-kn-bis="0.50" style="--kn-ax-fest: 40%">
+  <div class="kn-tafel__kopf kn-netz__kopf" aria-hidden="true"><span>&gt;</span><span class="kn-netz__seiten"><i></i><i></i><i></i><i></i></span></div>
+  <div class="kn-tafel__inhalt">
+    <div class="kn-netz__vorher">
+      <h3 class="kn-netz__frage">{{ $g.kennen_kopf }}</h3>
+      <p>{{ $t.kennen }}</p>
+    </div>
+    <div class="kn-netz__nachher">
+      <h3 class="kn-netz__frage">{{ $g.mache_kopf }}</h3>
+      <p>{{ $t.mache }}</p>
+    </div>
+  </div>
+</article>
+
+<div class="kn-tafel kn-tafel--display kn-netz__seite kn-netz__seite--3" data-kn-platz="traktor" data-kn-rolle data-kn-von="0.51" data-kn-bis="0.78" style="--kn-ax-fest: 40%">
+  <div class="kn-tafel__kopf kn-netz__kopf" aria-hidden="true"><span>&gt;</span><span class="kn-netz__seiten"><i></i><i></i><i></i><i></i></span></div>
+  <div class="kn-tafel__inhalt">
+    <dl class="kn-leistungen">
+      {{- range $t.leistungen }}
+      {{ partial "neu/leistung.html" (dict "l" . "preise" $.preise) }}
+      {{- end }}
+    </dl>
+    {{- with .preise }}
+    {{ partial "neu/preishinweis.html" (dict "preise" . "hinweis" .daten.netz.hinweis) }}
+    {{- end }}
+  </div>
+</div>
+
+<div class="kn-tafel kn-tafel--display kn-netz__seite kn-netz__seite--4" data-kn-platz="traktor" data-kn-rolle data-kn-von="0.79" data-kn-bis="0.95" style="--kn-ax-fest: 40%">
+  <div class="kn-tafel__kopf kn-netz__kopf" aria-hidden="true"><span>&gt;</span><span class="kn-netz__seiten"><i></i><i></i><i></i><i></i></span></div>
+  <div class="kn-tafel__inhalt">
+    {{- with $t.zeile_kennung }}
+    <p class="kn-kennung">{{ . }}</p>
+    {{- end }}
+    <p class="kn-netz__satz">{{ $t.zeile }}</p>
+    <p class="kn-netz__hinweis">{{ .seite.RenderString (dict "display" "inline") $t.hinweis }}</p>
+    <div class="kn-knoepfe">
+      {{ partial "neu/anfrage.html" (dict "text" $t.knopf.text "nachricht" $t.knopf.nachricht) }}
+    </div>
+  </div>
+</div>
+
+<i class="kn-netz__zeiger" data-kn-anker="traktor-dach" aria-hidden="true" style="--kn-ax-fest: 40%"></i>

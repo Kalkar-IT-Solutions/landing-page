@@ -1,0 +1,83 @@
+/* Section "heimnetz" of /neu/ (layouts/_partials/neu/heimnetz.html). Every
+   selector starts with .kn-heimnetz; the shared building blocks live in
+   base.css (the paper, the head band, the flight from --kn-tp).
+
+   One sheet of newspaper: the lead story, a box with the numbers, the ten
+   ticks and the way to the guide, and a second story. On the desk the
+   sheet is wider than a column of the frame, so it fits the sky in three
+   columns with hairlines between them; on a phone the stories stand one
+   below the other and the sheet rolls. */
+
+.kn-heimnetz .kn-tafel--zeitung {
+  --kn-tafel-b: min(60rem, 100% - 2 * var(--kn-rand));
+  --kn-tafel-lesen: 60rem;
+}
+
+/* The head band: the name of the paper, a double rule under it. */
+.kn-heimnetz .kn-heimnetz__kopf {
+  border-bottom: 3px double var(--kn-tinte);
+  font: 300 clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem)/1.15 var(--font-serif);
+  font-style: italic; letter-spacing: -0.01em;
+}
+.kn-heimnetz .kn-heimnetz__zeitung > .kn-tafel__inhalt {
+  gap: var(--s-24) var(--s-24);
+  padding: clamp(16px, 2vw, 28px);
+}
+
+/* Lead story. */
+.kn-heimnetz .kn-heimnetz__aufmacher { display: grid; gap: var(--s-8); align-content: start; }
+.kn-heimnetz .kn-heimnetz__aufmacher .kn-titel { font-size: clamp(1.875rem, 1.2rem + 1.8vw, 2.875rem); }
+.kn-heimnetz .kn-heimnetz__text,
+.kn-heimnetz .kn-heimnetz__meldungstext {
+  font: 300 clamp(1.125rem, 1rem + 0.35vw, 1.3125rem)/1.5 var(--font-serif);
+  hyphens: auto; overflow-wrap: break-word;
+}
+.kn-heimnetz .kn-heimnetz__text { margin-top: var(--s-4); }
+
+/* The box: the router on its shelf, the two numbers, the ten ticks. */
+.kn-heimnetz .kn-heimnetz__kasten { display: grid; gap: var(--s-12); align-content: start; }
+.kn-heimnetz .kn-heimnetz__bild {
+  display: block; width: 100%; height: clamp(96px, 15svh, 140px);
+  object-fit: contain; object-position: left bottom;
+}
+.kn-heimnetz .kn-heimnetz__zahlen { display: flex; flex-wrap: wrap; gap: var(--s-8) var(--s-24); }
+.kn-heimnetz .kn-heimnetz__zahlen li { display: grid; }
+.kn-heimnetz .kn-heimnetz__zahl { font: 300 clamp(2.75rem, 2rem + 2vw, 3.75rem)/0.85 var(--font-serif); font-variant-numeric: oldstyle-nums; letter-spacing: -0.03em; }
+.kn-heimnetz .kn-heimnetz__wort { margin-top: var(--s-4); font: 600 0.9375rem/1.3 var(--font-sans); }
+.kn-heimnetz .kn-heimnetz__haken { display: block; width: 150px; height: auto; }
+.kn-heimnetz .kn-heimnetz__haken rect { fill: #FAFAF7; stroke: var(--kn-tinte); stroke-width: 1.5; }
+.kn-heimnetz .kn-heimnetz__haken path {
+  fill: none; stroke: #47633D; stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter;
+  stroke-dasharray: 22px; stroke-dashoffset: 0;
+}
+.kn-heimnetz .kn-heimnetz__wege { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-12) var(--s-16); }
+.kn-heimnetz .kn-heimnetz__wege .kn-link { font-size: var(--kn-t-klein); }
+
+/* Second story, under a hairline (beside the others from 1000 px). */
+.kn-heimnetz .kn-heimnetz__meldung { display: grid; gap: var(--s-8); align-content: start; padding-top: var(--s-16); border-top: 1px solid var(--line-strong); }
+.kn-heimnetz .kn-heimnetz__rathaus { width: 64px; height: 66px; color: var(--kn-b-tinte); }
+.kn-heimnetz .kn-heimnetz__rathaus svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.kn-heimnetz .kn-heimnetz__h3 { font: 400 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.15 var(--font-serif); letter-spacing: -0.015em; text-wrap: balance; }
+.kn-heimnetz .kn-heimnetz__meldungstext { font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); }
+.kn-heimnetz .kn-heimnetz__meldung .kn-link { font-size: var(--kn-t-klein); }
+
+/* Columns of the paper. */
+@media (min-width: 600px) {
+  .kn-heimnetz .kn-heimnetz__zeitung > .kn-tafel__inhalt { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .kn-heimnetz .kn-heimnetz__kasten { padding-left: var(--s-24); border-left: 1px solid var(--line-strong); }
+  .kn-heimnetz .kn-heimnetz__meldung { grid-column: 1 / -1; grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--s-16); }
+  .kn-heimnetz .kn-heimnetz__rathaus { grid-row: 1 / span 3; }
+}
+@media (min-width: 1000px) {
+  .kn-heimnetz .kn-heimnetz__zeitung > .kn-tafel__inhalt { grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr) minmax(0, 1fr); }
+  .kn-heimnetz .kn-heimnetz__meldung { grid-column: auto; grid-template-columns: minmax(0, 1fr); padding: 0 0 0 var(--s-24); border-top: 0; border-left: 1px solid var(--line-strong); }
+  .kn-heimnetz .kn-heimnetz__rathaus { grid-row: auto; }
+}
+
+/* In the ride: the ten boxes tick one after the other while the paper lies
+   still (box n from tp 0.25 + n * 0.045), and untick when one scrolls back.
+   The drawn sheet of the picture stays for the reading version. */
+html.kn-fahrt .kn-heimnetz .kn-heimnetz__haken path {
+  stroke-dashoffset: calc(22px * (1 - clamp(0, (var(--kn-tp, 1) - 0.25 - var(--n) * 0.045) / 0.035, 1)));
+}
+html.kn-fahrt .kn-heimnetz .kn-heimnetz__blatt-bild { display: none; }

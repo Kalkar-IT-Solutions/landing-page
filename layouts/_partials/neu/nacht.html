@@ -1,0 +1,50 @@
+{{- /*
+  Scene "nacht" of /neu/ (package E): the goal. The tractor stands before
+  the phone gate with its lights on, and the screen of the gate carries the
+  contact form (kontakt-form.html with the words of the start page,
+  site.Home.Params.form, its answer "ok" from texte.gemeinsam.form_ok in
+  the first person; the primary button on the right). Where the sun
+  rose in the morning, the sign > stands on the line, the cursor behind it
+  blinking. From p 0.9 the foot folds out under the head line (base.css).
+
+  The screen is the rectangle anchor tor-schirm of the stage from 840 px;
+  on a phone the board fills the sky (place halt). The request dialog for
+  every button of the page stands once in the foot (layouts/neu.html).
+  Words: texte.nacht in content/neu.md, the address from
+  site.Params.contactMail.
+*/ -}}
+{{- $t := .t -}}
+{{- $mail := site.Params.contactMail -}}
+
+{{- /* ---- The picture of the reading version ----
+       Like "fragen", the gate larger: on its screen the form as lines with
+       the button on the right; left the sign > on the line (in the ride the
+       sign in the sky below takes its place). */ -}}
+{{- $haus := `<g transform="translate(%d 558)"><path d="M0 0V-24L16 -37L32 -24V0Z" fill="var(--kn-b-fern)"/><rect x="6" y="-18" width="6" height="7" fill="var(--kn-b-licht)"/><rect x="20" y="-18" width="6" height="7" fill="var(--kn-b-licht)"/></g>` -}}
+{{- $sterne := "" -}}
+{{- range slice "330 70 1.5" "470 200 1.1" "610 40 1.3" "760 140 1" "1290 60 1.6" "1400 210 1.2" "1530 100 1.4" "560 330 1" "1460 360 1.1" "380 300 1.2" }}
+  {{- $p := split . " " }}
+  {{- $sterne = printf `%s<circle cx="%s" cy="%s" r="%s"/>` $sterne (index $p 0) (index $p 1) (index $p 2) }}
+{{- end -}}
+{{- $mitte := printf `<g class="kn-nacht__sterne" fill="#E7E7E0">%s</g><g class="kn-nacht__bildzeichen"><path d="M126 408L196 478L126 548" fill="none" stroke="#9DB98C" stroke-width="20" stroke-linecap="square"/><rect x="214" y="536" width="60" height="14" fill="#9DB98C"/></g>%s<path d="M846 330L784 690H800L862 330Z" fill="var(--kn-b-holz-2)"/><path d="M1274 330L1336 690H1320L1258 330Z" fill="var(--kn-b-holz-2)"/><ellipse cx="1060" cy="702" rx="310" ry="18" fill="var(--kn-b-licht)" fill-opacity=".16"/><rect x="820" y="92" width="480" height="598" rx="58" fill="var(--kn-b-tinte)"/><rect x="836" y="108" width="448" height="566" rx="44" fill="#121311" stroke="var(--kn-b-licht)" stroke-opacity=".5" stroke-width="3"/><path d="M1056 118l6 5-6 5" fill="none" stroke="#9DB98C" stroke-width="2.5"/><rect x="1010" y="654" width="100" height="5" rx="2.5" fill="#656760"/><g fill="#E7E7E0"><rect x="876" y="150" width="230" height="18" rx="3"/><rect x="876" y="178" width="160" height="11" rx="3" fill-opacity=".55"/></g><g fill="none" stroke="#656760" stroke-width="2"><rect x="876" y="220" width="368" height="42" rx="8"/><rect x="876" y="280" width="368" height="42" rx="8"/><rect x="876" y="340" width="368" height="110" rx="8"/><rect x="876" y="470" width="16" height="16" rx="2"/></g><rect x="902" y="474" width="230" height="8" rx="3" fill="#E7E7E0" fill-opacity=".45"/><rect x="1124" y="504" width="120" height="44" rx="10" fill="#9DB98C"/>` $sterne (printf $haus 1350) -}}
+{{- $vorn := `<path d="M695 727L820 680V800Z" fill="var(--kn-b-licht)" fill-opacity=".14"/>` -}}
+{{ partial "neu/bild.html" (dict "stufe" 5 "tx" 520 "fern" (slice (dict "name" "kirchturm" "x" 1450 "h" 110) (dict "name" "rathaus" "x" 600 "h" 70)) "mitte" ($mitte | safeHTML) "vorn" ($vorn | safeHTML)) }}
+
+{{- /* ---- The sign in the sky, where the sun rose (ride only, decoration) ---- */}}
+<div class="kn-tafel kn-nacht__zeichen" data-kn-von="0" data-kn-bis="1" aria-hidden="true">
+  <svg class="kn-nacht__prompt" viewBox="0 0 130 100" focusable="false"><path d="M14 12L52 50L14 88"/><rect class="kn-nacht__strich" x="66" y="80" width="44" height="10"/></svg>
+</div>
+
+{{- /* ---- The form on the screen of the gate ---- */}}
+<div class="kn-tafel kn-tafel--handy kn-anker kn-nacht__kontakt" data-kn-anker="tor-schirm" data-kn-platz="halt" data-kn-rolle
+  data-kn-von="0.02" data-kn-bis="1.00" style="--kn-ax-fest: 52.3%; --kn-ay-fest: 11svh; --kn-aw-fest: 28vw; --kn-ah-fest: 63svh">
+  <div class="kn-tafel__inhalt">
+    <p class="kn-kennung">{{ $t.kennung }}</p>
+    {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-nacht-titel") }}
+    <p class="kn-text">{{ $t.text }}</p>
+    <div class="kn-nacht__formular">
+      {{ partial "kontakt-form.html" (dict "form" (merge site.Home.Params.form (dict "ok" .g.form_ok)) "id" "kn-tor" "page" .seite.RelPermalink "notes" true) }}
+    </div>
+    <p class="kn-leise kn-nacht__mail">{{ $t.mail_vor }} <a class="kn-link" href="mailto:{{ $mail }}">{{ $mail }}</a></p>
+  </div>
+</div>

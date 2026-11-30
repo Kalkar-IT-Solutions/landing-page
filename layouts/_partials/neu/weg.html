@@ -1,0 +1,67 @@
+{{- /*
+  Scene "weg" of /neu/ (package E): how it goes, in four steps, towards
+  evening. No stop: the tractor drives on past four milestones on the dyke
+  and the tower mill of Horizont behind it. In the sky a slim head-up with
+  the title stays on the left, and on the right the steps follow one after
+  the other, each with a strip of four stones over it (decoration): the
+  passed ones ticked, the current one light, the way to the next filling
+  with the scroll (--kn-tp). The steps are one ordered list without
+  visible numbers; in the reading version four columns from 840 px.
+
+  Words: texte.weg in content/neu.md (four steps, their times below).
+*/ -}}
+{{- $t := .t -}}
+{{- $s := .seite -}}
+{{- $zeiten := slice (slice "0.10" "0.30") (slice "0.31" "0.50") (slice "0.51" "0.70") (slice "0.71" "0.88") -}}
+{{- if ne (len $t.schritte) (len $zeiten) }}{{ errorf "neu/weg: the ride has times for %d steps, content/neu.md lists %d" (len $zeiten) (len $t.schritte) }}{{ end -}}
+
+{{- /* ---- The picture of the reading version ----
+       The mill of Horizont behind the dyke, four milestones on the crown
+       (the one behind the tractor already passed, with its light edge),
+       the low sun on the right (reading version only). */ -}}
+{{- $muehle := partial "horizont/silhouette.html" (dict "name" "muehle" "height" 300 "color" "var(--kn-b-dach)") -}}
+{{- $mitte := printf `<g class="kn-weg__sonne"><path d="M1349 558A52 52 0 1 1 1451 558Z" fill="var(--kn-sonne)"/><path d="M1379.3 558A23 23 0 1 1 1420.7 558Z" fill="var(--kn-kern)"/></g><g transform="translate(761.5 390)">%s</g>` $muehle -}}
+{{- $vorn := "" -}}
+{{- range $i, $x := slice 300 820 1080 1340 }}
+  {{- $vorn = printf `%s<g transform="translate(%d 804)"><path d="M-13 0V-30A13 13 0 0 1 13 -30V0Z" fill="var(--kn-b-putz)"/><path d="M0 0V-43A13 13 0 0 1 13 -30V0Z" fill="var(--kn-b-putz-2)"/>%s</g>` $vorn $x (cond (eq $i 0) `<path d="M-13 -30A13 13 0 0 1 13 -30" fill="none" stroke="var(--kn-b-licht)" stroke-width="3"/>` "") }}
+{{- end -}}
+{{ partial "neu/bild.html" (dict "stufe" 5 "tx" 560 "fern" (slice (dict "name" "kopfweide" "x" 250 "h" 72) (dict "name" "kopfweide" "x" 1190 "h" 86)) "mitte" ($mitte | safeHTML) "vorn" ($vorn | safeHTML)) }}
+
+{{- /* ---- Head-up on the left: the title stays while the steps change ---- */}}
+<div class="kn-tafel kn-tafel--hud kn-weg__titel" data-kn-platz="links" data-kn-von="0.02" data-kn-bis="0.94" data-kn-von-m="0.02" data-kn-bis-m="0.10">
+  <div class="kn-tafel__inhalt">
+    <p class="kn-kennung">{{ $t.kennung }}</p>
+    {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-weg-titel") }}
+  </div>
+</div>
+
+{{- /* ---- The four steps, each a head-up on the right ---- */}}
+<ol class="kn-weg__schritte">
+  {{- range $i, $schritt := $t.schritte }}
+  {{- $z := index $zeiten $i }}
+  <li class="kn-tafel kn-tafel--hud kn-weg__schritt" data-kn-platz="rechts" data-kn-von="{{ index $z 0 }}" data-kn-bis="{{ index $z 1 }}" data-kn-da>
+    <div class="kn-tafel__kopf kn-weg__leiste" aria-hidden="true">
+      {{- range $k := seq 0 (sub (len $zeiten) 1) }}
+      {{- if gt $k 0 }}
+      <span class="kn-weg__strecke{{ if le $k $i }} kn-weg__strecke--hinter{{ else if eq $k (add $i 1) }} kn-weg__strecke--jetzt{{ end }}"><i></i></span>
+      {{- end }}
+      <svg class="kn-weg__stein{{ if lt $k $i }} kn-weg__stein--hinter{{ else if eq $k $i }} kn-weg__stein--jetzt{{ end }}" viewBox="0 0 20 24" width="20" height="24" focusable="false">
+        <path d="M2 23V10a8 8 0 0 1 16 0v13z"/>
+        {{- if lt $k $i }}<path class="kn-weg__haken" d="M6 14.5l3 3 5-6.5"/>{{ end }}
+      </svg>
+      {{- end }}
+    </div>
+    <div class="kn-tafel__inhalt">
+      <p class="kn-gross kn-weg__wort">{{ $schritt.wort }}</p>
+      <p class="kn-text">{{ $schritt.text }}</p>
+    </div>
+  </li>
+  {{- end }}
+</ol>
+
+{{- /* ---- And afterwards ---- */}}
+<div class="kn-tafel kn-tafel--hud kn-weg__danach" data-kn-platz="rechts" data-kn-von="0.89" data-kn-bis="0.96">
+  <div class="kn-tafel__inhalt">
+    <p class="kn-text">{{ $s.RenderString (dict "display" "inline") $t.danach }}</p>
+  </div>
+</div>

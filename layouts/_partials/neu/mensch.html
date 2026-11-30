@@ -1,0 +1,48 @@
+{{- /*
+  Scene "mensch" of /neu/ (package E): the rest under the beech of Kalkar
+  IT. Dusk; the sun goes under the line, the windows of the houses light
+  up. The tractor stops by the bench on the dyke, and on the right stands a
+  letter on paper: who is behind it, in his own words, signed, with his
+  address and three promises. No photo and no place for one.
+
+  Words: texte.mensch in content/neu.md, the address from
+  site.Params.contactMail. The beech in the letterhead is the one of
+  layouts/_partials/beech.html, the beech in the picture Horizont's.
+*/ -}}
+{{- $t := .t -}}
+{{- $mail := site.Params.contactMail -}}
+
+{{- /* ---- The picture of the reading version ----
+       The beech at the foot of the dyke, the bench on the crown with a
+       letter on it, far off the church tower and two roofs whose windows
+       are lit, the last of the sun on the right (reading version only). */ -}}
+{{- $buche := partial "horizont/silhouette.html" (dict "name" "buche" "height" 330 "color" "var(--kn-b-laub)") -}}
+{{- $haus := `<g transform="translate(%d 558)"><path d="M0 0V-26L17 -40L34 -26V0Z" fill="var(--kn-b-fern)"/><rect x="7" y="-20" width="6" height="7" fill="var(--kn-b-licht)"/><rect x="21" y="-20" width="6" height="7" fill="var(--kn-b-licht)"/></g>` -}}
+{{- $mitte := printf `<path class="kn-mensch__sonne" d="M1372.9 558A52 52 0 0 1 1467.1 558Z" fill="var(--kn-sonne)"/>%s%s%s<g transform="translate(648 390)">%s</g>` (printf $haus 1040) (printf $haus 1086) (printf $haus 330) $buche -}}
+{{- $vorn := `<g class="kn-mensch__bank" transform="translate(842 806)"><rect x="6" y="-24" width="6" height="24" fill="var(--kn-b-holz-2)"/><rect x="92" y="-24" width="6" height="24" fill="var(--kn-b-holz-2)"/><rect x="0" y="-30" width="104" height="8" rx="2" fill="var(--kn-b-holz)"/><rect x="8" y="-60" width="5" height="32" fill="var(--kn-b-holz-2)"/><rect x="91" y="-60" width="5" height="32" fill="var(--kn-b-holz-2)"/><rect x="2" y="-58" width="100" height="10" rx="2" fill="var(--kn-b-holz)"/><rect x="58" y="-38" width="22" height="15" fill="var(--kn-papier)" transform="rotate(-8 69 -30)"/></g>` -}}
+{{ partial "neu/bild.html" (dict "stufe" 5 "tx" 560 "fern" (slice (dict "name" "kirchturm" "x" 1240 "h" 120)) "mitte" ($mitte | safeHTML) "vorn" ($vorn | safeHTML)) }}
+
+{{- /* ---- The letter on the bench ---- */}}
+<div class="kn-tafel kn-tafel--halt kn-mensch__brief" data-kn-material="papier" data-kn-platz="halt" data-kn-rolle data-kn-von="0.22" data-kn-bis="0.90">
+  <div class="kn-tafel__inhalt">
+    <div class="kn-mensch__kopf">
+      <div>
+        <p class="kn-kennung">{{ $t.kennung }}</p>
+        {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-mensch-titel") }}
+      </div>
+      <span class="kn-mensch__buche" aria-hidden="true">{{ partial "beech.html" (dict "crown" "currentColor") | safeHTML }}</span>
+    </div>
+    <div class="kn-mensch__text">
+      {{- range $t.brief }}
+      <p>{{ . }}</p>
+      {{- end }}
+    </div>
+    <p class="kn-mensch__unterschrift">{{ $t.unterschrift }}</p>
+    <p class="kn-mensch__adresse"><a class="kn-link" href="mailto:{{ $mail }}">{{ $mail }}</a></p>
+    <ul class="kn-liste kn-mensch__zusagen">
+      {{- range $t.zusagen }}
+      <li><strong>{{ .satz }}</strong> {{ .text }}</li>
+      {{- end }}
+    </ul>
+  </div>
+</div>

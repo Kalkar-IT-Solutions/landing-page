@@ -1,0 +1,78 @@
+/* Section "fragen" of /neu/ (layouts/_partials/neu/fragen.html): arrival
+   at the phone gate. A short head-up on the left, then on the screen of the
+   gate (kn-tafel--handy, base.css) first the home screen with the real app
+   icons, then the questions as details and summary: the sign > on the left
+   turns when an answer opens, opening slides where the browser can animate
+   to auto. Every selector starts with .kn-fragen. */
+
+/* ---- Arrived ------------------------------------------------------------ */
+
+.kn-fragen .kn-fragen__angekommen-titel {
+  font: 300 clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem)/1.1 var(--font-serif);
+  letter-spacing: -0.02em; text-wrap: balance;
+}
+
+/* ---- The home screen (decoration) ------------------------------------- */
+
+.kn-fragen .kn-fragen__start > .kn-tafel__inhalt { justify-items: center; align-content: start; padding-top: clamp(28px, 4svh, 48px); }
+.kn-fragen .kn-fragen__apps { display: grid; grid-template-columns: repeat(4, 56px); gap: 22px 18px; justify-content: center; }
+.kn-fragen .kn-fragen__apps img { display: block; width: 56px; height: 56px; }
+.kn-fragen .kn-fragen__punkte { display: flex; gap: 6px; margin-top: var(--s-16); }
+.kn-fragen .kn-fragen__punkte i { width: 6px; height: 6px; border-radius: 50%; background: #3A3B35; }
+.kn-fragen .kn-fragen__punkte i:first-child { background: #E7E7E0; }
+@media (max-width: 359px) {
+  .kn-fragen .kn-fragen__apps { grid-template-columns: repeat(4, 48px); gap: 18px 14px; }
+  .kn-fragen .kn-fragen__apps img { width: 48px; height: 48px; }
+}
+/* In the ride the icons come on one after the other as the screen wakes. */
+html.kn-fahrt .kn-fragen .kn-fragen__apps li {
+  --kn-e: clamp(0, var(--kn-tp, 1) * 5 - var(--kn-i, 0) * 0.42, 1);
+  opacity: var(--kn-e);
+  scale: calc(0.6 + 0.4 * var(--kn-e));
+}
+/* The reading version has the gate in its picture; the board would only repeat it. */
+html:not(.kn-fahrt) .kn-fragen .kn-fragen__start { display: none; }
+
+/* ---- The questions ------------------------------------------------------ */
+
+.kn-fragen .kn-fragen__fragen .kn-titel--tafel { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); }
+.kn-fragen .kn-fragen__liste { display: grid; border-bottom: 1px solid #2B2D28; }
+.kn-fragen .kn-fragen__frage { border-top: 1px solid #2B2D28; }
+.kn-fragen .kn-fragen__frage > summary {
+  display: grid; grid-template-columns: 1.25em minmax(0, 1fr); gap: var(--s-8); align-items: baseline;
+  min-height: 48px; padding: var(--s-12) 0;
+  font: 600 1.0625rem/1.4 var(--font-sans);
+  list-style: none; cursor: pointer;
+}
+.kn-fragen .kn-fragen__frage > summary::-webkit-details-marker { display: none; }
+.kn-fragen .kn-fragen__frage > summary::before {
+  content: ">" / ""; justify-self: center;
+  font: 600 1em/1.4 var(--font-mono); color: var(--kn-weide-text);
+  transition: rotate var(--motion-base) var(--ease-standard);
+}
+.kn-fragen .kn-fragen__frage[open] > summary::before { rotate: 90deg; }
+.kn-fragen .kn-fragen__frage > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.kn-fragen .kn-fragen__antwort {
+  max-width: 38em; padding: 0 0 var(--s-16) calc(1.25em + var(--s-8));
+  font: 300 clamp(1.125rem, 1rem + 0.4vw, 1.3125rem)/1.5 var(--font-serif);
+}
+/* Opening slides where the browser can animate to auto. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    html:not(.kn-ruhe) .kn-fragen .kn-fragen__liste { interpolate-size: allow-keywords; }
+    html:not(.kn-ruhe) .kn-fragen .kn-fragen__frage::details-content {
+      block-size: 0; overflow-y: clip;
+      transition: block-size var(--motion-slow) var(--ease-standard), content-visibility var(--motion-slow) allow-discrete;
+    }
+    html:not(.kn-ruhe) .kn-fragen .kn-fragen__frage[open]::details-content { block-size: auto; }
+  }
+}
+html.kn-ruhe .kn-fragen .kn-fragen__frage > summary::before { transition: none; }
+
+/* ---- The picture ------------------------------------------------------- */
+
+html.kn-fahrt .kn-fragen .kn-fragen__sterne { display: none; }
+
+/* ---- Reading version ------------------------------------------------- */
+
+html:not(.kn-fahrt) .kn-fragen .kn-tafel--hud { border: 1px solid #2B2D28; }
