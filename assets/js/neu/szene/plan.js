@@ -79,12 +79,12 @@ export const PLAN = {
     abschnitte: 180,
   },
 
-  // The ride, scene by scene (ids of content/_index.md):
+  // The ride, scene by scene (ids of content/neu.md):
   //   tx       the tractor at the start and the end of the scene
   //   txHalt   where it stands during the stop, u its share of the width
   //            there (uVon: the share it comes from, when the stop begins
   //            right at the start of the scene)
-  //   halt     the stop as in content/_index.md; the stage reads the stop of
+  //   halt     the stop as in content/neu.md; the stage reads the stop of
   //            the page (data-kn-halt) and takes this one only without it
   //   ausbau   build stage: a number, or [p0, p1, a0, a1]
   //   blick    views of the camera over p: [[p, name], ...]

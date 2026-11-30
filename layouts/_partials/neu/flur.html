@@ -15,7 +15,7 @@
                           "läuft" (Busclear, Panzergefecht)
     neither               "in Arbeit", no link, name from Horizont's product
 
-  Words: texte.flur in content/_index.md. The app icons are Horizont's
+  Words: texte.flur in content/neu.md. The app icons are Horizont's
   (horizont/app-icon.html), published once as small SVG files and used as
   images; Redaktion has no icon of its own and takes the sign of Kalkar IT
   (horizont/mark.html) on a tile. The stage reads data-kn-reife of the cards
@@ -51,7 +51,7 @@
   {{- $projekte = $projekte | append (dict "key" .key "produkt" .produkt "name" $name "url" $url "reife" $reife
       "farbe" $farbe "farbeHell" $farbeHell "gattung" .gattung "text" .text "linktext" .linktext) }}
 {{- end -}}
-{{- if ne (len $projekte) 7 }}{{ errorf "neu/flur: the headline says seven fields, content/_index.md lists %d projects" (len $projekte) }}{{ end -}}
+{{- if ne (len $projekte) 7 }}{{ errorf "neu/flur: the headline says seven fields, content/neu.md lists %d projects" (len $projekte) }}{{ end -}}
 
 {{- /* ---- App icons as small files, one per project ---- */ -}}
 {{- $icons := dict -}}
