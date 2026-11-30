@@ -501,7 +501,7 @@ html.kn-fahrt.kn-nachtmodus .kn-bild, html:not(.kn-fahrt) [data-kn-himmel="nacht
 }
 .kn-tafel--blase > .kn-tafel__inhalt { padding: var(--s-12) var(--s-16); }
 .kn-tafel--blase p { font: 400 1.0625rem/1.4 var(--font-sans); }
-html.kn-fahrt .kn-tafel--blase { overflow: visible; margin-top: -16px; }
+html.kn-fahrt .kn-tafel.kn-tafel--blase { overflow: visible; margin-top: -16px; }
 
 /* Poster: paper, ink, one outline, two strips of tape on top. */
 .kn-tafel--plakat {
@@ -539,7 +539,8 @@ html.kn-fahrt .kn-tafel--blase { overflow: visible; margin-top: -16px; }
   background: #1A1B18; color: #E7E7E0;
   border: 2px solid #3A3B35; border-radius: var(--r-10);
 }
-.kn-tafel--display > .kn-tafel__kopf { color: #9DB98C; border-bottom: 1px solid #3A3B35; }
+/* The head line has the ground of the display, so rolling content passes under it. */
+.kn-tafel--display > .kn-tafel__kopf { color: #9DB98C; border-bottom: 1px solid #3A3B35; background: inherit; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 html.kn-fahrt :is(.kn-tafel--display[data-kn-platz="traktor"], .kn-tafel--display[data-kn-anker="traktor-dach"])::after {
   content: ""; position: absolute; left: 50%; top: 100%; width: 14px; height: 14px; margin: -7px 0 0 -7px; z-index: 2;
   background: #1A1B18; border-right: 2px solid #3A3B35; border-bottom: 2px solid #3A3B35; rotate: 45deg;
@@ -886,3 +887,12 @@ html.kn-kurz .kn-fuss a { color: var(--kn-tinte); }
 html.kn-kurz .kn-fuss__dialog .kit-hero-actions > a, html.kn-kurz .kn-fuss__links > li:nth-child(2) { display: none; }
 html.kn-kurz .kn-fuss__links { gap: var(--s-4) var(--s-16); font-size: 0.8125rem; }
 html.kn-kurz .kn-tafel.kn-hero__titel { max-height: none; }
+/* On a phone the short version has no stage to fill the land: the left
+   half of the drawing of the start (tractor, relics, church and town hall)
+   stands across the width at the lower edge, with its own sun on its own
+   horizon instead of the sun of the stage. */
+@media (max-width: 839px) {
+  html.kn-fahrt.kn-kurz .kn-hero .kn-bild > svg { left: 0; top: auto; bottom: 0; width: 230%; height: auto; }
+  html.kn-fahrt.kn-kurz .kn-hero .kn-hero__sonne { display: inline; }
+  html.kn-kurz .kn-buehne .kn-sonne { display: none; }
+}

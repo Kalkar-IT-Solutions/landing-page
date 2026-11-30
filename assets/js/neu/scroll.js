@@ -369,7 +369,8 @@ function takt(jetzt) {
       // as long as their post is in the picture.
       const vorher = sz === aktiv && p < von && p >= von - VORLAUF;
       const nachher = t.an && (sz === aktiv ? p >= bis : sz.index < aktiv.index);
-      schalte(t, imZeit || (fahrt && t.bleibt && (vorher || nachher) && t.el.hasAttribute('data-kn-sicht')));
+      // Only from 840 px: on a phone these boards stand in the sky, not on posts.
+      schalte(t, imZeit || (fahrt && zustand.breit && t.bleibt && (vorher || nachher) && t.el.hasAttribute('data-kn-sicht')));
     }
   }
   // Boards further away are off.
