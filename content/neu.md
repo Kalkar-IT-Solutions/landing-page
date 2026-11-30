@@ -26,22 +26,22 @@ preise: true
 #   halt     the stop: from and to as progress of the scene, if it has one
 #   kopf     its label in the head line, if it has one
 szenen:
-  - { id: hero,      wort: Start,     flaeche: offen,    himmel: morgen,     tag: [0.00, 0.06], strecke: [300, 240] }
+  - { id: hero,      wort: Start,     flaeche: offen,    himmel: morgen,     tag: [0.00, 0.06], strecke: [240, 200] }
   - { id: einstiege, wort: Einstiege, flaeche: hell,     himmel: morgen,     tag: [0.06, 0.10], strecke: [140, 110], halt: [0.30, 0.78] }
-  - { id: zuhause,   wort: Zuhause,   flaeche: hell,     himmel: morgen,     tag: [0.10, 0.18], strecke: [300, 230], halt: [0.22, 1.00], kopf: Zuhause }
+  - { id: zuhause,   wort: Zuhause,   flaeche: hell,     himmel: morgen,     tag: [0.10, 0.18], strecke: [400, 300], halt: [0.22, 1.00], kopf: Zuhause }
   - { id: abo,       wort: Abo,       flaeche: dunkel,   himmel: mittag,     tag: [0.18, 0.26], strecke: [260, 210], halt: [0.00, 0.86], kopf: Abo }
-  - { id: heimnetz,  wort: Heimnetz,  flaeche: hell,     himmel: mittag,     tag: [0.26, 0.34], strecke: [200, 150] }
-  - { id: betrieb,   wort: Betrieb,   flaeche: hell,     himmel: mittag,     tag: [0.34, 0.44], strecke: [320, 250], halt: [0.22, 0.90], kopf: Betrieb und Hof }
-  - { id: verein,    wort: Verein,    flaeche: dunkel,   himmel: nachmittag, tag: [0.44, 0.54], strecke: [300, 240], halt: [0.22, 0.90], kopf: Verein }
-  - { id: netz,      wort: Netz,      flaeche: hell,     himmel: nachmittag, tag: [0.54, 0.62], strecke: [300, 230] }
+  - { id: heimnetz,  wort: Heimnetz,  flaeche: hell,     himmel: mittag,     tag: [0.26, 0.34], strecke: [300, 230] }
+  - { id: betrieb,   wort: Betrieb,   flaeche: hell,     himmel: mittag,     tag: [0.34, 0.44], strecke: [420, 330], halt: [0.22, 0.90], kopf: Betrieb und Hof }
+  - { id: verein,    wort: Verein,    flaeche: dunkel,   himmel: nachmittag, tag: [0.44, 0.54], strecke: [400, 320], halt: [0.22, 0.90], kopf: Verein }
+  - { id: netz,      wort: Netz,      flaeche: hell,     himmel: nachmittag, tag: [0.54, 0.62], strecke: [420, 320] }
   - { id: werkstatt, wort: Werkstatt, flaeche: vertieft, himmel: nachmittag, tag: [0.62, 0.78], strecke: [300, 230] }
   # The field of the projects is out until there are real references; to
   # bring it back, put this line in again and give werkstatt tag [0.62, 0.70],
   # strecke [240, 180]:
   # - { id: flur,      wort: Flur,      flaeche: dunkel,   himmel: abend,      tag: [0.70, 0.78], strecke: [420, 320], halt: [0.20, 0.90], kopf: Projekte }
-  - { id: weg,       wort: Weg,       flaeche: hell,     himmel: abend,      tag: [0.78, 0.86], strecke: [260, 200] }
+  - { id: weg,       wort: Weg,       flaeche: hell,     himmel: abend,      tag: [0.78, 0.86], strecke: [380, 290] }
   - { id: mensch,    wort: Mensch,    flaeche: weiss,    himmel: abend,      tag: [0.86, 0.94], strecke: [240, 190], halt: [0.25, 0.88] }
-  - { id: fragen,    wort: Fragen,    flaeche: dunkel,   himmel: nacht,      tag: [0.94, 0.98], strecke: [300, 240], halt: [0.18, 1.00], kopf: Fragen }
+  - { id: fragen,    wort: Fragen,    flaeche: dunkel,   himmel: nacht,      tag: [0.94, 0.98], strecke: [400, 320], halt: [0.18, 1.00], kopf: Fragen }
   - { id: nacht,     wort: Nacht,     flaeche: nacht,    himmel: nacht,      tag: [0.98, 1.00], strecke: [180, 150], halt: [0.00, 1.00] }
 
 # Every word of the page, by scene (texte.<id>, handed to its partial as .t)

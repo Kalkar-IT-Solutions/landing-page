@@ -17,9 +17,10 @@
     Vorstellung     a poster on two posts that comes in from the right
                     (anchor hero-plakat), with the app icon of Kalkar IT
 
-  Times: title 0 to 0.28, error windows 0.28 to 0.72 (one opens about
-  every fifth of that, so each can be read while scrolling on), poster
-  0.72 to 0.97. The scene is 300 svh long on the desk, 240 on a phone.
+  Times: title 0 to 0.28, error windows 0.28 to 0.72 (they open by the
+  clock, one every 0.6 s, so one push of the wheel cannot skip them),
+  poster 0.72 to 0.97. The scene is 240 svh long on the desk, 200 on a
+  phone.
   Every word comes from texte.hero (.t) and texte.gemeinsam (.g) in
   content/neu.md.
 */ -}}
@@ -57,11 +58,11 @@
 </div>
 {{- /* The errors of every day: grey windows of the nineties pop up one
        after another in the sky while the tractor passes the relics, then
-       the answer of today on top. --kn-tp of the board (scroll.js) opens
-       them; in the reading version they stand one below the other. */ -}}
+       the answer of today on top. hero.css opens them by the clock while
+       the board stands; in the reading version they stand one below the other. */ -}}
 {{- $fehler := $t.fehler.fenster | default slice }}
 <div class="kn-tafel kn-tafel--fehler kn-hero__fehler" data-kn-platz="links"
-  data-kn-von="0.28" data-kn-bis="0.72" data-kn-von-m="0.30" data-kn-bis-m="0.74" style="--n: {{ add (len $fehler) 1 }}">
+  data-kn-von="0.28" data-kn-bis="0.72" data-kn-von-m="0.30" data-kn-bis-m="0.74">
   <div class="kn-tafel__inhalt">
     {{- with $t.schild_bild }}<p class="kn-nur-vorlesen">{{ . }}</p>{{ end }}
     {{- range $i, $f := $fehler }}

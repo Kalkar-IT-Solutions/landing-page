@@ -93,8 +93,7 @@ html.kn-fahrt .kn-hero .kn-hero__hinweis { opacity: clamp(0, 1 - var(--p, 0) * 1
 
 /* The grey windows of the nineties (the look of .kn-station__kennen) and,
    on top, the answer of today. In the ride they cascade down the sky and
-   open one after another with the progress of the board (--kn-tp): window
-   i comes at i / n of its time, the answer last. In the reading version,
+   open one after another by the clock, the answer last. In the reading version,
    and with motion paused, they stand one below the other. */
 .kn-hero .kn-tafel--fehler { --kn-tafel-lesen: 36rem; }
 .kn-hero .kn-tafel--fehler > .kn-tafel__inhalt { padding: 0; gap: var(--s-12); }
@@ -137,15 +136,19 @@ html.kn-fahrt .kn-hero .kn-hero__hinweis { opacity: clamp(0, 1 - var(--p, 0) * 1
 html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-tafel--fehler { height: calc(var(--kn-tafel-unten) - var(--kn-oben)); overflow: visible; }
 html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-tafel--fehler > .kn-tafel__inhalt { position: absolute; inset: 0; display: block; }
 html.kn-fahrt:not(.kn-ruhe) .kn-hero :is(.kn-fehler__fenster, .kn-fehler__antwort) {
-  --auf: clamp(0, (var(--kn-tp, 1) * var(--n) * 1.12 - var(--i)) * 4, 1);
   position: absolute;
   width: min(27rem, 100% - var(--i) * 6%);
   left: calc(var(--i) * 6%);
   top: calc(var(--i) * min(4.25rem, 9svh));
-  opacity: var(--auf);
-  scale: calc(0.92 + 0.08 * var(--auf));
+  opacity: 0;
   transform-origin: 30% 20%;
 }
+/* They open by the clock, one every 0.6 s once the board stands, however
+   far one push of the wheel goes; leaving and coming back opens them anew. */
+html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-tafel--fehler[data-kn-an] :is(.kn-fehler__fenster, .kn-fehler__antwort) {
+  animation: kn-fehler-auf 180ms var(--ease-settle, ease-out) calc(0.15s + var(--i) * 0.6s) both;
+}
+@keyframes kn-fehler-auf { from { opacity: 0; scale: 0.92; } to { opacity: 1; scale: 1; } }
 /* The answer stands over the windows, lower and a little wider. */
 html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-fehler__antwort { width: min(28rem, 100%); left: auto; right: 0; top: auto; bottom: 0; }
 @media (max-width: 839px) {
