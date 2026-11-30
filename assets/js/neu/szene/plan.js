@@ -121,7 +121,7 @@ export const PLAN = {
     rathaus: [-2, -200],
     kirchturmFern: [436, -235],
     pappeln: [178, 322, -190],
-    plakat: 24,
+    plakat: 17,     // well before the signpost (33), so their boards never meet
     feldweg: 32,
     wegweiser: 33,
     // Right of the tractor's nose in the stops Zuhause and Abo.

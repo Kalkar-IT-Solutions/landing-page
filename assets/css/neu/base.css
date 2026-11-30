@@ -842,8 +842,16 @@ html.kn-fahrt .kn-tafel--handy:is(.kn-anker, .kn-anker--immer) {
 @media (min-width: 840px) {
   html.kn-fahrt :is(.kn-tafel--plakat, .kn-tafel--schild).kn-anker {
     left: calc(var(--kn-ax, var(--kn-ax-fest, 50%)) - min(var(--kn-tafel-b), 100% - 2 * var(--kn-rand)) / 2);
-    top: var(--kn-ay, var(--kn-ay-fest, 50svh));
-    max-height: max(8rem, var(--kn-ay, var(--kn-ay-fest, 50svh)) - var(--kn-oben));
+    /* Never higher than its height below the head of the page: where the
+       camera looks down the posts rise, and the board slides down over
+       them instead of leaving at the top. */
+    --kn-mind: 21rem;
+    top: max(var(--kn-ay, var(--kn-ay-fest, 50svh)), var(--kn-oben) + var(--kn-mind));
+    max-height: none;
+    transform: translateY(calc(-100% - var(--kn-box-dy, 0px)));
   }
+  html.kn-fahrt .kn-tafel--schild.kn-anker { --kn-mind: 7rem; }
+  /* They come in from the right, like the land they stand on. */
+  html.kn-fahrt :is(.kn-tafel--plakat, .kn-tafel--schild).kn-anker:not([data-kn-an]) { translate: 4rem 0; }
   html.kn-fahrt .kn-tafel--schild.kn-anker::after { display: none; }
 }
