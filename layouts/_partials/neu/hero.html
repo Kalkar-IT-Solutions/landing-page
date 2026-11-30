@@ -11,15 +11,15 @@
                     ride the sun of the stage rises there)
     Titel           writing straight on the morning sky, the one h1 of the
                     page, right of the sun and the tractor, its lower edge
-                    just above the horizon (p 0 to 0.36)
+                    just above the horizon (p 0 to 0.28)
     Fehler          grey error windows pop up one after another in the sky,
                     then the answer of today on top (texte.hero.fehler)
     Vorstellung     a poster on two posts that comes in from the right
                     (anchor hero-plakat), with the app icon of Kalkar IT
 
-  Times: the table of the Bauvorgabe, except that the title gives way at
-  0.36 and the wooden sign comes at 0.36 on the desk: from 0.30 the sign
-  would stand under the title on the right half of the sky.
+  Times: title 0 to 0.28, error windows 0.28 to 0.72 (one opens about
+  every fifth of that, so each can be read while scrolling on), poster
+  0.72 to 0.97. The scene is 300 svh long on the desk, 240 on a phone.
   Every word comes from texte.hero (.t) and texte.gemeinsam (.g) in
   content/neu.md.
 */ -}}
@@ -35,7 +35,7 @@
   (dict "name" "kopfweide" "x" 1120 "h" 104)
   (dict "name" "kopfweide" "x" 1250 "h" 86)
   (dict "name" "kopfweide" "x" 1390 "h" 96))) }}
-<div class="kn-tafel kn-tafel--himmel kn-hero__titel" data-kn-platz="rechts" data-kn-rolle data-kn-von="0" data-kn-bis="0.36">
+<div class="kn-tafel kn-tafel--himmel kn-hero__titel" data-kn-platz="rechts" data-kn-rolle data-kn-von="0" data-kn-bis="0.28">
   <div class="kn-tafel__inhalt">
     <p class="kn-kennung">{{ $t.kennung }}</p>
     {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-hero-titel" "ebene" 1 "klasse" "kn-titel--riese") }}
@@ -61,7 +61,7 @@
        them; in the reading version they stand one below the other. */ -}}
 {{- $fehler := $t.fehler.fenster | default slice }}
 <div class="kn-tafel kn-tafel--fehler kn-hero__fehler" data-kn-platz="links"
-  data-kn-von="0.36" data-kn-bis="0.60" data-kn-von-m="0.40" data-kn-bis-m="0.62" style="--n: {{ add (len $fehler) 1 }}">
+  data-kn-von="0.28" data-kn-bis="0.72" data-kn-von-m="0.30" data-kn-bis-m="0.74" style="--n: {{ add (len $fehler) 1 }}">
   <div class="kn-tafel__inhalt">
     {{- with $t.schild_bild }}<p class="kn-nur-vorlesen">{{ . }}</p>{{ end }}
     {{- range $i, $f := $fehler }}
@@ -75,7 +75,7 @@
   </div>
 </div>
 <article class="kn-tafel kn-tafel--plakat kn-anker kn-hero__plakat" data-kn-anker="hero-plakat" aria-labelledby="kn-hero-plakat-titel"
-  data-kn-von="0.60" data-kn-bis="0.96" data-kn-von-m="0.64" data-kn-bis-m="0.96" style="--kn-ax-fest: 80%; --kn-ay-fest: 58svh">
+  data-kn-von="0.72" data-kn-bis="0.97" data-kn-von-m="0.74" data-kn-bis-m="0.97" style="--kn-ax-fest: 80%; --kn-ay-fest: 58svh">
   <div class="kn-tafel__inhalt">
     <div class="kn-hero__plakat-kopf">
       <span class="kn-hero__icon" aria-hidden="true">{{ partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) }}</span>

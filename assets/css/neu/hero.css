@@ -137,7 +137,7 @@ html.kn-fahrt .kn-hero .kn-hero__hinweis { opacity: clamp(0, 1 - var(--p, 0) * 1
 html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-tafel--fehler { height: calc(var(--kn-tafel-unten) - var(--kn-oben)); overflow: visible; }
 html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-tafel--fehler > .kn-tafel__inhalt { position: absolute; inset: 0; display: block; }
 html.kn-fahrt:not(.kn-ruhe) .kn-hero :is(.kn-fehler__fenster, .kn-fehler__antwort) {
-  --auf: clamp(0, (var(--kn-tp, 1) * var(--n) * 1.4 - var(--i)) * 2.5, 1);
+  --auf: clamp(0, (var(--kn-tp, 1) * var(--n) * 1.12 - var(--i)) * 4, 1);
   position: absolute;
   width: min(27rem, 100% - var(--i) * 6%);
   left: calc(var(--i) * 6%);

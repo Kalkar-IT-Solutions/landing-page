@@ -26,7 +26,7 @@ preise: true
 #   halt     the stop: from and to as progress of the scene, if it has one
 #   kopf     its label in the head line, if it has one
 szenen:
-  - { id: hero,      wort: Start,     flaeche: offen,    himmel: morgen,     tag: [0.00, 0.06], strecke: [160, 120] }
+  - { id: hero,      wort: Start,     flaeche: offen,    himmel: morgen,     tag: [0.00, 0.06], strecke: [300, 240] }
   - { id: einstiege, wort: Einstiege, flaeche: hell,     himmel: morgen,     tag: [0.06, 0.10], strecke: [140, 110], halt: [0.30, 0.78] }
   - { id: zuhause,   wort: Zuhause,   flaeche: hell,     himmel: morgen,     tag: [0.10, 0.18], strecke: [300, 230], halt: [0.22, 1.00], kopf: Zuhause }
   - { id: abo,       wort: Abo,       flaeche: dunkel,   himmel: mittag,     tag: [0.18, 0.26], strecke: [260, 210], halt: [0.00, 0.86], kopf: Abo }
