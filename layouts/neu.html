@@ -105,7 +105,9 @@
   <title>{{ $quelle.Title }} · {{ site.Title }}</title>
   <meta name="description" content="{{ $quelle.Description }}">
   <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light only">
+  {{- /* Dark-mode extensions (Dark Reader and its kind) leave the page alone: it sets its own light and night. */}}
+  <meta name="darkreader-lock">
   <meta name="theme-color" content="{{ $hz.color.neutral.light.bg }}">
   {{- if fileExists "static/neu/bild/vorschau.png" }}
   <meta property="og:title" content="{{ $quelle.Title }} · {{ site.Title }}">

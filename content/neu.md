@@ -34,8 +34,11 @@ szenen:
   - { id: betrieb,   wort: Betrieb,   flaeche: hell,     himmel: mittag,     tag: [0.34, 0.44], strecke: [320, 250], halt: [0.22, 0.90], kopf: Betrieb und Hof }
   - { id: verein,    wort: Verein,    flaeche: dunkel,   himmel: nachmittag, tag: [0.44, 0.54], strecke: [300, 240], halt: [0.22, 0.90], kopf: Verein }
   - { id: netz,      wort: Netz,      flaeche: hell,     himmel: nachmittag, tag: [0.54, 0.62], strecke: [300, 230] }
-  - { id: werkstatt, wort: Werkstatt, flaeche: vertieft, himmel: nachmittag, tag: [0.62, 0.70], strecke: [240, 180] }
-  - { id: flur,      wort: Flur,      flaeche: dunkel,   himmel: abend,      tag: [0.70, 0.78], strecke: [420, 320], halt: [0.20, 0.90], kopf: Projekte }
+  - { id: werkstatt, wort: Werkstatt, flaeche: vertieft, himmel: nachmittag, tag: [0.62, 0.78], strecke: [300, 230] }
+  # The field of the projects is out until there are real references; to
+  # bring it back, put this line in again and give werkstatt tag [0.62, 0.70],
+  # strecke [240, 180]:
+  # - { id: flur,      wort: Flur,      flaeche: dunkel,   himmel: abend,      tag: [0.70, 0.78], strecke: [420, 320], halt: [0.20, 0.90], kopf: Projekte }
   - { id: weg,       wort: Weg,       flaeche: hell,     himmel: abend,      tag: [0.78, 0.86], strecke: [260, 200] }
   - { id: mensch,    wort: Mensch,    flaeche: weiss,    himmel: abend,      tag: [0.86, 0.94], strecke: [240, 190], halt: [0.25, 0.88] }
   - { id: fragen,    wort: Fragen,    flaeche: dunkel,   himmel: nacht,      tag: [0.94, 0.98], strecke: [300, 240], halt: [0.18, 1.00], kopf: Fragen }
@@ -244,7 +247,7 @@ texte:
       - { name: "Netz für Hof, Halle und Vereinsheim", text: "Richtfunk und Access Points über größere Strecken, Angebot nach Besichtigung.", preis: hofnetz }
     zeile_kennung: Für Elektrobetriebe
     zeile: Sie verlegen, ich programmiere. Das ETS-Projekt gehört am Ende Ihnen und Ihrem Kunden.
-    hinweis: "Für KNX baue ich ein eigenes Werkzeug. Busclear zeigt, was auf dem Bus passiert. [Zu den Projekten](#flur)"
+    hinweis: "Für KNX baue ich ein eigenes Werkzeug. Busclear zeigt, was auf dem Bus passiert. [Zu busclear.de](https://busclear.de)"
     knopf: { text: Beratung anfragen, nachricht: "Ich möchte eine Beratung zu Netz oder Smart Home anfragen. " }
   werkstatt:
     kennung: Werkstatt

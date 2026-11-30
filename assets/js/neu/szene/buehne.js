@@ -35,7 +35,21 @@ import { sammle, schreibe, loesche } from 'kn/szene/anker';
 export const FASSUNG = 'fahrt';
 
 // The scenes of the page, in page order: one module each in szene/orte/.
-const ORTE = ['hero', 'einstiege', 'zuhause', 'abo', 'heimnetz', 'betrieb', 'verein', 'netz', 'werkstatt', 'flur', 'weg', 'mensch', 'fragen', 'nacht'];
+// Only those whose scene is on the page are built (the table szenen of
+// content/neu.md): a scene taken out there leaves no place on the way.
+const ORTE = ['hero', 'einstiege', 'zuhause', 'abo', 'heimnetz', 'betrieb', 'verein', 'netz', 'werkstatt', 'flur', 'weg', 'mensch', 'fragen', 'nacht']
+  .filter((id) => document.querySelector(`[data-kn-szene]#${id}`));
+// Without the field of the projects the workshop drives on to where the
+// way begins, and the tractor's last build stage comes there.
+if (!ORTE.includes('flur')) {
+  const w = PLAN.szenen.werkstatt;
+  w.tx = [w.tx[0], PLAN.szenen.flur.tx[1]];
+  w.ausbau = [0.35, 0.75, 0.85, 1];
+}
+// At most this many pixels per frame: a large Retina window would draw
+// four times the pixels of the screen size for little gain, and scrolling
+// in Safari stutters under it.
+const PIXEL_MAX = 5e6;
 const MERKER = 'kn-buehne-langsam';
 const MOTOR_AUS = 12000;      // ms without scrolling until the engine stops
 const TUCKERN = 1000 / 30;    // at most 30 frames a second by the clock
@@ -78,12 +92,12 @@ export async function start({ canvas, mass, scroll, sparsam = false }) {
   let spar = !!sparsam;
   let breite = canvas.clientWidth || 1;
   let hoehe = canvas.clientHeight || 1;
-  const pixel = (w) => (spar ? 1 : Math.min(window.devicePixelRatio || 1, w < 840 ? 1.5 : 2));
+  const pixel = (w, h) => (spar ? 1 : Math.max(1, Math.min(window.devicePixelRatio || 1, w < 840 ? 1.5 : 2, Math.sqrt(PIXEL_MAX / Math.max(1, w * h)))));
 
   // Colours pass through as written: no conversion on the way in or out.
   THREE.ColorManagement.enabled = false;
   const renderer = new THREE.WebGLRenderer({
-    canvas, alpha: true, premultipliedAlpha: true, antialias: pixel(breite) < 2, stencil: false,
+    canvas, alpha: true, premultipliedAlpha: true, antialias: pixel(breite, hoehe) < 2, stencil: false,
     powerPreference: 'low-power',
   });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -358,7 +372,7 @@ export async function start({ canvas, mass, scroll, sparsam = false }) {
     breite = w;
     hoehe = h;
     kleinZuletzt = klein;
-    renderer.setPixelRatio(pixel(w));
+    renderer.setPixelRatio(pixel(w, h));
     renderer.setSize(w, h, false);
     const unten = probe.getBoundingClientRect().height || 0;
     basis = blick({ w, h, svh: klein, unten });
