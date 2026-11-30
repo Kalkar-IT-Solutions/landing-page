@@ -118,7 +118,7 @@ export const PLAN = {
   // The places along the way: x (and z) of their middle.
   orte: {
     kirchturm: [-24, -210],
-    rathaus: [-2, -200],
+    rathaus: [18, -200],      // clear of the church (about 30 m wide)
     kirchturmFern: [436, -235],
     pappeln: [178, 322, -190],
     plakat: 17,     // well before the signpost (33), so their boards never meet

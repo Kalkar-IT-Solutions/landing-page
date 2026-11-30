@@ -40,7 +40,7 @@
 {{- $vorn := printf "%s%s" (partial "neu/altlast.html" (dict "g" $.g "art" "monitor" "x" 960 "y" 806 "h" 130)) (partial "neu/altlast.html" (dict "g" $.g "art" "modem" "x" 1090 "y" 806 "h" 90)) | safeHTML -}}
 {{ partial "neu/bild.html" (dict "stufe" 1 "tx" 560 "mitte" $mitte "vorn" $vorn "fern" (slice
   (dict "name" "kopfweide" "x" 300 "h" 96)
-  (dict "name" "kirchturm" "x" 1320 "h" 130)
+  (dict "name" "kirchturm" "farbe" "var(--kn-b-kirche)" "x" 1320 "h" 130)
   (dict "name" "kopfweide" "x" 1460 "h" 84))) }}
 <div class="kn-tafel kn-tafel--schild kn-anker kn-zuhause__schild" data-kn-anker="zuhause-monitor"
   data-kn-von="0.04" data-kn-bis="0.22" style="--kn-ax-fest: 60%; --kn-ay-fest: 60svh">

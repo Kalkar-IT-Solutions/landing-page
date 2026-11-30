@@ -13,7 +13,8 @@
                                         Horizont (kopfweide, pappeln, muehle, buche,
                                         kirchturm, deich) or "rathaus" (the town hall
                                         of kompakt/town-hall.html); x is the middle,
-                                        h the height in units of the picture
+                                        h the height in units of the picture, farbe
+                                        optional (default the haze grey --kn-b-fern)
       "mitte" $svg                      optional SVG markup (template.HTML) between
                                         the land and the dyke: the station, foot y 690
       "vorn"  $svg                      optional SVG markup on the way, before the
@@ -35,10 +36,10 @@
     {{- $h := .h | default 120 | float }}
     {{- if eq .name "rathaus" }}
     {{- $w := mul $h (div 64.0 66.7) }}
-    <svg x="{{ sub .x (div $w 2) }}" y="{{ sub 558 $h }}" width="{{ $w }}" height="{{ $h }}" style="fill:var(--kn-b-fern)">{{ partial "kompakt/town-hall.html" . }}</svg>
+    <svg x="{{ sub .x (div $w 2) }}" y="{{ sub 558 $h }}" width="{{ $w }}" height="{{ $h }}" style="fill:{{ .farbe | default "var(--kn-b-fern)" | safeCSS }}">{{ partial "kompakt/town-hall.html" . }}</svg>
     {{- else }}
     {{- $w := mul $h (div 120.0 130.0) }}
-    <g transform="translate({{ sub .x (div $w 2) }} {{ sub 558 $h }})">{{ partial "horizont/silhouette.html" (dict "name" .name "height" $h "color" "var(--kn-b-fern)") }}</g>
+    <g transform="translate({{ sub .x (div $w 2) }} {{ sub 558 $h }})">{{ partial "horizont/silhouette.html" (dict "name" .name "height" $h "color" (.farbe | default "var(--kn-b-fern)")) }}</g>
     {{- end }}
     {{- end }}
     <rect x="0" y="558" width="1600" height="212" fill="var(--kn-b-land)"/>

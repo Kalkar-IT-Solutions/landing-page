@@ -101,8 +101,9 @@ function ferne(s) {
   const o = PLAN.orte;
   const kirche = SILHOUETTEN.kirchturm;
   // The tower of the silhouette is 126 units high; here about 34 m.
-  s.umriss(kirche.umrisse, o.kirchturm[0], 0, o.kirchturm[1], 34 / 126, F.dach, 0.3);
-  s.umriss(SILHOUETTEN.rathaus.umrisse, o.rathaus[0], 0, o.rathaus[1], 20 / 66, F.dach, 0.3);
+  // Church and town hall of Kalkar in their brick, softened by the haze.
+  s.umriss(kirche.umrisse, o.kirchturm[0], 0, o.kirchturm[1], 34 / 126, F.ziegel, 0.3);
+  s.umriss(SILHOUETTEN.rathaus.umrisse, o.rathaus[0], 0, o.rathaus[1], 20 / 66, F.kompakt, 0.3);
   s.umriss(kirche.umrisse, o.kirchturmFern[0], 0, o.kirchturmFern[1], 30 / 126, F.dach, 0.3, 0, true);
   const [pa, pb, pz] = o.pappeln;
   const pap = SILHOUETTEN.pappeln;
