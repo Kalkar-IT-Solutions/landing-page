@@ -1,13 +1,12 @@
 // The phone that stands in the field like a barn door at the end of the
 // ride: upright, its screen to the camera, rounded corners, on a wooden
 // sill with two struts behind it. On its screen a status bar with the
-// sign > and a grid of tiles in the colours of the apps (Kalkar IT,
-// Kalkar Kompakt, Busclear, Panzergefecht, Landbote, Gemarkung,
-// Streuwerk); the real icons, the questions and the form stand over it as
-// HTML (anchor tor-schirm). The screen glows (group tor).
+// sign > and a dock; the questions and the form stand over it as HTML
+// (anchor tor-schirm). The tiles of the apps are out for now, like the
+// field of the projects. The screen glows (group tor).
 
 import { TOR } from 'kn/szene/plan';
-import { F, PROJEKT0 } from 'kn/szene/palette';
+import { F } from 'kn/szene/palette';
 import { lage } from 'kn/szene/geo';
 
 // A rounded rectangle as a three.js Shape, middle at (0, 0).
@@ -52,19 +51,6 @@ export function baueHandytor(welt) {
   s.stab([x - 3.8, oben - 0.45, zz], [x - 3.45, oben - 0.7, zz], 0.13, F.deich, eigen);
   s.stab([x - 3.45, oben - 0.7, zz], [x - 3.8, oben - 0.95, zz], 0.13, F.deich, eigen);
   s.tafel(x + 2.6, oben - 0.8, x + 3.9, oben - 0.6, zz, F.retroHell, eigen);
-  // Tiles in three columns: Kalkar IT first, then the six products.
-  const farben = [F.weide, PROJEKT0 + 0, PROJEKT0 + 2, PROJEKT0 + 3, PROJEKT0 + 4, PROJEKT0 + 5, PROJEKT0 + 6];
-  const k = 2.2;
-  const luft = 0.75;
-  const x0 = x - k - luft;
-  const y0 = oben - 2.2 - k / 2;
-  farben.forEach((farbe, i) => {
-    const sp = i % 3;
-    const re = Math.floor(i / 3);
-    const kachel = new THREE.ShapeGeometry(rund(THREE, k, k, 0.55), 3);
-    s.nimm(kachel, lage(x0 + sp * (k + luft), y0 - re * (k + luft), zz), farbe, eigen);
-    kachel.dispose();
-  });
   // A dock at the bottom, the bar to go home.
   s.tafel(x - sb / 2 + 0.5, sy - sh / 2 + 0.9, x + sb / 2 - 0.5, sy - sh / 2 + 2.6, zs + 0.01, F.retroDunkel);
   s.tafel(x - 1.6, sy - sh / 2 + 0.35, x + 1.6, sy - sh / 2 + 0.5, zs + 0.01, F.retroHell, eigen);

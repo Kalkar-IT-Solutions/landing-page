@@ -1,7 +1,6 @@
 /* Section "fragen" of /neu/ (layouts/_partials/neu/fragen.html): arrival
    at the phone gate. A short head-up on the left, then on the screen of the
-   gate (kn-tafel--handy, base.css) first the home screen with the real app
-   icons, then the questions as details and summary: the sign > on the left
+   gate (kn-tafel--handy, base.css) the questions as details and summary: the sign > on the left
    turns when an answer opens, opening slides where the browser can animate
    to auto. Every selector starts with .kn-fragen. */
 
@@ -11,27 +10,6 @@
   font: 300 clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem)/1.1 var(--font-serif);
   letter-spacing: -0.02em; text-wrap: balance;
 }
-
-/* ---- The home screen (decoration) ------------------------------------- */
-
-.kn-fragen .kn-fragen__start > .kn-tafel__inhalt { justify-items: center; align-content: start; padding-top: clamp(28px, 4svh, 48px); }
-.kn-fragen .kn-fragen__apps { display: grid; grid-template-columns: repeat(4, 56px); gap: 22px 18px; justify-content: center; }
-.kn-fragen .kn-fragen__apps img { display: block; width: 56px; height: 56px; }
-.kn-fragen .kn-fragen__punkte { display: flex; gap: 6px; margin-top: var(--s-16); }
-.kn-fragen .kn-fragen__punkte i { width: 6px; height: 6px; border-radius: 50%; background: #3A3B35; }
-.kn-fragen .kn-fragen__punkte i:first-child { background: #E7E7E0; }
-@media (max-width: 359px) {
-  .kn-fragen .kn-fragen__apps { grid-template-columns: repeat(4, 48px); gap: 18px 14px; }
-  .kn-fragen .kn-fragen__apps img { width: 48px; height: 48px; }
-}
-/* In the ride the icons come on one after the other as the screen wakes. */
-html.kn-fahrt .kn-fragen .kn-fragen__apps li {
-  --kn-e: clamp(0, var(--kn-tp, 1) * 5 - var(--kn-i, 0) * 0.42, 1);
-  opacity: var(--kn-e);
-  scale: calc(0.6 + 0.4 * var(--kn-e));
-}
-/* The reading version has the gate in its picture; the board would only repeat it. */
-html:not(.kn-fahrt) .kn-fragen .kn-fragen__start { display: none; }
 
 /* ---- The questions ------------------------------------------------------ */
 
