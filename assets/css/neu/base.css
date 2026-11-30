@@ -835,3 +835,15 @@ html.kn-fahrt .kn-tafel--handy:is(.kn-anker, .kn-anker--immer) {
   border-radius: 16px;
 }
 }
+
+/* Posters and signs on posts stand on their posts: the lower edge on the
+   head of the post (the anchor), not held in the sky nor at the edge of
+   the screen, so they leave the picture to the left with the land. */
+@media (min-width: 840px) {
+  html.kn-fahrt :is(.kn-tafel--plakat, .kn-tafel--schild).kn-anker {
+    left: calc(var(--kn-ax, var(--kn-ax-fest, 50%)) - min(var(--kn-tafel-b), 100% - 2 * var(--kn-rand)) / 2);
+    top: var(--kn-ay, var(--kn-ay-fest, 50svh));
+    max-height: max(8rem, var(--kn-ay, var(--kn-ay-fest, 50svh)) - var(--kn-oben));
+  }
+  html.kn-fahrt .kn-tafel--schild.kn-anker::after { display: none; }
+}
