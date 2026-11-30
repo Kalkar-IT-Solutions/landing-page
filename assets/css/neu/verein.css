@@ -1,0 +1,38 @@
+/* Scene "verein" of /neu/ (layouts/_partials/neu/verein.html): the clubhouse,
+   the cab display that tells of the member list, the club board where the
+   tractor stops. Every selector starts with .kn-verein; the shared blocks
+   live in base.css. The resting state is the finished one (all floodlights
+   on); movement only under html.kn-fahrt. */
+
+/* The head line of the cab display: the sign and a cursor that waits. */
+.kn-verein .kn-tafel--display > .kn-tafel__kopf { display: flex; align-items: center; gap: var(--s-8); }
+.kn-verein__cursor { display: inline-block; width: 0.6em; height: 2px; margin-top: 0.7em; background: currentColor; }
+.kn-verein__display .kn-tafel__inhalt { padding-block: var(--s-16) var(--s-24); }
+
+/* The club board: kennung and headline, the pitch in chalk beside them. */
+.kn-verein__kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s-16) var(--kn-spalte); }
+.kn-verein__kopf > div { display: grid; gap: var(--s-16); }
+.kn-verein__kreide { display: block; width: clamp(6rem, 26vw, 10rem); height: auto; }
+@media (min-width: 840px) { .kn-verein__kreide { width: clamp(7rem, 11vw, 10.5rem); } }
+.kn-verein .kn-tafel--halt .kn-leistungen { margin-top: var(--s-8); }
+.kn-verein .kn-preisnotiz { margin-top: var(--s-8); }
+/* The card "mache" on the dark board: the surface of the dark ground, a
+   light outline so it reads as a card on the green. */
+.kn-verein .kn-tafel--halt .kn-station__mache { border-color: #656760; }
+
+/* In the ride the board is half the frame wide: one column. */
+html.kn-fahrt .kn-verein .kn-tafel--halt .kn-station { grid-template-columns: minmax(0, 1fr); gap: var(--s-16); }
+@media (max-width: 1199px) {
+  html.kn-fahrt .kn-verein .kn-tafel--halt .kn-leistungen > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The four floodlights come on one after the other while the tractor
+   stands, before the board starts to roll (--kn-tp 0.06 to 0.40). The
+   chalk outline of a head shows while its light is off. */
+html.kn-fahrt .kn-verein__licht { opacity: clamp(0, (var(--kn-tp, 1) - 0.06 - var(--n) * 0.1) * 20, 1); }
+.kn-verein__kopf-aus { opacity: 0; }
+html.kn-fahrt .kn-verein__kopf-aus { opacity: 1; }
+
+/* The reading version: the drawing beside the headline a little larger
+   (the display stands as a card; base.css draws its pointer in the ride only). */
+@media (min-width: 840px) { html:not(.kn-fahrt) .kn-verein__kreide { width: 13rem; } }

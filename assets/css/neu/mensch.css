@@ -1,0 +1,40 @@
+/* Section "mensch" of /neu/ (layouts/_partials/neu/mensch.html): a letter
+   on paper where the tractor rests under the beech. The paper itself
+   (data-kn-material="papier") comes from base.css; here the letterhead
+   with the beech of Kalkar IT, the letter in Literata Light, the signature
+   in its italic, the address and the three promises. Every selector starts
+   with .kn-mensch. */
+
+.kn-mensch .kn-mensch__brief > .kn-tafel__inhalt { gap: var(--s-24); padding: clamp(24px, 3.6vw, 48px); }
+
+/* Letterhead: kennung and headline on the left, the beech on the right,
+   a hairline below. */
+.kn-mensch .kn-mensch__kopf {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--s-16);
+  padding-bottom: var(--s-24); border-bottom: 1px solid var(--line);
+}
+.kn-mensch .kn-mensch__kopf .kn-kennung { margin-bottom: var(--s-12); }
+.kn-mensch .kn-mensch__buche { display: block; width: clamp(52px, 6vw, 84px); color: var(--kn-weide); }
+.kn-mensch .kn-mensch__buche svg { display: block; width: 100%; height: auto; }
+
+/* The letter. */
+.kn-mensch .kn-mensch__text {
+  display: grid; gap: 0.9em; max-width: 38em;
+  font: 300 clamp(1.25rem, 1rem + 0.8vw, 1.5rem)/1.5 var(--font-serif);
+  hyphens: manual;
+}
+.kn-mensch .kn-mensch__unterschrift {
+  font: italic 300 clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem)/1.15 var(--font-serif);
+  letter-spacing: -0.01em;
+}
+.kn-mensch .kn-mensch__adresse { margin-top: calc(-1 * var(--s-12)); font: 600 0.9375rem/1.4 var(--font-mono); letter-spacing: 0.02em; }
+
+/* Three promises, the first sentence of each in Mona Sans 600. */
+.kn-mensch .kn-mensch__zusagen { padding-top: var(--s-24); border-top: 1px solid var(--line); max-width: 38em; }
+.kn-mensch .kn-mensch__zusagen strong { font-family: var(--font-sans); font-weight: 600; }
+
+/* The sinking sun of the drawing belongs to the reading version. */
+html.kn-fahrt .kn-mensch .kn-mensch__sonne { display: none; }
+
+/* Reading version: a letter keeps the width of a letter. */
+html:not(.kn-fahrt) .kn-mensch .kn-mensch__brief { --kn-tafel-lesen: 46rem; }

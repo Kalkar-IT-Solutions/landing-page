@@ -1,0 +1,13 @@
+{{- /*
+  The small line under the prices of a scene, in place of the price note
+  of /neu/: the remark of the group in data/preise.yaml ("Abrechnung im
+  15-Minuten-Takt") and the line on final prices with the date of the
+  list (gut_zu_wissen, id endpreise). Only for the version with prices.
+
+    (dict "preise" <.preise> "hinweis" <remark of the group, or "">)
+*/ -}}
+{{- $d := .preise.daten -}}
+{{- $teile := slice -}}
+{{- with .hinweis }}{{ $teile = $teile | append (printf "%s." .) }}{{ end -}}
+{{- range $d.gut_zu_wissen.punkte }}{{ if eq .id "endpreise" }}{{ $teile = $teile | append (replace .text "{stand}" $d.stand) }}{{ end }}{{ end -}}
+<p class="kn-leise kn-preishinweis">{{ delimit $teile " " }}</p>

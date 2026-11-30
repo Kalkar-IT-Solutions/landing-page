@@ -1,0 +1,22 @@
+{{- /*
+  A headline in two parts, as every scene writes it: Literata Light, the
+  second part italic in willow green and smaller (.kn-titel__zwei).
+
+    partial "neu/titel.html" (dict "titel" .t.titel "id" "kn-zuhause-titel")
+
+  titel   [part one, part two] from content/neu.md
+  id      the id the scene's aria-labelledby points at (kn-<id>-titel);
+          optional for a headline that does not name the scene
+  ebene   1, 2 (default) or 3
+  klasse  optional: classes besides kn-titel (default kn-titel--tafel)
+*/ -}}
+{{- $e := .ebene | default 2 | int -}}
+{{- $k := .klasse | default "kn-titel--tafel" -}}
+{{- $teile := .titel -}}
+{{- $innen := "" -}}
+{{- range $i, $teil := $teile }}
+  {{- if eq $i 0 }}{{ $innen = printf "<span class=\"kn-titel__eins\">%s</span>" (htmlEscape $teil) }}
+  {{- else if eq $i 1 }}{{ $innen = printf "%s <span class=\"kn-titel__zwei\">%s</span>" $innen (htmlEscape $teil) }}{{ end }}
+{{- end -}}
+{{- $id := "" }}{{ with .id }}{{ $id = printf " id=\"%s\"" (htmlEscape .) }}{{ end -}}
+{{ printf "<h%d class=\"kn-titel %s\"%s>%s</h%d>" $e (htmlEscape $k) $id $innen $e | safeHTML }}

@@ -1,0 +1,8 @@
+{{- /*
+  An amount of data/preise.yaml as text: "49 €", "12,50 €", a no-break
+  space before the sign. Whole euros without decimals, as in the price
+  list (layouts/preisliste.html). Only for the version with prices.
+*/ -}}
+{{- $b := float . -}}
+{{- $z := cond (eq $b (math.Round $b)) (printf "%d" (int $b)) (lang.FormatNumber 2 $b) -}}
+{{- return printf "%s €" $z -}}

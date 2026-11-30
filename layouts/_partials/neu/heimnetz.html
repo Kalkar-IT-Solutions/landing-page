@@ -1,0 +1,87 @@
+{{- /*
+  Scene "heimnetz" of /neu/: the inside of its sticky box; the frame comes
+  from layouts/neu.html. Open fields at noon, a row of pollard willows, no
+  stop: the tractor gets its cab, and then the wind blows a newspaper
+  against the windscreen.
+
+    the drawing     fields at noon, the tractor at stage 2 (with cab), and for
+                    the reading version a sheet of newspaper in the wind
+                    over the dyke (in the ride the real one flies)
+    Zeitung         one sheet of paper that carries the h2: a head band in
+                    sun orange (the one sun-orange ground of the page), the
+                    lead story (the guide "Heimnetz sicher in 30 Minuten",
+                    a drawing of a router on a shelf, the two numbers, ten
+                    boxes that tick themselves, the way to the guide and its
+                    PDF) and a second story (Kalkar Kompakt, with the town
+                    hall as a small newspaper picture). In the ride it lies
+                    level over the cab (anchor traktor-dach) and flies in,
+                    lies still and flies off, all from --kn-tp (base.css);
+                    on a phone it stands at the top of the sky. It rolls
+                    where the sky is lower than the paper.
+
+  The ten boxes are drawing only: box n is ticked from tp 0.25 + n * 0.045
+  (heimnetz.css); in the reading version all are ticked.
+  Every word comes from texte.heimnetz (.t) in content/neu.md; the link to
+  Kalkar Kompakt shows only where that page exists.
+*/ -}}
+{{- $t := .t -}}
+{{- /* A sheet of newspaper in the wind over the dyke, without writing: the
+       head band, a headline bar and two columns of lines. */ -}}
+{{- $vorn := `<g class="kn-heimnetz__blatt-bild" transform="translate(1150 640) rotate(-14)"><rect x="-74" y="-50" width="148" height="100" fill="var(--kn-b-putz)"/><rect x="-74" y="-50" width="148" height="12" fill="var(--kn-b-tinte)"/><rect x="-64" y="-30" width="96" height="9" fill="var(--kn-b-tinte)"/><g fill="var(--kn-b-metall)"><rect x="-64" y="-14" width="60" height="4"/><rect x="-64" y="-5" width="60" height="4"/><rect x="-64" y="4" width="54" height="4"/><rect x="-64" y="13" width="60" height="4"/><rect x="-64" y="22" width="44" height="4"/><rect x="4" y="-14" width="60" height="4"/><rect x="4" y="-5" width="60" height="4"/><rect x="4" y="4" width="60" height="4"/><rect x="4" y="13" width="50" height="4"/></g><path d="M74 -50L58 -50L74 -36Z" fill="var(--kn-b-putz-2)"/></g>` | safeHTML -}}
+{{ partial "neu/bild.html" (dict "stufe" 2 "tx" 600 "vorn" $vorn "fern" (slice
+  (dict "name" "kopfweide" "x" 860 "h" 100)
+  (dict "name" "kopfweide" "x" 990 "h" 86)
+  (dict "name" "kopfweide" "x" 1120 "h" 104)
+  (dict "name" "kopfweide" "x" 1250 "h" 90)
+  (dict "name" "kopfweide" "x" 1380 "h" 98)
+  (dict "name" "kirchturm" "x" 240 "h" 120))) }}
+{{- $router := "neu/bild/heimnetz-router.svg" -}}
+<article class="kn-tafel kn-tafel--zeitung kn-anker kn-heimnetz__zeitung" data-kn-anker="traktor-dach" data-kn-platz="himmel" data-kn-rolle
+  data-kn-von="0.18" data-kn-bis="0.90" style="--kn-ax-fest: 43%" aria-labelledby="kn-heimnetz-titel">
+  <p class="kn-tafel__kopf kn-heimnetz__kopf">{{ $t.kopf }}</p>
+  <div class="kn-tafel__inhalt">
+    <div class="kn-heimnetz__aufmacher">
+      <p class="kn-kennung">{{ $t.kennung }}</p>
+      {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-heimnetz-titel") }}
+      <p class="kn-heimnetz__text">{{ $t.text }}</p>
+    </div>
+    <div class="kn-heimnetz__kasten">
+      {{- if fileExists (printf "static/%s" $router) }}
+      <img class="kn-heimnetz__bild" src="{{ $router | relURL }}" width="1120" height="840" alt="" loading="lazy" decoding="async">
+      {{- end }}
+      {{- with $t.zahlen }}
+      <ul class="kn-heimnetz__zahlen">
+        {{- range . }}
+        <li><span class="kn-heimnetz__zahl">{{ .zahl }}</span> <span class="kn-heimnetz__wort">{{ .wort }}</span></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+      <svg class="kn-heimnetz__haken" viewBox="0 0 150 58" width="150" height="58" aria-hidden="true" focusable="false">
+        {{- range $n := seq 0 9 }}
+        {{- $x := add 2 (mul (mod $n 5) 30) }}{{ $y := cond (lt $n 5) 2 32 }}
+        <rect x="{{ $x }}" y="{{ $y }}" width="24" height="24" rx="3"/>
+        <path d="M{{ add $x 6 }} {{ add $y 12 }}l5 5l8 -10" style="--n: {{ $n }}"/>
+        {{- end }}
+      </svg>
+      <div class="kn-heimnetz__wege">
+        {{- with $t.knopf_anleitung }}
+        <a class="kn-knopf" href="{{ .ziel | relURL }}">{{ .text }}</a>
+        {{- end }}
+        {{- with $t.link_pdf }}
+        <a class="kn-link" href="{{ .ziel | relURL }}">{{ .text }}</a>
+        {{- end }}
+      </div>
+    </div>
+    {{- with $t.meldung }}
+    <div class="kn-heimnetz__meldung">
+      <div class="kn-heimnetz__rathaus" aria-hidden="true">{{ partial "kompakt/town-hall.html" . }}</div>
+      <h3 class="kn-heimnetz__h3">{{ .titel }}</h3>
+      <p class="kn-heimnetz__meldungstext">{{ .text }}</p>
+      {{- $link := .link }}
+      {{- with site.GetPage "/kompakt" }}{{ with $link }}
+      <p><a class="kn-link" href="{{ .ziel | relURL }}">{{ .text }}</a></p>
+      {{- end }}{{ end }}
+    </div>
+    {{- end }}
+  </div>
+</article>

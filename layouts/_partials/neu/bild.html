@@ -1,0 +1,57 @@
+{{- /*
+  The ground of a drawn picture of the ride (.kn-bild), shared by all
+  scenes: far silhouettes on the horizon line, land, fields, dyke, way and
+  the tractor on the left. A scene puts its station and its relics in
+  between; whatever it leaves out stays plain land.
+
+    partial "neu/bild.html" (dict
+      "stufe" 1                         build stage of the tractor (neu/traktor.html)
+      "tx"    560                       rear wheel of the tractor, x in the picture
+                                        (default 420; the tractor stands left, 420 to 600)
+      "fern"  (slice (dict "name" "kirchturm" "x" 640 "h" 150) (dict "name" "rathaus" "x" 760 "h" 90))
+                                        far shapes on the line: a silhouette of
+                                        Horizont (kopfweide, pappeln, muehle, buche,
+                                        kirchturm, deich) or "rathaus" (the town hall
+                                        of kompakt/town-hall.html); x is the middle,
+                                        h the height in units of the picture
+      "mitte" $svg                      optional SVG markup (template.HTML) between
+                                        the land and the dyke: the station, foot y 690
+      "vorn"  $svg                      optional SVG markup on the way, before the
+                                        tractor: relics (neu/altlast.html), foot y 806
+      "ohne"  true)                     optional: no tractor
+
+  Picture: viewBox 0 0 1600 900, horizon y 558, dyke crown y 770 to 800,
+  way 800 to 826, slope to 900, the tractor's wheel on y 818. Above the
+  horizon it is transparent: the sky comes from the stage in the ride and
+  from data-kn-himmel of the scene in the reading version. Tones are the
+  --kn-b-* of base.css, which turn to night by themselves. The figure
+  carries the tractor's x as --kn-bild-tx: on a phone in the ride base.css
+  slides the picture so the tractor stands at a third, as on the stage.
+*/ -}}
+{{- $fern := .fern | default slice -}}
+<figure class="kn-bild" aria-hidden="true" style="--kn-bild-tx: {{ .tx | default 420 }}">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" focusable="false">
+    {{- range $fern }}
+    {{- $h := .h | default 120 | float }}
+    {{- if eq .name "rathaus" }}
+    {{- $w := mul $h (div 64.0 66.7) }}
+    <svg x="{{ sub .x (div $w 2) }}" y="{{ sub 558 $h }}" width="{{ $w }}" height="{{ $h }}" style="fill:var(--kn-b-fern)">{{ partial "kompakt/town-hall.html" . }}</svg>
+    {{- else }}
+    {{- $w := mul $h (div 120.0 130.0) }}
+    <g transform="translate({{ sub .x (div $w 2) }} {{ sub 558 $h }})">{{ partial "horizont/silhouette.html" (dict "name" .name "height" $h "color" "var(--kn-b-fern)") }}</g>
+    {{- end }}
+    {{- end }}
+    <rect x="0" y="558" width="1600" height="212" fill="var(--kn-b-land)"/>
+    <rect x="0" y="592" width="1600" height="22" fill="var(--kn-b-acker)"/>
+    <rect x="0" y="630" width="1600" height="14" fill="var(--kn-b-acker-2)"/>
+    <rect x="0" y="700" width="1600" height="70" fill="var(--kn-b-land-2)"/>
+    {{- with .mitte }}{{ . }}{{ end }}
+    <path d="M0 770H1600V800H0Z" fill="var(--kn-b-deich)"/>
+    <rect x="0" y="800" width="1600" height="26" fill="var(--kn-b-weg)"/>
+    <rect x="0" y="826" width="1600" height="74" fill="var(--kn-b-deich-2)"/>
+    {{- with .vorn }}{{ . }}{{ end }}
+    {{- if not .ohne }}
+    <g class="kn-bild__traktor">{{ partial "neu/traktor.html" (dict "stufe" (.stufe | default 0) "x" (.tx | default 420) "y" 818 "h" 190) }}</g>
+    {{- end }}
+  </svg>
+</figure>

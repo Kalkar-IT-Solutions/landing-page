@@ -1,0 +1,246 @@
+{{- /*
+  Scene "abo" of /neu/ (package C): the stop at the house goes on, and on a
+  board of blueprint the house-IT subscription is put together. Inside of
+  the sticky box only; the frame comes from layouts/neu.html, every word
+  from texte.abo in content/neu.md (.t).
+
+  The board (kn-tafel--halt, material bauplan, place halt, rolls):
+    .kn-abo__haus       the house in section, an inline SVG, sibling before
+                        the content: from 1200 px in the ride it stands on
+                        the left and only the right column rolls, below that
+                        it is a strip on top and the form rolls beneath it
+    .kn-tafel__inhalt   text, the base, six building blocks as checkboxes,
+                        three examples, the summary, the price note, the
+                        request button and the small line
+
+  With prices (.preise, /neu-preise/): the base and every block show their
+  monthly amount, each example its sum, and in place of the price note a
+  line with the running sum (#kn-abo-summe), which abo.js keeps up.
+
+  The house lights up by CSS alone (abo.css, :has(#kn-abo-<wert>:checked)),
+  so it works without scripts. assets/js/neu/abschnitt/abo.js writes the
+  summary and the message of the request button, sets the examples and
+  tells the stage (kn:abo) which windows of the 3D house should glow.
+
+  Reused, not redrawn: the people at the desk and with the phone
+  (people.html), the town hall of Kalkar Kompakt on the screen
+  (kompakt/town-hall.html), the pollard willows (Horizont silhouette.html)
+  and the sign of Kalkar IT on its post: the prompt > over its line, drawn
+  as the glyph "kalkar-it" of Horizont's mark.html and the .kn-zeichen of
+  the head line (the Horizont module in use draws a laptop there).
+*/ -}}
+{{- $t := .t -}}
+{{- $werte := slice -}}
+{{- range $t.bausteine }}{{ $werte = $werte | append .wert }}{{ end -}}
+{{- /* Every example may only name building blocks that exist. */ -}}
+{{- range $t.vorschlaege }}
+  {{- range split .auswahl " " }}
+    {{- if not (in $werte .) }}{{ errorf "neu/abo.html: an example names the unknown building block %q" . }}{{ end }}
+  {{- end }}
+{{- end -}}
+{{- /* With prices (.preise): the amount of each building block by its value,
+       the base and the sum of each example (base plus its blocks). */ -}}
+{{- $betrag := dict -}}
+{{- $grund := 0 -}}
+{{- with .preise }}
+  {{- $grund = .daten.abo.grundlage.preis.betrag }}
+  {{- range $werte }}
+    {{- with index $.preise.posten . }}{{ $betrag = merge $betrag (dict .id .preis.betrag) }}{{ else }}{{ errorf "neu/abo.html: the building block %q has no price in data/preise.yaml" . }}{{ end }}
+  {{- end }}
+{{- end -}}
+{{- $einheit := "" -}}
+{{- with .preise }}{{ $einheit = .daten.abo.grundlage.preis.einheit }}{{ end -}}
+{{- $gezeichnet := slice "wlan" "telefon" "handy" "computer" "sicherung" "smarthome" -}}
+{{- range $werte }}{{ if not (in $gezeichnet .) }}{{ warnf "neu/abo.html: the building block %q has no room in the house" . }}{{ end }}{{ end -}}
+
+{{- /* The picture of the ride before the stage has drawn: the house by the
+       dyke, the tractor (stage 1) where it stood at "zuhause". In the
+       reading version the house in section is the picture (abo.css hides
+       this one). */ -}}
+{{- $weide := partial "horizont/silhouette.html" (dict "name" "kopfweide" "height" 112 "color" "var(--kn-b-laub)") -}}
+{{- $weide2 := partial "horizont/silhouette.html" (dict "name" "kopfweide" "height" 92 "color" "var(--kn-b-laub-2)") -}}
+{{- $wohnhaus := printf `<g class="kn-abo__wohnhaus">
+  <g transform="translate(58 580)">%s</g>
+  <g transform="translate(588 600)">%s</g>
+  <rect x="240" y="486" width="18" height="52" fill="var(--kn-b-ziegel-2)"/>
+  <rect x="200" y="566" width="200" height="124" fill="var(--kn-b-putz)"/>
+  <rect x="400" y="566" width="60" height="124" fill="var(--kn-b-putz-2)"/>
+  <path d="M182 572L330 470V572Z" fill="var(--kn-b-ziegel)"/>
+  <path d="M330 470L478 572H330Z" fill="var(--kn-b-ziegel-2)"/>
+  <circle cx="330" cy="534" r="11" fill="var(--kn-b-fenster)"/>
+  <rect x="220" y="586" width="38" height="30" fill="var(--kn-b-fenster)"/>
+  <rect x="311" y="586" width="38" height="30" fill="var(--kn-b-fenster)"/>
+  <rect x="402" y="586" width="38" height="30" fill="var(--kn-b-fenster)"/>
+  <rect x="220" y="636" width="38" height="32" fill="var(--kn-b-fenster)"/>
+  <rect x="402" y="636" width="38" height="32" fill="var(--kn-b-fenster)"/>
+  <rect x="314" y="630" width="32" height="60" fill="var(--kn-b-holz-2)"/>
+  <rect x="164" y="664" width="52" height="30" rx="14" fill="var(--kn-b-laub)"/>
+  <rect x="444" y="664" width="64" height="30" rx="14" fill="var(--kn-b-laub-2)"/>
+  <rect x="536" y="660" width="5" height="34" fill="var(--kn-b-holz-2)"/>
+  <rect x="526" y="646" width="25" height="16" rx="4" fill="var(--kn-b-metall-2)"/>
+</g>` $weide $weide2 | safeHTML -}}
+{{ partial "neu/bild.html" (dict "stufe" 1 "tx" 560 "mitte" $wohnhaus) }}
+
+{{- /* The people of people.html, cut apart: the seated one at the desk for
+       the room of the computer, the standing one with the phone for the
+       room of the phone. Laptop and phone take the tone of the devices
+       (abo.css). Should the partial change its first tag, the house stays
+       without people rather than showing them at the wrong size. */ -}}
+{{- $leute := partial "people.html" (dict "body" "currentColor" "device" "currentColor") | string -}}
+{{- $kopf := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 0 55 66.7">` -}}
+{{- $sitzend := "" }}{{ $stehend := "" -}}
+{{- if strings.Contains $leute $kopf }}
+  {{- $sitzend = replace $leute $kopf `<svg class="kn-abo__leute" x="290" y="280" width="49.8" height="100" viewBox="3 0 33.2 66.7">` | replaceRE `<rect x="35\.6"[^>]*/>` "" -}}
+  {{- $stehend = replace $leute $kopf `<svg class="kn-abo__leute" x="214" y="280" width="33.6" height="100" viewBox="34.6 0 22.4 66.7">` | replaceRE `<path d="M18 40\.2H36\.4"[^>]*/>` "" | replaceRE `<path d="M19\.6 41\.2V66M34\.8 41\.2V66"[^>]*/>` "" -}}
+{{- else }}
+  {{- warnf "neu/abo.html: people.html has a new first tag, the house stays without people" -}}
+{{- end -}}
+{{- $rathaus := partial "kompakt/town-hall.html" . | string | replaceRE `<svg class="kk-townhall"` `<svg class="kk-townhall" x="357" y="303" width="24" height="25"` -}}
+
+<div class="kn-tafel kn-tafel--halt kn-abo__tafel" data-kn-material="bauplan" data-kn-platz="halt" data-kn-rolle data-kn-von="0.03" data-kn-bis="0.84">
+  <div class="kn-abo__haus" aria-hidden="true">
+    <svg class="kn-abo__schnitt" viewBox="0 0 720 560" focusable="false">
+      <defs>
+        <clipPath id="kn-abo-innen"><path d="M110 500V246L280 110L450 246V500Z"/></clipPath>
+      </defs>
+
+      {{- /* Garden, ground and the structure of the house: always the same. */}}
+      <g class="kn-abo__garten"><g transform="translate(-5.2 376)">{{ partial "horizont/silhouette.html" (dict "name" "kopfweide" "height" 124 "color" "#2B2D28") }}</g></g>
+      <g class="kn-abo__innen">
+        <path class="kn-abo__strich" d="M0 500H720"/>
+        <path class="kn-abo__strich" d="M110 380H450M200 380V420M280 262V330"/>
+        <path class="kn-abo__strich" d="M118 500V480H130V460H142V440H154V420H166V400H178V380"/>
+        <path class="kn-abo__strich" d="M180 190V158H200V174"/>
+        <path class="kn-abo__strich" d="M330 500V476H420V500M330 476V464H420V476"/>
+        <path class="kn-abo__strich" d="M434 500V444M426 444H442L438 432H430Z"/>
+        <path class="kn-abo__strich" d="M466 398L614 394M480 397V500M600 395V500"/>
+        <path class="kn-abo__strich" d="M488 488V476Q490 468 502 466L516 452H554L570 466Q584 468 588 476V488Z"/>
+        <circle class="kn-abo__strich kn-abo__rad" cx="512" cy="490" r="9"/>
+        <circle class="kn-abo__strich kn-abo__rad" cx="566" cy="490" r="9"/>
+      </g>
+
+      {{- /* The building blocks: a room that fills, lines that light up. */}}
+      <g data-kn-baustein="wlan">
+        <rect class="kn-abo__raum" x="110" y="380" width="90" height="120"/>
+        <g clip-path="url(#kn-abo-innen)">
+          <path class="kn-abo__strich kn-abo__funk" d="M135 452A50 50 0 0 1 235 452M80 452A105 105 0 0 1 290 452M20 452A165 165 0 0 1 350 452"/>
+        </g>
+        <rect class="kn-abo__strich" x="174" y="452" width="22" height="10" rx="2"/>
+        <path class="kn-abo__strich" d="M178 452L174 440M192 452L196 440"/>
+      </g>
+      <g data-kn-baustein="telefon">
+        <rect class="kn-abo__raum" x="200" y="380" width="250" height="120"/>
+        <rect class="kn-abo__strich" x="202" y="466" width="8" height="10"/>
+        <path class="kn-abo__strich" d="M214 500V482H262V500M214 482H262"/>
+        <rect class="kn-abo__strich" x="226" y="474" width="22" height="8" rx="2"/>
+        <path class="kn-abo__strich" d="M224 473Q237 461 250 473M210 471H226M206 476V530H0"/>
+      </g>
+      <g data-kn-baustein="handy">
+        <rect class="kn-abo__raum" x="110" y="262" width="170" height="118"/>
+        <path class="kn-abo__strich" d="M132 352H180M136 352V380M176 352V380"/>
+        <rect class="kn-abo__strich" x="142" y="328" width="28" height="22" rx="3"/>
+        <rect class="kn-abo__geraet" x="146" y="332" width="20" height="14" rx="1"/>
+        {{- $stehend | safeHTML }}
+      </g>
+      <g data-kn-baustein="computer">
+        <rect class="kn-abo__raum" x="280" y="262" width="170" height="118"/>
+        {{- $sitzend | safeHTML }}
+        <path class="kn-abo__fest" d="M339 340.3H392M390 341V380"/>
+        <rect class="kn-abo__strich" x="350" y="300" width="38" height="28" rx="2"/>
+        <g class="kn-abo__rathaus">{{ $rathaus | safeHTML }}</g>
+        <path class="kn-abo__strich" d="M369 328V339M362 339H376"/>
+        <rect class="kn-abo__strich" x="404" y="352" width="38" height="28"/>
+        <rect class="kn-abo__strich" x="406" y="336" width="34" height="16" rx="2"/>
+        <path class="kn-abo__strich" d="M412 336V328H434V336M412 344H434"/>
+      </g>
+      <g data-kn-baustein="sicherung">
+        <path class="kn-abo__raum" d="M110 262V246L280 110L450 246V262Z"/>
+        <rect class="kn-abo__strich" x="262" y="156" width="36" height="22" rx="2"/>
+        <path class="kn-abo__strich" d="M268 163H282M268 170H282"/>
+        <circle class="kn-abo__punkt" cx="290" cy="167" r="3"/>
+        <rect class="kn-abo__strich" x="176" y="222" width="26" height="20"/>
+        <path class="kn-abo__strich" d="M180 237L186 231L192 236L198 231"/>
+        <rect class="kn-abo__strich" x="330" y="212" width="22" height="28"/>
+        <path class="kn-abo__strich" d="M334 232Q341 222 348 232"/>
+        <rect class="kn-abo__strich" x="362" y="224" width="28" height="20"/>
+        <circle class="kn-abo__strich" cx="376" cy="234" r="4"/>
+        <path class="kn-abo__strich kn-abo__spur" d="M369 300L297 180M226 290L266 180"/>
+      </g>
+      <g data-kn-baustein="smarthome">
+        <rect class="kn-abo__raum" x="470" y="400" width="140" height="100"/>
+        <path class="kn-abo__strich" d="M320.5 137.3L358.5 167.7L364.8 159.9L326.8 129.5ZM362.3 170.7L400.3 201.1L406.6 193.3L368.6 162.9ZM404.1 204.2L442.1 234.6L448.4 226.8L410.4 196.4Z"/>
+        <path class="kn-abo__strich" d="M342 148.6L346 143.6M384 182L388 177M426 215.5L430 210.5"/>
+        <rect class="kn-abo__strich" x="455" y="424" width="12" height="20" rx="2"/>
+        <path class="kn-abo__strich" d="M461 444Q472 470 490 474"/>
+        <path class="kn-abo__strich kn-abo__spur" d="M440 240V388H136M455 432H440"/>
+        <circle class="kn-abo__strich" cx="128" cy="388" r="7"/>
+        <circle class="kn-abo__punkt" cx="128" cy="388" r="2.5"/>
+      </g>
+
+      {{- /* The base: the outline of the house and the direct line to the
+             sign of Kalkar IT on its post. Always on. */}}
+      <g class="kn-haus__grund">
+        <path class="kn-abo__strich" d="M90 262L280 110L470 262M110 262V430M110 262H450M450 262V500M660 500V334"/>
+        <path class="kn-abo__strich" d="M450 300Q545 352 634 332"/>
+        <path class="kn-abo__strich kn-abo__zeichen" transform="translate(630 292) scale(.6)" d="M4 66.7H96M24 24l20 15-20 15"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="kn-tafel__inhalt">
+    <p class="kn-kennung">{{ $t.kennung }}</p>
+    {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-abo-titel") }}
+    <p class="kn-text">{{ $t.text }}</p>
+
+    <div class="kn-abo__grundlage">
+      <h3 class="kn-abo__kopf">{{ $t.grundlage_titel }} <span class="kn-leise">{{ $t.grundlage_leise }}</span>
+        {{- with .preise }} {{ partial "neu/preis.html" (dict "preis" .daten.abo.grundlage.preis "klasse" "kn-abo__preis") }}{{ end }}</h3>
+      <ul class="kn-liste">
+        {{- range $t.grundlage }}
+        <li>{{ . }}</li>
+        {{- end }}
+      </ul>
+    </div>
+
+    <fieldset class="kn-abo__bausteine" aria-describedby="kn-abo-hinweis">
+      <legend class="kn-abo__kopf">{{ $t.bausteine_legende }}</legend>
+      <p class="kn-leise kn-abo__hinweis" id="kn-abo-hinweis">{{ $t.hinweis }}</p>
+      {{- range $t.bausteine }}
+      {{- $w := .wert }}
+      <label class="kn-abo__baustein" for="kn-abo-{{ .wert }}">
+        <input type="checkbox" id="kn-abo-{{ .wert }}" name="baustein" value="{{ .wert }}" data-kn-name="{{ .name }}"{{ with index $betrag .wert }} data-kn-betrag="{{ . }}"{{ end }} aria-labelledby="kn-abo-{{ .wert }}-name" aria-describedby="kn-abo-{{ .wert }}-zeile">
+        <span class="kn-abo__name" id="kn-abo-{{ .wert }}-name">{{ .name }}
+          {{- with $.preise }} {{ partial "neu/preis.html" (dict "preis" (index .posten $w).preis "klasse" "kn-abo__preis") }}{{ end }}</span>
+        <span class="kn-abo__zeile" id="kn-abo-{{ .wert }}-zeile">{{ .zeile }}</span>
+      </label>
+      {{- end }}
+    </fieldset>
+
+    <div class="kn-abo__vorschlaege">
+      <p class="kn-leise" id="kn-abo-vorschlaege">{{ $t.vorschlaege_leise }}</p>
+      <div class="kn-knoepfe" role="group" aria-labelledby="kn-abo-vorschlaege">
+        {{- range $t.vorschlaege }}
+        {{- $summe := $grund }}
+        {{- range split .auswahl " " }}{{ $summe = add $summe (index $betrag . | default 0) }}{{ end }}
+        <button type="button" class="kn-knopf kn-knopf--zweit kn-knopf--klein" data-kn-auswahl="{{ .auswahl }}" aria-pressed="false">{{ .name }}
+          {{- if $.preise }} {{ partial "neu/preis.html" (dict "preis" (dict "betrag" $summe "einheit" $einheit) "klasse" "kn-abo__preis") }}{{ end }}</button>
+        {{- end }}
+      </div>
+    </div>
+
+    <output class="kn-abo__auswahl" id="kn-abo-auswahl" for="{{ range $i, $w := $werte }}{{ if $i }} {{ end }}kn-abo-{{ $w }}{{ end }}" aria-live="polite"
+      data-kn-anfang="{{ $t.auswahl_anfang }}" data-kn-leer="{{ $t.auswahl_leer }}"
+      data-kn-vorlage="{{ $t.nachricht_anfang }}" data-kn-grund="{{ $t.grundlage_titel }}">{{ $t.auswahl_leer }}</output>
+    {{- if .preise }}
+    {{- /* The running sum: the base now, abo.js adds the chosen blocks
+           (data-kn-betrag of each box) and writes it again. */}}
+    <p class="kn-abo__summe" id="kn-abo-summe" data-kn-grund-betrag="{{ $grund }}">{{ $t.summe }} {{ partial "neu/preis.html" (dict "preis" (dict "betrag" $grund "einheit" $einheit) "klasse" "kn-abo__preis") }}</p>
+    {{- else }}
+    <p class="kn-preisnotiz">{{ $t.preisnotiz }}</p>
+    {{- end }}
+    <div class="kn-knoepfe">
+      {{ partial "neu/anfrage.html" (dict "text" $t.knopf.text "nachricht" $t.knopf.nachricht "id" "kn-abo-anfrage") }}
+    </div>
+    <p class="kn-leise">{{ $t.leise }}</p>
+  </div>
+</div>

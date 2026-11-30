@@ -1,0 +1,200 @@
+/* Scene "abo" of /neu/ (layouts/_partials/neu/abo.html): the board of
+   blueprint at the house, with the house in section and the form of the
+   house-IT subscription. Every selector starts with .kn-abo; the shared
+   building blocks live in base.css. The version of the page is read from
+   <html> inside the selector (.kn-abo:is(.kn-fahrt *) is the ride,
+   .kn-abo:is(html:not(.kn-fahrt) *) the reading version), so the rule
+   still begins with the scene.
+
+   The house lights up by CSS alone: each building block of the form
+   (#kn-abo-<wert>) switches its group of the drawing
+   (g[data-kn-baustein="<wert>"]): lines from #656760 to #9DB98C, the room
+   filled with #F2B33D at 16 %, the devices lit. Pointer or focus on a
+   block lifts its group to #E7E7E0, chosen or not. */
+
+/* ---- The board ------------------------------------------------------- */
+
+.kn-abo .kn-abo__tafel { --kn-abo-haus-b: 46%; }
+
+/* The house in section: a strip on top of the board (phone, and in the
+   ride up to 1199 px), a column on the left from there. */
+.kn-abo .kn-abo__haus {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--s-12) clamp(16px, 2.4vw, 32px);
+  background: #121311;
+  border-bottom: 1px solid #2B2D28;
+}
+.kn-abo .kn-abo__schnitt { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Ride: the board on columns 6 to 12 from 840 px, so it is wide enough
+   for house and form and the house of the stage (at about 30 %) stays
+   free on the left. */
+@media (min-width: 840px) {
+  .kn-abo:is(.kn-fahrt *) .kn-abo__tafel[data-kn-platz="halt"] {
+    left: calc(var(--kn-fl) + 5 * (var(--kn-sp) + var(--kn-spalte)));
+    width: calc(7 * var(--kn-sp) + 6 * var(--kn-spalte));
+  }
+}
+/* Ride below 1200 px: the strip takes at most 28svh and never more than
+   two fifths of the board, the form rolls beneath it. */
+.kn-abo:is(.kn-fahrt *) .kn-abo__haus { height: min(28svh, 40%); }
+/* Ride from 1200 px: the house stands still on the left, only the right
+   column rolls (it is the content of the board; scroll.js measures it). */
+@media (min-width: 1200px) {
+  .kn-abo:is(.kn-fahrt *) .kn-abo__haus {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: var(--kn-abo-haus-b); height: auto;
+    padding: clamp(20px, 2.4vw, 36px);
+    background: transparent;
+    border-bottom: 0; border-right: 1px solid #2B2D28;
+  }
+  .kn-abo:is(.kn-fahrt *) .kn-abo__tafel > .kn-tafel__inhalt { margin-left: var(--kn-abo-haus-b); }
+}
+@media (max-height: 559px) {
+  .kn-abo:is(.kn-fahrt *) .kn-abo__haus { height: min(24svh, 36%); padding-block: var(--s-8); }
+}
+
+/* Reading version: no picture of the ride, the house in section is the
+   picture. On a phone it sticks under the head line while the form runs
+   beneath it, from 840 px it is a column on the left that sticks. */
+.kn-abo:is(html:not(.kn-fahrt) *) .kn-bild { display: none; }
+.kn-abo:is(html:not(.kn-fahrt) *) .kn-szene__buehne { padding-top: var(--kn-luft); }
+.kn-abo:is(html:not(.kn-fahrt) *) .kn-abo__haus {
+  position: sticky; top: calc(var(--kn-kopf-h) + env(safe-area-inset-top));
+  height: 28svh;
+  border-radius: var(--r-6) var(--r-6) 0 0;
+}
+@media (min-width: 840px) {
+  .kn-abo:is(html:not(.kn-fahrt) *) .kn-abo__tafel {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start;
+  }
+  .kn-abo:is(html:not(.kn-fahrt) *) .kn-abo__haus {
+    top: calc(var(--kn-kopf-h) + env(safe-area-inset-top) + var(--s-24));
+    height: auto; aspect-ratio: 720 / 560;
+    padding: clamp(20px, 3vw, 40px);
+    background: transparent; border-bottom: 0; border-radius: 0;
+  }
+}
+
+/* ---- The content ------------------------------------------------------ */
+
+.kn-abo .kn-abo__tafel .kn-tafel__inhalt { gap: var(--s-24); }
+.kn-abo .kn-abo__tafel .kn-titel { margin-top: calc(-1 * var(--s-8)); }
+.kn-abo .kn-abo__kopf { font: 600 1.1875rem/1.3 var(--font-sans); letter-spacing: -0.005em; color: var(--text); }
+.kn-abo .kn-abo__kopf .kn-leise { margin-left: var(--s-8); font-weight: 400; }
+.kn-abo .kn-abo__grundlage { display: grid; gap: var(--s-12); padding-top: var(--s-8); }
+.kn-abo .kn-abo__grundlage .kn-liste { gap: var(--s-8); }
+
+/* The building blocks: one label across the full width each, the box on
+   the left, the name and its line beside it. Chosen: a line in willow
+   green on the left. */
+.kn-abo .kn-abo__bausteine { display: grid; gap: var(--s-8); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.kn-abo .kn-abo__bausteine > legend { float: left; width: 100%; padding: 0; margin-bottom: var(--s-4); }
+.kn-abo .kn-abo__hinweis { clear: both; margin-bottom: var(--s-4); }
+.kn-abo .kn-abo__baustein {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--s-16); row-gap: var(--s-2);
+  align-items: start;
+  min-height: 48px;
+  padding: var(--s-12) var(--s-16) var(--s-12) calc(var(--s-16) - 3px);
+  background: #1A1B18; color: var(--text);
+  border: 1px solid #2B2D28; border-left: 4px solid #2B2D28; border-radius: var(--r-6);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+.kn-abo .kn-abo__baustein:hover { background: #20221E; border-color: #3A3B35; }
+.kn-abo .kn-abo__baustein:has(input:checked) { border-left-color: var(--kn-weide); background: #1F2A1B; }
+.kn-abo .kn-abo__baustein input {
+  grid-row: 1 / span 2;
+  width: 24px; height: 24px; margin: 1px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.kn-abo .kn-abo__baustein input:focus-visible { outline: 3px solid #9DB98C; outline-offset: 3px; }
+.kn-abo .kn-abo__name { font: 600 1.0625rem/1.35 var(--font-sans); }
+.kn-abo .kn-abo__zeile { color: var(--text-muted); font-size: var(--kn-t-klein); line-height: 1.45; }
+
+/* Examples: three buttons that set exactly their choice. Only with the
+   module (it sets data-kn-abo-bereit); without scripts they could not do
+   anything. Pressed: the current choice is this example. */
+.kn-abo:not([data-kn-abo-bereit]) .kn-abo__vorschlaege { display: none; }
+.kn-abo .kn-abo__vorschlaege { display: grid; gap: var(--s-8); }
+.kn-abo .kn-abo__vorschlaege .kn-knopf { min-height: 44px; }
+.kn-abo .kn-abo__vorschlaege .kn-knopf[aria-pressed="true"] { background: #1F2A1B; border-color: var(--kn-weide); color: var(--text); }
+.kn-abo .kn-abo__vorschlaege .kn-knopf[aria-pressed="true"]::before { content: ">" / ""; font: 600 0.9375rem/1 var(--font-mono); color: var(--kn-weide-text); }
+
+/* The summary in words, the price note right below it. */
+.kn-abo .kn-abo__auswahl {
+  display: block;
+  padding: var(--s-16) var(--s-16) var(--s-16) calc(var(--s-16) - 3px);
+  border-left: 4px solid var(--kn-weide);
+  background: #1A1B18;
+  font: 500 1.0625rem/1.5 var(--font-sans);
+}
+.kn-abo .kn-abo__auswahl + .kn-preisnotiz { margin-top: calc(-1 * var(--s-8)); }
+
+/* ---- The house in section --------------------------------------------- */
+
+.kn-abo .kn-abo__strich {
+  fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* Lines that belong to the people of people.html scale with them. */
+.kn-abo .kn-abo__fest { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.kn-abo .kn-abo__innen { color: #656760; }
+.kn-abo .kn-abo__innen .kn-abo__strich { stroke-width: 1; }
+.kn-abo .kn-abo__innen .kn-abo__rad { fill: #121311; }
+.kn-abo .kn-haus__grund { color: #9DB98C; }
+.kn-abo .kn-haus__grund .kn-abo__strich { stroke-width: 2.5; }
+.kn-abo .kn-haus__grund .kn-abo__zeichen { stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
+.kn-abo .kn-abo__spur { stroke-dasharray: 3 5; }
+
+/* A building block, off. */
+.kn-abo [data-kn-baustein] {
+  --kn-abo-geraet: #3A3B35;
+  color: #656760;
+  transition: color var(--motion-slow) var(--ease-standard);
+}
+.kn-abo .kn-abo__raum { fill: #F2B33D; fill-opacity: 0; stroke: none; transition: fill-opacity var(--motion-slow) var(--ease-standard); }
+.kn-abo .kn-abo__geraet, .kn-abo .kn-abo__punkt { fill: var(--kn-abo-geraet); transition: fill var(--motion-slow) var(--ease-standard); }
+.kn-abo .kn-abo__leute > g + g { fill: var(--kn-abo-geraet); transition: fill var(--motion-slow) var(--ease-standard); }
+.kn-abo .kn-abo__rathaus { fill: var(--kn-abo-geraet); transition: fill var(--motion-slow) var(--ease-standard); }
+
+/* On. */
+.kn-abo:has(#kn-abo-wlan:checked) [data-kn-baustein="wlan"],
+.kn-abo:has(#kn-abo-telefon:checked) [data-kn-baustein="telefon"],
+.kn-abo:has(#kn-abo-handy:checked) [data-kn-baustein="handy"],
+.kn-abo:has(#kn-abo-computer:checked) [data-kn-baustein="computer"],
+.kn-abo:has(#kn-abo-sicherung:checked) [data-kn-baustein="sicherung"],
+.kn-abo:has(#kn-abo-smarthome:checked) [data-kn-baustein="smarthome"] {
+  --kn-abo-geraet: #F2B33D;
+  color: #9DB98C;
+}
+.kn-abo:has(#kn-abo-wlan:checked) [data-kn-baustein="wlan"] .kn-abo__raum,
+.kn-abo:has(#kn-abo-telefon:checked) [data-kn-baustein="telefon"] .kn-abo__raum,
+.kn-abo:has(#kn-abo-handy:checked) [data-kn-baustein="handy"] .kn-abo__raum,
+.kn-abo:has(#kn-abo-computer:checked) [data-kn-baustein="computer"] .kn-abo__raum,
+.kn-abo:has(#kn-abo-sicherung:checked) [data-kn-baustein="sicherung"] .kn-abo__raum,
+.kn-abo:has(#kn-abo-smarthome:checked) [data-kn-baustein="smarthome"] .kn-abo__raum {
+  fill-opacity: 0.16;
+}
+
+/* Pointer or focus on a block: its group comes forward a little. */
+.kn-abo:has(.kn-abo__baustein:hover #kn-abo-wlan, #kn-abo-wlan:focus-visible) [data-kn-baustein="wlan"],
+.kn-abo:has(.kn-abo__baustein:hover #kn-abo-telefon, #kn-abo-telefon:focus-visible) [data-kn-baustein="telefon"],
+.kn-abo:has(.kn-abo__baustein:hover #kn-abo-handy, #kn-abo-handy:focus-visible) [data-kn-baustein="handy"],
+.kn-abo:has(.kn-abo__baustein:hover #kn-abo-computer, #kn-abo-computer:focus-visible) [data-kn-baustein="computer"],
+.kn-abo:has(.kn-abo__baustein:hover #kn-abo-sicherung, #kn-abo-sicherung:focus-visible) [data-kn-baustein="sicherung"],
+.kn-abo:has(.kn-abo__baustein:hover #kn-abo-smarthome, #kn-abo-smarthome:focus-visible) [data-kn-baustein="smarthome"] {
+  color: #E7E7E0;
+}
+
+/* Without motion the house switches at once. */
+@media (prefers-reduced-motion: reduce) {
+  .kn-abo [data-kn-baustein], .kn-abo .kn-abo__raum, .kn-abo .kn-abo__geraet, .kn-abo .kn-abo__punkt,
+  .kn-abo .kn-abo__leute > g + g, .kn-abo .kn-abo__rathaus, .kn-abo .kn-abo__baustein { transition: none; }
+}
+.kn-abo:is(.kn-ruhe *) [data-kn-baustein],
+.kn-abo:is(.kn-ruhe *) :is(.kn-abo__raum, .kn-abo__geraet, .kn-abo__punkt, .kn-abo__rathaus, .kn-abo__baustein),
+.kn-abo:is(.kn-ruhe *) .kn-abo__leute > g + g { transition: none; }

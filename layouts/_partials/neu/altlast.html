@@ -1,0 +1,105 @@
+{{- /*
+  What stands by the way: the old burdens of the ride, as flat drawings in
+  the manner of their time, for the pictures in the windows of /neu/
+  (.kn-bild). Generic shapes only: no logo, no surface and no name of any
+  maker. The scene builds the same objects (assets/js/neu/szene/).
+
+    partial "neu/altlast.html" (dict "art" "monitor" "x" 620 "y" 806 "h" 150)
+
+  art   programmfenster  a grey program window on a post, with an error
+                         message and one button
+        liste            the same window with rows of a table
+        webseite         an old web page on a post: visitor counter and a
+                         construction barrier
+        monitor          a tube monitor on a small table, an error on its screen
+        disketten        a stack of floppy disks, one leaning against it
+        modem            a modem on a box, two lights on, a curled cable
+  x, y  middle of its foot on the ground, in units of the picture
+  h     its height in units of the picture (default 150)
+  g     texte.gemeinsam: the words on the screens come from there (ok, and
+        altlast.fehler, altlast.liste, altlast.besucher)
+  Emits one <g>; put it inside the <svg> of a .kn-bild. The words in it are
+  part of the drawing, which is hidden from screen readers as a whole.
+*/ -}}
+{{- $art := .art | default "programmfenster" -}}
+{{- $g := .g | default dict -}}
+{{- $w := $g.altlast | default dict -}}
+{{- $s := div (.h | default 150 | float) 150.0 -}}
+{{- $r := "var(--kn-b-retro)" }}{{ $rh := "var(--kn-b-retro-hell)" }}{{ $rd := "var(--kn-b-retro-dunkel)" }}{{ $t := "var(--kn-b-tinte)" -}}
+<g class="kn-altlast kn-altlast--{{ $art }}" transform="translate({{ .x | default 0 }} {{ .y | default 0 }}) scale({{ printf "%.4f" $s }})" font-family="'Monaspace Argon', ui-monospace, monospace" font-weight="600">
+{{- if or (eq $art "programmfenster") (eq $art "liste") }}
+  <rect x="-4" y="-46" width="8" height="46" fill="{{ $t }}"/>
+  <rect x="-92" y="-150" width="184" height="108" fill="{{ $rd }}"/>
+  <rect x="-92" y="-150" width="181" height="105" fill="{{ $rh }}"/>
+  <rect x="-89" y="-147" width="178" height="102" fill="{{ $r }}"/>
+  <rect x="-86" y="-144" width="172" height="20" fill="{{ $t }}"/>
+  <rect x="68" y="-141" width="14" height="14" fill="{{ $r }}"/>
+  <path d="M71 -138l8 8m0 -8l-8 8" stroke="{{ $t }}" stroke-width="2"/>
+  {{- if eq $art "liste" }}
+  <text x="-80" y="-129" font-size="13" fill="var(--kn-papier)">{{ $w.liste }}</text>
+  {{- range seq 0 4 }}
+  <rect x="-80" y="{{ add -116 (mul . 13) }}" width="160" height="9" fill="{{ cond (modBool . 2) $rh "var(--kn-papier)" }}"/>
+  <rect x="-76" y="{{ add -114 (mul . 13) }}" width="{{ index (slice 52 70 44 64 58) . }}" height="5" fill="{{ $rd }}"/>
+  {{- end }}
+  {{- else }}
+  <text x="-80" y="-129" font-size="13" fill="var(--kn-papier)">{{ $w.fehler }}</text>
+  <circle cx="-62" cy="-96" r="14" fill="var(--kn-sonne)"/>
+  <path d="M-68 -102l12 12m0 -12l-12 12" stroke="var(--kn-papier)" stroke-width="4"/>
+  <rect x="-38" y="-108" width="112" height="7" fill="{{ $rd }}"/>
+  <rect x="-38" y="-94" width="84" height="7" fill="{{ $rd }}"/>
+  <rect x="-27" y="-74" width="54" height="22" fill="{{ $rd }}"/>
+  <rect x="-27" y="-74" width="52" height="20" fill="{{ $rh }}"/>
+  <rect x="-25" y="-72" width="50" height="18" fill="{{ $r }}"/>
+  <text x="0" y="-58" font-size="13" text-anchor="middle" fill="{{ $t }}">{{ $g.ok }}</text>
+  {{- end }}
+{{- else if eq $art "webseite" }}
+  <rect x="-4" y="-40" width="8" height="40" fill="{{ $t }}"/>
+  <rect x="-100" y="-150" width="200" height="114" fill="{{ $rd }}"/>
+  <rect x="-97" y="-147" width="194" height="108" fill="var(--kn-papier)"/>
+  <rect x="-97" y="-147" width="194" height="18" fill="{{ $r }}"/>
+  <rect x="-92" y="-143" width="120" height="10" fill="var(--kn-papier)"/>
+  <rect x="-60" y="-120" width="120" height="10" fill="{{ $t }}"/>
+  <rect x="-44" y="-104" width="88" height="6" fill="{{ $rd }}"/>
+  <g transform="translate(-86 -62)">
+    <rect width="76" height="16" fill="var(--kn-kern)"/>
+    <path d="M6 16l12 -16h10l-12 16zM30 16l12 -16h10l-12 16zM54 16l12 -16h10l-12 16z" fill="{{ $t }}"/>
+    <rect x="8" y="16" width="5" height="18" fill="{{ $t }}"/><rect x="63" y="16" width="5" height="18" fill="{{ $t }}"/>
+  </g>
+  <rect x="14" y="-90" width="74" height="24" fill="{{ $t }}"/>
+  <text x="51" y="-72" font-size="16" text-anchor="middle" fill="var(--kn-kern)" letter-spacing="3">00123</text>
+  <text x="51" y="-52" font-size="10" text-anchor="middle" fill="{{ $t }}">{{ $w.besucher }}</text>
+{{- else if eq $art "monitor" }}
+  <rect x="-70" y="-50" width="140" height="8" fill="var(--kn-b-holz)"/>
+  <rect x="-62" y="-42" width="7" height="42" fill="var(--kn-b-holz-2)"/><rect x="55" y="-42" width="7" height="42" fill="var(--kn-b-holz-2)"/>
+  <rect x="-30" y="-62" width="60" height="12" fill="{{ $rd }}"/>
+  <rect x="-58" y="-150" width="116" height="90" rx="8" fill="{{ $r }}"/>
+  <rect x="-58" y="-150" width="116" height="10" rx="5" fill="{{ $rh }}"/>
+  <rect x="-46" y="-140" width="92" height="66" rx="6" fill="{{ $t }}"/>
+  <rect x="-30" y="-128" width="60" height="40" fill="{{ $r }}"/>
+  <rect x="-30" y="-128" width="60" height="9" fill="{{ $rd }}"/>
+  <circle cx="-18" cy="-106" r="6" fill="var(--kn-sonne)"/>
+  <rect x="-8" y="-110" width="30" height="4" fill="{{ $rd }}"/><rect x="-8" y="-103" width="20" height="4" fill="{{ $rd }}"/>
+  <circle cx="44" cy="-66" r="3" fill="var(--kn-b-licht)"/>
+{{- else if eq $art "disketten" }}
+  {{- range seq 0 5 }}
+  <rect x="{{ add -44 (index (slice 0 4 -3 2 -2 3) .) }}" y="{{ sub -11 (mul . 11) }}" width="80" height="10" fill="{{ cond (modBool . 2) $t $rd }}"/>
+  <rect x="{{ add -20 (index (slice 0 4 -3 2 -2 3) .) }}" y="{{ sub -11 (mul . 11) }}" width="30" height="10" fill="{{ $r }}"/>
+  {{- end }}
+  <g transform="translate(46 0) rotate(-14)">
+    <rect x="0" y="-78" width="74" height="78" rx="3" fill="{{ $t }}"/>
+    <rect x="16" y="-78" width="40" height="26" fill="{{ $r }}"/>
+    <rect x="40" y="-74" width="9" height="18" fill="{{ $t }}"/>
+    <rect x="10" y="-40" width="54" height="34" fill="var(--kn-papier)"/>
+    <rect x="16" y="-32" width="36" height="4" fill="{{ $rd }}"/><rect x="16" y="-22" width="26" height="4" fill="{{ $rd }}"/>
+  </g>
+{{- else if eq $art "modem" }}
+  <rect x="-50" y="-64" width="100" height="64" fill="var(--kn-b-holz)"/>
+  <rect x="-50" y="-64" width="100" height="8" fill="var(--kn-b-holz-2)"/>
+  <rect x="-62" y="-94" width="124" height="30" rx="4" fill="{{ $r }}"/>
+  <rect x="-62" y="-94" width="124" height="6" rx="3" fill="{{ $rh }}"/>
+  {{- range seq 0 5 }}
+  <rect x="{{ add -50 (mul . 16) }}" y="-80" width="9" height="6" fill="{{ cond (or (eq . 0) (eq . 3)) "var(--kn-sonne)" $rd }}"/>
+  {{- end }}
+  <path d="M62 -78c14 0 14 12 24 12s10 -12 20 -12s10 14 18 14v64" fill="none" stroke="{{ $t }}" stroke-width="4"/>
+{{- end }}
+</g>

@@ -1,0 +1,77 @@
+/* Scene "netz" of /neu/ (layouts/_partials/neu/netz.html): four pages of the
+   cab display, one after the other on the place over the tractor, like an
+   on-board computer. Every selector starts with .kn-netz; the shared blocks
+   live in base.css. The resting state is the finished one (bars full, the
+   line of the net shown); movement only under html.kn-fahrt. */
+
+/* The pages: a little tighter than other boards, so a page fits over the
+   cab on a laptop screen; a bit wider from 1200 px. */
+.kn-netz .kn-tafel--display { font-size: 1.125rem; line-height: 1.5; }
+@media (min-width: 1200px) { .kn-netz .kn-tafel--display { --kn-tafel-b: 28rem; } }
+.kn-netz .kn-tafel--display > .kn-tafel__inhalt { padding: 20px 24px 24px; gap: var(--s-12); }
+.kn-netz .kn-tafel--display .kn-titel--tafel { font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem); }
+/* One pointer for all four pages (.kn-netz__zeiger), not one per page. */
+html.kn-fahrt .kn-netz .kn-tafel--display::after { content: none; }
+
+/* Head line: the sign, and four small squares, the current page lit. */
+.kn-netz__kopf { display: flex; align-items: center; justify-content: space-between; gap: var(--s-8); }
+.kn-netz__seiten { display: inline-flex; gap: 6px; }
+.kn-netz__seiten i { display: block; width: 8px; height: 8px; border: 1px solid #656760; }
+.kn-netz__seite--1 .kn-netz__seiten i:nth-child(1),
+.kn-netz__seite--2 .kn-netz__seiten i:nth-child(2),
+.kn-netz__seite--3 .kn-netz__seiten i:nth-child(3),
+.kn-netz__seite--4 .kn-netz__seiten i:nth-child(4) { background: #9DB98C; border-color: #9DB98C; }
+
+/* The readings: four instruments in two columns, a sign, a word, a bar
+   without a number. */
+.kn-netz__anzeige { display: grid; gap: var(--s-12); padding-top: var(--s-12); border-top: 1px solid #3A3B35; }
+.kn-netz__werte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12) var(--s-16); }
+.kn-netz__werte li { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: 6px var(--s-8); }
+.kn-netz__werte svg { width: 22px; height: 22px; color: #9DB98C; }
+.kn-netz__werte span { font: 600 0.875rem/1.3 var(--font-mono); letter-spacing: 0.02em; color: #E7E7E0; }
+.kn-netz__balken { grid-column: 1 / -1; display: block; height: 6px; background: #2B2D28; border-radius: 3px; overflow: hidden; }
+.kn-netz__balken b { display: block; height: 100%; background: #9DB98C; border-radius: 3px; transform-origin: left center; }
+.kn-netz__zeile { font: 600 0.875rem/1.3 var(--font-mono); letter-spacing: 0.02em; color: #9DB98C; }
+.kn-netz__zeile::before { content: "> " / ""; }
+
+/* Before and after, with the words every station shares. */
+.kn-netz__vorher, .kn-netz__nachher { display: grid; gap: var(--s-4); }
+.kn-netz__nachher { padding-top: var(--s-12); border-top: 1px solid #3A3B35; }
+.kn-netz__frage { font: 600 0.875rem/1.3 var(--font-mono); letter-spacing: 0.02em; }
+.kn-netz__vorher .kn-netz__frage { justify-self: start; padding: 2px var(--s-8); background: #C9C9C2; color: #1B1C19; }
+.kn-netz__nachher .kn-netz__frage { color: #9DB98C; }
+.kn-netz__nachher .kn-netz__frage::before { content: "> " / ""; }
+
+/* The services, one column on the small screen. */
+.kn-netz .kn-tafel--display .kn-leistungen > div { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-12); border-color: #3A3B35; }
+.kn-netz .kn-tafel--display .kn-leistungen dt { font-size: 1.0625rem; }
+
+/* For electricians. */
+.kn-netz__satz { font: 300 1.375rem/1.35 var(--font-serif); letter-spacing: -0.01em; text-wrap: balance; }
+.kn-netz__hinweis a { color: var(--kn-weide-text); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.kn-netz__hinweis a:hover { text-decoration-thickness: 2px; }
+
+/* The reading version: the pages as cards, the pointer away. */
+.kn-netz__zeiger { display: none; }
+
+/* In the ride the bars fill one after the other with the page, and the
+   line of the net comes on at its middle. */
+html.kn-fahrt .kn-netz__balken b { scale: clamp(0, (var(--kn-tp, 1) - 0.08 - var(--n) * 0.08) / 0.4, 1) 1; }
+html.kn-fahrt .kn-netz__zeile { opacity: clamp(0, (var(--kn-tp, 1) - 0.5) * 12, 1); }
+
+/* The one pointer from the display down to the roof of the cab: at the
+   anchor traktor-dach (the stage writes it), while any page is on. From
+   840 px, where the pages stand over the tractor. */
+@media (min-width: 840px) {
+  html.kn-fahrt .kn-netz__zeiger {
+    display: block; position: absolute; z-index: 3;
+    left: calc(var(--kn-ax, var(--kn-ax-fest, 40%)) - 8px);
+    top: calc(var(--kn-tafel-unten) - 8px);
+    width: 16px; height: 16px;
+    background: #1A1B18; border-right: 2px solid #3A3B35; border-bottom: 2px solid #3A3B35;
+    rotate: 45deg;
+    opacity: 0; pointer-events: none;
+    transition: opacity var(--motion-base) var(--ease-exit);
+  }
+  html.kn-fahrt .kn-netz:has(.kn-tafel--display[data-kn-an]) .kn-netz__zeiger { opacity: 1; transition-duration: var(--motion-slow); }
+}

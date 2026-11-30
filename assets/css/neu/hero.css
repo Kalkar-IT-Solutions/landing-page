@@ -1,0 +1,98 @@
+/* Section "hero" of /neu/ (layouts/_partials/neu/hero.html). Every selector
+   starts with .kn-hero; the shared building blocks live in base.css.
+
+   The first screen of the ride: the old-timer on the left, the sun rising
+   behind it, the title written straight on the morning sky on the right,
+   just above the horizon. Nothing here moves by the clock; the hint fades
+   with the first scroll (--p of the scene). */
+
+/* ---- The drawing ---------------------------------------------------------- */
+
+/* In the ride the picture stands where the stage will stand: the middle of
+   the tractor (x 240 of 1600) at 15 % of the width, at 10 % on a phone,
+   whatever the shape of the screen, but never so far left that its rear
+   (x 110) comes closer than 16 px to the edge (as the stage keeps it,
+   plan.js u0). The picture keeps its 16:9 at the height of the box (or
+   the width, on a very wide screen) and slides left. */
+html.kn-fahrt .kn-hero .kn-bild > svg {
+  --kn-hero-b: max(100%, 177.778svh);
+  position: absolute; bottom: 0;
+  width: var(--kn-hero-b); max-width: none; height: 100%;
+  left: max(10% - 0.15 * var(--kn-hero-b), 16px - 0.06875 * var(--kn-hero-b));
+}
+@media (min-width: 840px) {
+  html.kn-fahrt .kn-hero .kn-bild > svg { left: max(15% - 0.15 * var(--kn-hero-b), 16px - 0.06875 * var(--kn-hero-b)); }
+}
+/* The drawn sun is for the reading version; in the ride the sun of the
+   stage rises in the same place. */
+html.kn-fahrt .kn-hero .kn-hero__sonne { display: none; }
+
+/* ---- Title on the sky ----------------------------------------------------- */
+
+.kn-hero .kn-hero__titel > .kn-tafel__inhalt { gap: var(--s-16); }
+.kn-hero .kn-hero__titel .kn-titel { margin-block: var(--s-4) var(--s-8); }
+.kn-hero .kn-hero__zeile { max-width: 34em; font: 400 clamp(1.125rem, 1rem + 0.45vw, 1.375rem)/1.45 var(--font-sans); }
+.kn-hero .kn-hero__knoepfe { margin-top: var(--s-4); }
+.kn-hero .kn-hero__fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-8) var(--s-16); }
+.kn-hero .kn-hero__hinweis { display: inline-flex; align-items: center; gap: var(--s-12); color: var(--text-muted); font-size: var(--kn-t-klein); line-height: 1.45; }
+/* A small chevron pointing down, drawn with two borders. */
+.kn-hero .kn-hero__pfeil {
+  flex: none; width: 10px; height: 10px; margin-top: -5px;
+  border-right: 2px solid var(--kn-weide-text); border-bottom: 2px solid var(--kn-weide-text);
+  rotate: 45deg;
+}
+.kn-hero .kn-hero__schalter { min-height: 40px; padding: 0 var(--s-12); }
+/* The switch needs the script; the hint only makes sense in the ride. */
+html:not(.kn-js) .kn-hero .kn-hero__schalter,
+html:not(.kn-fahrt) .kn-hero .kn-hero__hinweis { display: none; }
+html:not(.kn-fahrt) .kn-hero .kn-hero__fuss { justify-content: flex-start; }
+
+/* Phone: the buttons take the full width, one below the other. */
+@media (max-width: 599px) {
+  .kn-hero .kn-hero__knoepfe > .kn-knopf { flex: 1 1 100%; }
+}
+
+/* In the ride. Phone: at the top of the sky over the whole width (base.css),
+   the tractor stays free in the lower quarter. Desk: on the right (columns
+   7 to 12, from 1200 px 6 to 12), its lower edge 1.5svh above the horizon,
+   so it never stands over the tractor on the left. The headline is a size
+   smaller than in the reading version, so all of it fits into the sky of a
+   screen of 720 px; on a lower screen the board rolls (data-kn-rolle).
+   On a phone the board spans the width and so stays clear of the sun,
+   which rises left on the line: its lower edge ends a sun's radius and its
+   first rise above the horizon, and the rest rolls. */
+html.kn-fahrt .kn-hero .kn-hero__hinweis { opacity: clamp(0, 1 - var(--p, 0) * 10, 1); }
+@media (max-width: 839px) {
+  html.kn-fahrt .kn-hero .kn-tafel.kn-hero__titel { max-height: calc(var(--kn-horizont) - 1.5svh - max(8svh, 64px) - var(--kn-oben)); }
+  .kn-hero .kn-hero__titel > .kn-tafel__inhalt { gap: var(--s-12); }
+  .kn-hero .kn-hero__titel .kn-titel { margin-block: 0 var(--s-4); }
+}
+@media (min-width: 840px) {
+  html.kn-fahrt .kn-hero .kn-tafel.kn-hero__titel {
+    top: auto;
+    bottom: calc(100svh - var(--kn-horizont) + 1.5svh);
+    max-height: calc(var(--kn-horizont) - 1.5svh - var(--kn-oben));
+  }
+  html.kn-fahrt .kn-hero .kn-hero__titel .kn-titel--riese { font-size: clamp(3rem, min(6vw, 10svh), 6.25rem); }
+}
+@media (min-width: 1200px) {
+  html.kn-fahrt .kn-hero .kn-tafel.kn-hero__titel {
+    left: calc(var(--kn-fl) + 5 * (var(--kn-sp) + var(--kn-spalte)));
+    width: calc(7 * var(--kn-sp) + 6 * var(--kn-spalte));
+  }
+}
+/* Low screens on the desk: a little less air. */
+@media (min-width: 840px) and (max-height: 760px) {
+  .kn-hero .kn-hero__titel > .kn-tafel__inhalt { gap: var(--s-12); }
+  .kn-hero .kn-hero__titel .kn-titel { margin-block: 0 var(--s-4); }
+}
+
+/* ---- Wooden sign and poster ------------------------------------------------- */
+
+.kn-hero .kn-hero__schild p { font: 500 1.0625rem/1.45 var(--font-sans); }
+
+.kn-hero .kn-hero__plakat-kopf { display: flex; align-items: center; gap: var(--s-16); }
+.kn-hero .kn-hero__icon { flex: none; display: block; width: 56px; height: 56px; }
+.kn-hero .kn-hero__icon svg { display: block; width: 100%; height: 100%; }
+.kn-hero .kn-hero__plakat-titel { font: 300 clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem)/1.05 var(--font-serif); letter-spacing: -0.02em; text-wrap: balance; }
+.kn-hero .kn-hero__plakat-text { max-width: 30em; }

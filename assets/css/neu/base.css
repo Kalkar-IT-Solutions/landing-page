@@ -1,0 +1,795 @@
+/* The new landing page at /neu/ (layouts/neu.html): what all scenes share.
+   It follows tokens.css and components.css of Horizont in the same file,
+   so every neutral, space, radius and motion value comes from the tokens
+   (--bg, --s-16, --r-10, --motion-slow ...). Each scene adds its own file
+   after this one (assets/css/neu/<id>.css), every class starts with kn-.
+   No capitals by CSS, no nesting.
+
+   Two versions of one document:
+     html.kn-fahrt          the ride: the stage fills the screen, each scene
+                            is a tall see-through section with a sticky box
+                            (.kn-szene__buehne), its boards (.kn-tafel) stand
+                            in the sky and show while data-kn-an is set
+     html:not(.kn-fahrt)    the reading version: no stage, the scenes one
+                            below the other on their ground, each its drawing
+                            and then its boards as calm cards
+   The look of a board (wood, paper, display, head-up ...) is the same in
+   both; only place and visibility differ. */
+
+/* ---- Tokens of the page --------------------------------------------- */
+
+:root {
+  /* The page keeps a fixed rhythm of light and dark grounds and does not
+     follow the system scheme: a scene or a board sets color-scheme, and the
+     tokens of Horizont (light-dark()) follow it. */
+  color-scheme: light;
+  --kn-weide: light-dark(#5A7A4E, #9DB98C);        /* the sign >, lines, grounds */
+  --kn-weide-text: light-dark(#47633D, #9DB98C);   /* willow green as a text colour */
+  --kn-sonne: #D9692A;
+  --kn-kern: #F2B33D;
+  --kn-tinte: #1B1C19;
+  --kn-papier: #FAFAF7;
+
+  --kn-kopf-h: 56px;
+  --kn-rand: clamp(16px, 4vw, 48px);    /* side gutter */
+  --kn-breite: 1280px;                  /* frame of the content */
+  --kn-luft: clamp(64px, 10vw, 144px);  /* air above and below a block */
+  --kn-spalte: 16px;                    /* gap of the grid: 16 px below 840, 24 px from there */
+
+  /* The ride on the screen, from its top edge. Below --kn-sicher the
+     tractor drives and no board ever stands; boards live between --kn-oben
+     and --kn-tafel-unten (the sky). At the goal the folded-out foot adds
+     its height (--kn-fuss-h, measured by main.js) to --kn-oben. */
+  --kn-horizont: 62svh;
+  --kn-sicher: 75svh;
+  --kn-fuss-h: 0px;
+  --kn-oben: calc(var(--kn-kopf-h) + 12px + env(safe-area-inset-top));
+  --kn-tafel-unten: calc(var(--kn-sicher) - 12px);
+
+  --kn-t-riese: clamp(3rem, min(11vw, 13.5svh), 11rem);   /* fits the sky of the first screen */
+  --kn-t-plakat: clamp(2.25rem, 7.6vw, 7rem);
+  --kn-t-gross: clamp(1.375rem, 1rem + 1.4vw, 2rem);
+  --kn-t-lese: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  --kn-t-klein: 0.9375rem;
+
+  /* The sky by time of day, top and horizon. The scene reads the horizon
+     tones from here (the haze the land fades into), so both stay one. */
+  --kn-himmel-morgen: #DCE5E6;      --kn-dunst-morgen: #F6E3CF;
+  --kn-himmel-mittag: #D9E6EC;      --kn-dunst-mittag: #EEF1EC;
+  --kn-himmel-nachmittag: #E1E6DF;  --kn-dunst-nachmittag: #F1EEE4;
+  --kn-himmel-abend: #AEB6C4;       --kn-dunst-abend: #F3C9A0;
+  --kn-himmel-nacht: #0C0D0B;       --kn-dunst-nacht: #1A1B18;
+
+  /* The drawn pictures (.kn-bild), two tones a surface. */
+  --kn-b-land: #B4C7A2;     --kn-b-land-2: #A2B890;
+  --kn-b-acker: #C9B892;    --kn-b-acker-2: #B7A57F;
+  --kn-b-deich: #9DB98C;    --kn-b-deich-2: #88A777;
+  --kn-b-weg: #E3E3DC;
+  --kn-b-fern: #D5D9CC;
+  --kn-b-putz: #F1EFE6;     --kn-b-putz-2: #D3D1C6;
+  --kn-b-ziegel: #BF5E43;   --kn-b-ziegel-2: #A7523C;
+  --kn-b-dach: #4E5058;     --kn-b-dach-2: #3A3B35;
+  --kn-b-holz: #C79C63;     --kn-b-holz-2: #8C6638;
+  --kn-b-metall: #B9BBAF;   --kn-b-metall-2: #7F8176;
+  --kn-b-laub: #5A7A4E;     --kn-b-laub-2: #47633D;
+  --kn-b-tinte: #3A3B35;
+  --kn-b-glas: #AFC7C3;
+  --kn-b-fenster: var(--kn-b-glas);   /* a window of a house: glass by day, lit at night */
+  --kn-b-licht: #F2B33D;
+  --kn-b-retro: #C9C9C2;    --kn-b-retro-hell: #F4F4EE;  --kn-b-retro-dunkel: #6E6F69;
+}
+@media (min-width: 840px) {
+  :root {
+    --kn-spalte: 24px;
+    --kn-sicher: 66svh;
+    --kn-oben: calc(var(--kn-kopf-h) + 24px + env(safe-area-inset-top));
+    --kn-tafel-unten: calc(var(--kn-sicher) - 16px);
+  }
+}
+/* Only the last scene gives way to the foot: boards of every other scene
+   keep their height, so their overhang and the length of the page do not
+   change when the foot folds out (scroll.js would measure anew and move
+   the goal away). */
+html.kn-am-ziel #inhalt > .kn-szene:last-child { --kn-oben: calc(var(--kn-kopf-h) + var(--kn-fuss-h) + 12px + env(safe-area-inset-top)); }
+@media (min-width: 840px) {
+  html.kn-am-ziel #inhalt > .kn-szene:last-child { --kn-oben: calc(var(--kn-kopf-h) + var(--kn-fuss-h) + 24px + env(safe-area-inset-top)); }
+}
+
+/* Grounds. A scene, or any element inside it, takes one of them. In the
+   ride a scene itself stays see-through; its ground shows in the reading
+   version only. */
+[data-kn-flaeche] { --kn-flaeche: transparent; color: var(--text); }
+[data-kn-flaeche="offen"] { color-scheme: light; }
+[data-kn-flaeche="hell"] { color-scheme: light; --kn-flaeche: var(--bg); }
+[data-kn-flaeche="vertieft"] { color-scheme: light; --kn-flaeche: var(--sunken); }
+[data-kn-flaeche="weiss"] { color-scheme: light; --kn-flaeche: var(--surface); }
+[data-kn-flaeche="dunkel"] { color-scheme: dark; --kn-flaeche: var(--bg); }
+[data-kn-flaeche="nacht"] { color-scheme: dark; }
+
+/* ---- Page ------------------------------------------------------------ */
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--kn-kopf-h) + env(safe-area-inset-top) + var(--s-16)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body.kn { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html.kn-ruhe { scroll-behavior: auto; }
+
+body.kn {
+  /* The accent of this page is willow green, not the ink of the family. */
+  --accent: light-dark(#5A7A4E, #9DB98C);
+  --on-accent: light-dark(#FFFFFF, #121311);
+  --accent-text: var(--kn-weide-text);
+  --accent-tint: light-dark(#E6EDE2, #1F2A1B);
+  margin: 0;
+  background: var(--kn-papier);
+  font-size: var(--kn-t-lese);
+  line-height: 1.55;
+}
+html.kn-fahrt.kn-nachtmodus body.kn { background: #121311; }
+
+/* Resets without weight (:where), so one class in a scene file is enough
+   to set a margin or a colour again. */
+:where(.kn) *, :where(.kn) *::before, :where(.kn) *::after { box-sizing: border-box; }
+:where(.kn) :is(img, svg) { max-width: 100%; }
+:where(.kn) :is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+:where(.kn) :is(ul, ol) { padding: 0; list-style: none; }
+:where(.kn) a { color: inherit; }
+
+.kn :focus-visible { outline: 3px solid var(--kn-weide-text); outline-offset: 3px; border-radius: var(--r-2); }
+
+.kn-link { color: var(--kn-weide-text); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.kn-link:hover { text-decoration-thickness: 2px; }
+
+.kn-nur-vorlesen {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.kn-sprung {
+  position: fixed; left: var(--s-16); top: calc(var(--s-8) + env(safe-area-inset-top)); z-index: 30;
+  padding: var(--s-8) var(--s-16); border-radius: var(--r-6);
+  background: var(--kn-tinte); color: var(--kn-papier);
+  transform: translateY(-300%);
+}
+.kn-sprung:focus { transform: none; }
+
+/* The frame of the content and the grid inside it: twelve columns from
+   840 px, four below. */
+.kn-rahmen { width: 100%; max-width: calc(var(--kn-breite) + 2 * var(--kn-rand)); margin-inline: auto; padding-inline: var(--kn-rand); }
+.kn-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--kn-spalte); row-gap: var(--s-32); }
+.kn-raster > * { grid-column: 1 / -1; }
+@media (min-width: 840px) {
+  .kn-raster { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: var(--s-48); }
+}
+
+/* ---- Stage: sky, sun, stars, canvas ----------------------------------- */
+
+.kn-buehne {
+  --kn-tag: 0; --kn-nacht: 0; --kn-seite: 0;
+  position: fixed; left: 0; top: 0; z-index: 0;
+  width: 100%; height: 100lvh;
+  overflow: hidden; pointer-events: none;
+  background: var(--kn-dunst-morgen);
+}
+/* The reading version has no stage. */
+html:not(.kn-fahrt) .kn-buehne { display: none; }
+/* Five skies on top of each other; only their opacity changes. Each one
+   reaches its horizon tone a little above the line and keeps it below. */
+.kn-himmel i { position: absolute; inset: 0; }
+.kn-himmel__morgen { background: linear-gradient(to bottom, var(--kn-himmel-morgen) 0, var(--kn-dunst-morgen) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 8svh), var(--kn-dunst-morgen) 100%); }
+.kn-himmel__mittag { background: linear-gradient(to bottom, var(--kn-himmel-mittag) 0, var(--kn-dunst-mittag) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 8svh), var(--kn-dunst-mittag) 100%); opacity: clamp(0, var(--kn-tag) / 0.3, 1); }
+.kn-himmel__nachmittag { background: linear-gradient(to bottom, var(--kn-himmel-nachmittag) 0, var(--kn-dunst-nachmittag) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 8svh), var(--kn-dunst-nachmittag) 100%); opacity: clamp(0, (var(--kn-tag) - 0.3) / 0.25, 1); }
+.kn-himmel__abend { background: linear-gradient(to bottom, var(--kn-himmel-abend) 0, #E6C3B0 calc(var(--kn-horizont-ist, var(--kn-horizont)) - 26svh), var(--kn-dunst-abend) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 8svh), var(--kn-dunst-abend) 100%); opacity: clamp(0, (var(--kn-tag) - 0.55) / 0.25, 1); }
+.kn-himmel__nacht { background: linear-gradient(to bottom, var(--kn-himmel-nacht) 0, #121311 calc(var(--kn-horizont-ist, var(--kn-horizont)) - 30svh), var(--kn-dunst-nacht) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 8svh), var(--kn-dunst-nacht) 100%); opacity: var(--kn-nacht); }
+
+.kn-sterne { position: absolute; left: 0; top: 0; width: 100%; height: var(--kn-horizont-ist, var(--kn-horizont)); fill: #E7E7E0; opacity: var(--kn-nacht); }
+
+/* The sun of Horizont, orange with a golden core. It rises on the left at
+   --kn-tag 0, stands highest at 0.45 and reaches the line on the right at
+   0.9, then sinks behind it. Where the camera of the stage looks down
+   (over the field of the projects, a little at the hall) the land rises;
+   the stage writes the real horizon (--kn-horizont-ist, glides with the
+   camera), and sky, stars and sun follow it, so the sun does not set
+   behind the field and rise again. */
+.kn-sonne {
+  --kn-lauf: clamp(0, var(--kn-tag) / 0.9, 1);
+  --kn-unter: clamp(0, (var(--kn-tag) - 0.9) / 0.06, 1);
+  position: absolute; left: 0; top: 0;
+  width: clamp(72px, 11vw, 168px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, var(--kn-kern) 0 44%, var(--kn-sonne) 45% 100%);
+  transform: translate(
+    calc(10vw + var(--kn-lauf) * 80vw - 50%),
+    calc(var(--kn-horizont-ist, var(--kn-horizont)) - sin(calc(var(--kn-lauf) * 180deg)) * 46svh - 50% + var(--kn-unter) * 100%));
+  opacity: calc(1 - var(--kn-nacht));
+}
+
+.kn-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  opacity: 0; transition: opacity var(--motion-calm) var(--ease-settle);
+}
+html.kn-3d .kn-canvas { opacity: 1; }
+/* The measure of the small viewport, for the scene to find the horizon. */
+.kn-mass { position: absolute; left: 0; top: 0; width: 1px; height: 100svh; visibility: hidden; }
+
+/* ---- Head line and foot ------------------------------------------------ */
+
+.kn-kopf {
+  --kn-tag: 0; --kn-nacht: 0; --kn-seite: 0;
+  color-scheme: light;
+  position: fixed; left: 0; right: 0; top: 0; z-index: 20;
+  height: calc(var(--kn-kopf-h) + env(safe-area-inset-top));
+  display: flex; align-items: center; gap: var(--s-16);
+  padding: env(safe-area-inset-top) max(var(--kn-rand), env(safe-area-inset-right)) 0 max(var(--kn-rand), env(safe-area-inset-left));
+  background: var(--bg); color: var(--text);
+  border-bottom: var(--line-hairline) solid var(--line);
+  font-size: 1rem; line-height: 1.2;
+}
+html.kn-nachtmodus .kn-kopf { color-scheme: dark; }
+.kn-kopf__marke { display: inline-flex; align-items: baseline; gap: var(--s-8); margin-right: auto; font: 600 1.0625rem/1 var(--font-sans); text-decoration: none; white-space: nowrap; }
+.kn-kopf__nav { display: none; }
+.kn-kopf__nav ul { display: flex; gap: var(--s-24); }
+.kn-kopf__nav a { display: inline-block; padding: var(--s-8) 0; text-decoration: none; border-bottom: 2px solid transparent; }
+.kn-kopf__nav a:hover, .kn-kopf__nav a[aria-current="true"] { border-bottom-color: var(--kn-weide); }
+@media (min-width: 1000px) { .kn-kopf__nav { display: block; } }
+/* The day as a small arc: the sun runs over it and goes down. */
+.kn-bogen { position: relative; flex: none; width: 44px; height: 24px; overflow: hidden; }
+.kn-bogen::before { content: ""; position: absolute; left: 2px; top: 2px; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 50%; }
+.kn-bogen i {
+  position: absolute; left: 18px; top: 18px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--kn-sonne);
+  transform: rotate(calc(clamp(0, var(--kn-tag) / 0.9, 1) * 180deg)) translateX(-20px);
+  opacity: calc(1 - var(--kn-nacht) * 0.6);
+}
+@media (max-width: 479px) { .kn-bogen { display: none; } }
+
+/* The foot. Reading version: at the end of the page. Ride: a band under
+   the head line that folds out at the goal (html.kn-am-ziel). Hidden by
+   transform only, never display or visibility: the contact dialog stands
+   in it, and focus inside it scrolls the ride to the end (main.js). */
+.kn-fuss { position: relative; z-index: 1; background: var(--sunken); color: var(--text-muted); font-size: var(--kn-t-klein); padding-block: var(--s-32) calc(var(--s-32) + env(safe-area-inset-bottom)); }
+.kn-fuss__reihe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-16) var(--s-32); }
+.kn-fuss__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8) var(--s-24); }
+.kn-fuss a { text-underline-offset: 0.2em; }
+.kn-fuss a:hover { color: var(--text); }
+.kn-fuss__dialog .hz-button { min-height: 44px; }
+html.kn-fahrt .kn-fuss {
+  position: fixed; left: 0; right: 0; top: calc(var(--kn-kopf-h) + env(safe-area-inset-top)); z-index: 19;
+  padding-block: var(--s-12);
+  border-bottom: 1px solid var(--line);
+  transform: translateY(calc(-100% - var(--kn-kopf-h) - env(safe-area-inset-top)));
+  transition: transform var(--motion-slow) var(--ease-standard);
+}
+html.kn-fahrt.kn-am-ziel .kn-fuss { transform: none; }
+/* The switch that stops everything that moves. */
+.kn-schalter {
+  min-height: 44px; padding: 0 var(--s-16);
+  border: 1px solid var(--line-strong); border-radius: var(--r-10);
+  background: transparent; color: var(--text); font: 500 var(--kn-t-klein)/1 var(--font-sans); cursor: pointer;
+}
+.kn-schalter[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.kn-schalter:disabled { opacity: 0.6; cursor: default; }
+/* Without scripts the switch would do nothing. */
+html:not(.kn-js) .kn-fuss__ruhe { display: none; }
+
+/* ---- Building blocks --------------------------------------------------- */
+
+/* The sign > in willow green. */
+.kn-zeichen { font: 600 1em/1 var(--font-mono); color: var(--kn-weide-text); }
+
+/* Kennung: one word or two over a headline, the sign before it. */
+.kn-kennung { font: 600 0.875rem/1.3 var(--font-mono); letter-spacing: 0.02em; color: var(--text-muted); }
+.kn-kennung::before { content: "> " / ""; color: var(--kn-weide-text); }
+
+/* Headline in two parts, both in Literata: the first upright and light,
+   the second italic in willow green and clearly smaller (0.58em). Calm and wide like the
+   land on the Lower Rhine, set like a book rather than a poster; no heavy
+   display face, no capitals. */
+.kn-titel { font-family: var(--font-serif); font-size: var(--kn-t-plakat); line-height: 1; letter-spacing: -0.025em; font-weight: 300; hyphens: auto; overflow-wrap: break-word; text-wrap: balance; font-variant-numeric: oldstyle-nums; }
+.kn-titel--riese { font-size: var(--kn-t-riese); line-height: 0.96; }
+.kn-titel__eins { display: block; font-weight: 300; font-style: normal; }
+.kn-titel__zwei { display: block; margin-top: 0.22em; font-size: 0.58em; line-height: 1.12; font-weight: 300; font-style: italic; color: var(--kn-weide-text); letter-spacing: -0.01em; }
+/* On dark boards the italic stays readable in light willow green. */
+
+.kn-text { max-width: 38em; }
+.kn-text + .kn-text { margin-top: var(--s-16); }
+.kn-gross { font: 600 var(--kn-t-gross)/1.2 var(--font-sans); letter-spacing: -0.01em; }
+.kn-leise { color: var(--text-muted); font-size: var(--kn-t-klein); line-height: 1.45; }
+
+/* Buttons. A link that opens the contact dialog is a button too. */
+.kn-knopf, .kn .hz-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-8);
+  min-height: 48px; padding: 0 var(--s-24);
+  border: 1px solid transparent; border-radius: var(--r-10);
+  background: var(--accent); color: var(--on-accent);
+  font: 600 1.0625rem/1.2 var(--font-sans); text-decoration: none; cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
+}
+.kn-knopf:hover, .kn .hz-button--primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--text)); }
+.kn-knopf--zweit, .kn-knopf--zweit:hover { background: transparent; color: var(--text); border-color: var(--line-strong); }
+.kn-knopf--zweit:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.kn-knopf--klein { min-height: 40px; padding: 0 var(--s-16); font-size: 0.9375rem; }
+.kn .hz-button--quiet, .kn .hz-button--quiet:hover { min-height: 40px; padding: 0 var(--s-8); background: transparent; color: var(--text); }
+.kn-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-12) var(--s-16); }
+
+/* Card: an opaque ground with one outline, no shadow, no glass. */
+.kn-karte { background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--r-16); padding: clamp(20px, 3vw, 32px); }
+a.kn-karte { display: block; text-decoration: none; transition: border-color var(--motion-fast) var(--ease-standard), transform var(--motion-base) var(--ease-settle); }
+a.kn-karte:hover { border-color: var(--kn-weide-text); transform: translateY(-2px); }
+
+/* Station: what one knows, as a grey program window of the nineties, and
+   what becomes of it, as a card of today. */
+.kn-station { display: grid; gap: var(--s-24); align-items: start; }
+@media (min-width: 840px) { .kn-station { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--kn-spalte); } }
+.kn-station__kennen {
+  color-scheme: light;
+  background: var(--kn-b-retro); color: var(--kn-tinte);
+  border: 2px solid; border-color: var(--kn-b-retro-hell) var(--kn-b-retro-dunkel) var(--kn-b-retro-dunkel) var(--kn-b-retro-hell);
+  outline: 1px solid var(--kn-tinte);
+  font: 400 1.0625rem/1.55 var(--font-mono);
+}
+.kn-station__kennen .kn-station__kopf {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-8);
+  padding: var(--s-8) var(--s-12);
+  background: var(--kn-b-tinte); color: var(--kn-papier);
+  font: 600 1rem/1.2 var(--font-mono);
+}
+.kn-station__kennen .kn-station__kopf::after {
+  content: "×"; flex: none; display: grid; place-items: center; width: 22px; height: 22px;
+  background: var(--kn-b-retro); color: var(--kn-tinte);
+  border: 2px solid; border-color: var(--kn-b-retro-hell) var(--kn-b-retro-dunkel) var(--kn-b-retro-dunkel) var(--kn-b-retro-hell);
+  font: 600 0.875rem/1 var(--font-mono);
+}
+.kn-station__kennen > p { padding: var(--s-16) var(--s-16) 0; }
+.kn-station__kennen > p:last-child { padding-bottom: var(--s-16); }
+/* The window's one button, drawn only. */
+.kn-station__ok { display: flex; justify-content: flex-end; }
+.kn-station__ok span {
+  display: inline-grid; place-items: center; min-width: 88px; min-height: 32px;
+  border: 2px solid; border-color: var(--kn-b-retro-hell) var(--kn-b-retro-dunkel) var(--kn-b-retro-dunkel) var(--kn-b-retro-hell);
+  font: 600 0.9375rem/1 var(--font-mono);
+}
+.kn-station__mache { background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--r-16); padding: clamp(20px, 3vw, 32px); }
+.kn-station__mache .kn-station__kopf { margin-bottom: var(--s-12); font: 600 var(--kn-t-gross)/1.2 var(--font-sans); letter-spacing: -0.01em; }
+.kn-station__mache .kn-station__kopf::before { content: "> " / ""; font-family: var(--font-mono); color: var(--kn-weide-text); }
+.kn-station__mache > p + p { margin-top: var(--s-12); }
+
+/* Services: name and one line, a hairline between the rows. */
+.kn-leistungen { display: grid; }
+.kn-leistungen > div { display: grid; gap: var(--s-4) var(--kn-spalte); padding-block: var(--s-16); border-top: 1px solid var(--line); }
+.kn-leistungen > div:last-child { border-bottom: 1px solid var(--line); }
+.kn-leistungen dt { font: 600 1.125rem/1.3 var(--font-sans); }
+.kn-leistungen dd { color: var(--text-muted); }
+@media (min-width: 840px) { .kn-leistungen > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; } }
+
+/* A list with the sign before each line. */
+.kn-liste { display: grid; gap: var(--s-12); }
+.kn-liste > li { position: relative; padding-left: 1.5em; }
+.kn-liste > li::before { content: ">"; position: absolute; left: 0; font: 600 1em/1.55 var(--font-mono); color: var(--kn-weide-text); }
+
+/* "Preise folgen." */
+.kn-preisnotiz { font: 300 italic var(--kn-t-gross)/1.3 var(--font-serif); }
+
+
+/* ---- Scenes ------------------------------------------------------------ */
+
+/* A scene (layouts/neu.html): <section class="kn-szene kn-<id>"
+   data-kn-szene ...> with its sticky box. In the ride the section is as
+   tall as its way (--kn-strecke, from --kn-strecke-d at the desk and
+   --kn-strecke-m below 840 px) plus one screen plus the way its rolling
+   boards need (--kn-zugabe, scroll.js); every scene after the first lies
+   one screen over the end of the one before, so as one box comes loose the
+   next one sticks, and the boxes seem to stand still over the stage. */
+main#inhalt { position: relative; z-index: 1; display: block; }
+.kn-szene { position: relative; }
+.kn-szene__buehne { position: relative; }
+
+html.kn-fahrt .kn-szene {
+  --kn-strecke: var(--kn-strecke-m, 200svh);
+  height: calc(var(--kn-strecke) + 100svh + var(--kn-zugabe, 0px));
+}
+@media (min-width: 840px) { html.kn-fahrt .kn-szene { --kn-strecke: var(--kn-strecke-d, 200svh); } }
+html.kn-fahrt .kn-szene + .kn-szene { margin-top: -100svh; }
+html.kn-fahrt .kn-szene__buehne {
+  /* The frame and the twelve columns, for the places of the boards: --kn-fl
+     is the left edge of the frame, --kn-sp one column. (100% is the width
+     of the box wherever these are used.) */
+  --kn-fl: max(var(--kn-rand), (100% - var(--kn-breite)) / 2);
+  --kn-sp: calc((100% - 2 * var(--kn-fl) - 11 * var(--kn-spalte)) / 12);
+  position: sticky; top: 0;
+  height: 100svh;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* The drawing of a scene (.kn-bild, see neu/bild.html): an inline SVG,
+   viewBox 0 0 1600 900, horizon at y 558, standing on the lower edge. In
+   the ride it fills the box until the stage has drawn (kn-3d), and only
+   the drawing of the scene that sticks (data-kn-dran) shows. */
+.kn-bild { position: relative; z-index: 1; transition: opacity var(--motion-calm) var(--ease-settle), visibility 0s linear 0s; }
+.kn-bild > svg { display: block; width: 100%; height: 100%; }
+html.kn-fahrt .kn-bild { position: absolute; inset: 0; }
+html.kn-fahrt.kn-bereit .kn-szene:not([data-kn-dran]) .kn-bild { visibility: hidden; transition: none; }
+html.kn-fahrt.kn-3d .kn-bild { opacity: 0; visibility: hidden; transition: opacity var(--motion-calm) var(--ease-settle), visibility 0s linear var(--motion-calm); }
+/* On a phone the picture is far wider than the screen, and cut around its
+   middle the tractor (x 420 to 600) would stand half outside. In the ride
+   it slides instead so that the tractor's middle stands at a third, as on
+   the stage (--kn-bild-tx: its rear wheel, from neu/bild.html), and the
+   tractor is drawn a fifth smaller, so its roof stays under the safe line.
+   The start (hero.css) places its picture itself. */
+@media (max-width: 839px) {
+  html.kn-fahrt .kn-bild > svg {
+    --kn-bild-b: max(100%, 177.778svh);
+    position: absolute; bottom: 0;
+    width: var(--kn-bild-b); max-width: none; height: 100%;
+    left: clamp(100% - var(--kn-bild-b), 33% - (var(--kn-bild-tx, 420) + 80) / 1600 * var(--kn-bild-b), 0%);
+  }
+  html.kn-fahrt .kn-bild__traktor { transform-box: fill-box; transform-origin: 50% 100%; scale: 0.8; }
+}
+
+/* The same drawings at night: in the ride once the night is half down, in
+   the reading version under a night sky. Windows are lit. */
+html.kn-fahrt.kn-nachtmodus .kn-bild, html:not(.kn-fahrt) [data-kn-himmel="nacht"] .kn-bild {
+  --kn-b-land: #20231E;     --kn-b-land-2: #1A1D18;
+  --kn-b-acker: #25261F;    --kn-b-acker-2: #1E1F19;
+  --kn-b-deich: #1C211A;    --kn-b-deich-2: #171B15;
+  --kn-b-weg: #2B2D28;
+  --kn-b-fern: #1A1B18;
+  --kn-b-putz: #3A3B35;     --kn-b-putz-2: #2B2D28;
+  --kn-b-ziegel: #4A2A20;   --kn-b-ziegel-2: #3A2119;
+  --kn-b-dach: #1A1B18;     --kn-b-dach-2: #121311;
+  --kn-b-holz: #4A3B28;     --kn-b-holz-2: #33281B;
+  --kn-b-metall: #3A3B35;   --kn-b-metall-2: #2B2D28;
+  --kn-b-laub: #2A3A25;     --kn-b-laub-2: #1F2A1B;
+  --kn-b-tinte: #0C0D0B;
+  --kn-b-glas: #2B3A38;
+  --kn-b-fenster: #F2B33D;
+  --kn-b-retro: #3A3B35;    --kn-b-retro-hell: #4A4C44;  --kn-b-retro-dunkel: #1A1B18;
+}
+
+/* ---- Boards: what the driver reads by the way ---------------------------- */
+
+/* Every board is a .kn-tafel with its content in .kn-tafel__inhalt (and,
+   if it has one, a fixed head line .kn-tafel__kopf before it). Its kind
+   sets the look; --kn-tafel-b is its width where it hangs at an anchor. */
+.kn-tafel {
+  --kn-tafel-b: 30rem;
+  --kn-tafel-lesen: 48rem;
+  position: relative;
+  color: var(--text);
+  font-size: var(--kn-t-lese);
+  line-height: 1.55;
+}
+.kn-tafel__inhalt {
+  position: relative; z-index: 1;
+  display: grid; gap: var(--s-16); align-content: start;
+  padding: clamp(20px, 3vw, 40px);
+}
+.kn-tafel__inhalt > * { min-width: 0; }
+.kn-tafel__kopf {
+  position: relative; z-index: 2;
+  padding: var(--s-8) clamp(20px, 3vw, 40px);
+  font: 600 0.875rem/1.3 var(--font-mono); letter-spacing: 0.02em;
+}
+/* The headline on a board. */
+.kn-titel--tafel { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem); line-height: 1; }
+
+/* Writing straight on the sky, without ground: only the title of the start
+   (ink on the morning sky, over 10:1). */
+.kn-tafel--himmel { --kn-tafel-b: 40rem; --kn-tafel-lesen: var(--kn-breite); color-scheme: light; color: var(--kn-tinte); }
+.kn-tafel--himmel > .kn-tafel__inhalt { padding: 0; gap: var(--s-24); }
+
+/* Wooden sign: wood, ink, the grain as two lines near the upper and lower
+   edge (in the padding, never through a line of text), a post below it. On
+   wood the willow green and the focus ring turn to ink. */
+.kn-tafel--schild {
+  --kn-tafel-b: 20rem; --kn-tafel-lesen: 40rem;
+  color-scheme: light;
+  --text: var(--kn-tinte); --text-muted: var(--kn-tinte);
+  --kn-weide: var(--kn-tinte); --kn-weide-text: var(--kn-tinte); --line: #8C6638; --line-strong: #8C6638;
+  background: #C79C63; color: var(--kn-tinte);
+  border-radius: var(--r-6);
+}
+.kn-tafel--schild::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 5px; bottom: 5px; z-index: 0;
+  border-block: 1px solid #8C6638; opacity: 0.4; pointer-events: none;
+}
+.kn-tafel--schild > .kn-tafel__inhalt { padding: var(--s-16) var(--s-24); gap: var(--s-8); }
+
+/* Poster: paper, ink, one outline, two strips of tape on top. */
+.kn-tafel--plakat {
+  --kn-tafel-b: 26rem; --kn-tafel-lesen: 40rem;
+  color-scheme: light;
+  background: #FAFAF7; color: var(--kn-tinte);
+  border: 1px solid var(--line-strong);
+}
+.kn-tafel--plakat::before, .kn-tafel--plakat::after {
+  content: ""; position: absolute; top: -9px; width: 64px; height: 20px; z-index: 2;
+  background: #E3E3DC; opacity: 0.92; pointer-events: none;
+}
+.kn-tafel--plakat::before { left: 20px; rotate: -4deg; }
+.kn-tafel--plakat::after { right: 20px; rotate: 3deg; }
+
+/* Newspaper: paper, a head band in sun orange (the one sun-orange ground of
+   the page), columns with a hairline, Literata for the headlines. */
+.kn-tafel--zeitung {
+  --kn-tafel-b: min(34rem, 100% - 2 * var(--kn-rand)); --kn-tafel-lesen: 40rem;
+  color-scheme: light;
+  --kn-weide-text: #47633D;
+  background: #F1EFE6; color: var(--kn-tinte);
+  border: 1px solid var(--line-strong);
+}
+.kn-tafel--zeitung > .kn-tafel__kopf { background: var(--kn-sonne); color: var(--kn-tinte); font: 300 1.5rem/1.2 var(--font-serif); letter-spacing: -0.01em; }
+.kn-tafel--zeitung .kn-spalten { columns: 2 14rem; column-gap: var(--s-24); column-rule: 1px solid var(--line-strong); }
+
+/* Display in the cab: dark glass, light writing; in the ride, where it
+   hangs over the tractor (from 840 px), a small pointer down to its roof.
+   A rolling display clips its pointer: it draws its own (netz.css). */
+.kn-tafel--display {
+  --kn-tafel-b: 26rem; --kn-tafel-lesen: 40rem;
+  color-scheme: dark;
+  background: #1A1B18; color: #E7E7E0;
+  border: 2px solid #3A3B35; border-radius: var(--r-10);
+}
+.kn-tafel--display > .kn-tafel__kopf { color: #9DB98C; border-bottom: 1px solid #3A3B35; }
+html.kn-fahrt :is(.kn-tafel--display[data-kn-platz="traktor"], .kn-tafel--display[data-kn-anker="traktor-dach"])::after {
+  content: ""; position: absolute; left: 50%; top: 100%; width: 14px; height: 14px; margin: -7px 0 0 -7px; z-index: 2;
+  background: #1A1B18; border-right: 2px solid #3A3B35; border-bottom: 2px solid #3A3B35; rotate: 45deg;
+}
+@media (max-width: 839px) { html.kn-fahrt .kn-tafel--display::after { content: none; } }
+
+/* Head-up in the sky: an opaque dark ground, corners as angles in light
+   willow green, identifiers in Monaspace. */
+.kn-tafel--hud {
+  --kn-tafel-b: 32rem;
+  color-scheme: dark;
+  background: #121311; color: #E7E7E0;
+}
+.kn-tafel--hud::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  border: 14px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42' viewBox='0 0 42 42'%3E%3Cpath d='M1 13V1H13M29 1H41V13M41 29V41H29M13 41H1V29' fill='none' stroke='%239DB98C' stroke-width='2'/%3E%3C/svg%3E") 14;
+}
+.kn-tafel--hud > .kn-tafel__kopf { color: #9DB98C; }
+
+/* A board where the tractor stops: the full height of the sky. Its
+   material sets the look. */
+.kn-tafel--halt { --kn-tafel-b: 40rem; --kn-tafel-lesen: var(--kn-breite); }
+.kn-tafel[data-kn-material="plakatwand"] {
+  color-scheme: light;
+  background: #FAFAF7; color: var(--kn-tinte);
+  border: 8px solid #8C6638; border-radius: var(--r-6);
+}
+.kn-tafel[data-kn-material="bauplan"] {
+  color-scheme: dark;
+  background: #121311 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M24 0V24H0' fill='none' stroke='%232B2D28' stroke-width='1'/%3E%3C/svg%3E");
+  color: #E7E7E0;
+  border: 1px solid #656760; border-radius: var(--r-6);
+}
+.kn-tafel[data-kn-material="scheunentor"] {
+  color-scheme: light;
+  background: #F1EFE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100L100 0' stroke='%23C79C63' stroke-opacity='.35' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  color: var(--kn-tinte);
+  border: 10px solid #8C6638; border-top-width: 18px; border-radius: var(--r-2);
+}
+.kn-tafel[data-kn-material="vereinstafel"] {
+  color-scheme: dark;
+  background: #1F2A1B; color: #E7E7E0;
+  border: 3px solid #E7E7E0; border-radius: var(--r-6);
+}
+.kn-tafel[data-kn-material="papier"] {
+  color-scheme: light;
+  background: #FAFAF7; color: var(--kn-tinte);
+  border: 1px solid var(--line-strong); border-radius: var(--r-2);
+}
+
+/* The screen of the phone that stands like a barn door in the field: dark,
+   round corners, a slim status bar with the sign >. */
+.kn-tafel--handy {
+  --kn-tafel-b: 22rem; --kn-tafel-lesen: 40rem;
+  color-scheme: dark;
+  background: #121311; color: #E7E7E0;
+  border: 2px solid #3A3B35; border-radius: 24px;
+}
+.kn-tafel--handy::before {
+  content: ">" / ""; position: absolute; left: 0; right: 0; top: 0; height: 28px; z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+  background: #121311; color: #9DB98C; border-bottom: 1px solid #2B2D28; border-radius: 22px 22px 0 0;
+  font: 600 0.875rem/1 var(--font-mono);
+}
+.kn-tafel--handy > .kn-tafel__inhalt { margin-top: 28px; }
+.kn-tafel--handy .kit-form-actions { display: flex; justify-content: flex-end; }
+
+/* ---- Boards in the ride ---------------------------------------------- */
+
+/* A board stands absolutely in the sticky box, in the sky between
+   --kn-oben and --kn-tafel-unten, never below. It shows while scroll.js
+   sets data-kn-an (in 320 ms, out in 200 ms, opacity and transform only);
+   without it it is invisible and takes no pointer, but stays in the
+   document and in the order of the keyboard. Boards from p = 0 show
+   before main.js runs, so the first screen is not empty. */
+html.kn-fahrt .kn-tafel {
+  position: absolute; z-index: 2;
+  left: var(--kn-rand); width: calc(100% - 2 * var(--kn-rand));
+  top: var(--kn-oben);
+  max-height: calc(var(--kn-tafel-unten) - var(--kn-oben));
+  overflow: clip;
+  opacity: 0; translate: 0 8px;
+  pointer-events: none;
+  transition: opacity var(--motion-base) var(--ease-exit), translate var(--motion-base) var(--ease-exit), scale var(--motion-base) var(--ease-exit);
+}
+html.kn-fahrt .kn-tafel[data-kn-an],
+html.kn-fahrt:not(.kn-bereit) .kn-tafel:is([data-kn-von="0"], [data-kn-von="0.0"], [data-kn-von="0.00"]) {
+  opacity: 1; translate: none;
+  pointer-events: auto;
+  transition-duration: var(--motion-slow); transition-timing-function: var(--ease-standard);
+}
+/* Kinds whose decoration reaches over the edge; a rolling board clips. */
+html.kn-fahrt :is(.kn-tafel--schild, .kn-tafel--plakat, .kn-tafel--display):not([data-kn-rolle]) { overflow: visible; }
+/* The head-up comes on like a projection: from 0.96 to full size. */
+html.kn-fahrt .kn-tafel--hud { translate: none; scale: 0.96; }
+html.kn-fahrt .kn-tafel--hud[data-kn-an] { scale: 1; }
+/* The post of a wooden sign, down to the lower edge of the sky. */
+html.kn-fahrt .kn-tafel--schild::after {
+  content: ""; position: absolute; left: 50%; top: 100%; z-index: 0;
+  width: 10px; margin-left: -5px; height: 16px;
+  background: #8C6638;
+}
+/* A board where the tractor stops fills the sky from top to bottom. */
+html.kn-fahrt .kn-tafel--halt { height: calc(var(--kn-tafel-unten) - var(--kn-oben)); }
+
+/* Rolling: a board with data-kn-rolle whose content is taller than the
+   board. scroll.js lengthens the scene by the overhang, holds p in the
+   middle of the board's time and moves the content up 1 to 1 with the
+   scroll (--kn-rollpx). */
+html.kn-fahrt .kn-tafel[data-kn-rolle] > .kn-tafel__inhalt { translate: 0 calc(-1 * var(--kn-rollpx, 0px)); }
+
+/* Places (data-kn-platz). Below 840 px every board spans the width with a
+   gutter and stands at the top of the sky; from 840 px on the twelve
+   columns of the frame. */
+@media (min-width: 840px) {
+  html.kn-fahrt .kn-tafel[data-kn-platz="himmel"] { left: calc(var(--kn-fl) + var(--kn-sp) + var(--kn-spalte)); width: calc(10 * var(--kn-sp) + 9 * var(--kn-spalte)); }
+  html.kn-fahrt .kn-tafel[data-kn-platz="links"] { left: var(--kn-fl); width: calc(6 * var(--kn-sp) + 5 * var(--kn-spalte)); }
+  html.kn-fahrt .kn-tafel:is([data-kn-platz="rechts"], [data-kn-platz="halt"]) { left: calc(var(--kn-fl) + 6 * var(--kn-sp) + 6 * var(--kn-spalte)); width: calc(6 * var(--kn-sp) + 5 * var(--kn-spalte)); }
+  /* Over the tractor: the stage writes the anchor traktor-dach to every
+     board on this place; without the stage it stands at a third. */
+  html.kn-fahrt .kn-tafel[data-kn-platz="traktor"] {
+    width: min(var(--kn-tafel-b), 100% - 2 * var(--kn-rand));
+    left: clamp(var(--kn-rand), var(--kn-ax, var(--kn-ax-fest, 33%)) - min(var(--kn-tafel-b), 100% - 2 * var(--kn-rand)) / 2, 100% - var(--kn-rand) - min(var(--kn-tafel-b), 100% - 2 * var(--kn-rand)));
+    top: var(--kn-tafel-unten); transform: translateY(-100%);
+  }
+
+  /* Anchors (.kn-anker with data-kn-anker): the board stands with the
+     middle of its lower edge on the screen position of a world point
+     (--kn-ax, --kn-ay from the stage, --kn-ax-fest, --kn-ay-fest of its
+     own without the stage), held in the sky with a gutter at the sides. */
+  html.kn-fahrt .kn-tafel.kn-anker {
+    width: min(var(--kn-tafel-b), 100% - 2 * var(--kn-rand));
+    left: clamp(var(--kn-rand), var(--kn-ax, var(--kn-ax-fest, 50%)) - min(var(--kn-tafel-b), 100% - 2 * var(--kn-rand)) / 2, 100% - var(--kn-rand) - min(var(--kn-tafel-b), 100% - 2 * var(--kn-rand)));
+    top: min(var(--kn-ay, var(--kn-ay-fest, 50svh)), var(--kn-tafel-unten));
+    max-height: max(8rem, min(var(--kn-ay, var(--kn-ay-fest, 50svh)), var(--kn-tafel-unten)) - var(--kn-oben));
+    transform: translateY(-100%);
+  }
+  html.kn-fahrt .kn-tafel--schild.kn-anker::after { height: max(16px, var(--kn-tafel-unten) - min(var(--kn-ay, var(--kn-ay-fest, 50svh)), var(--kn-tafel-unten))); }
+  /* The newspaper lies level over the cab: only the x of its anchor counts. */
+  html.kn-fahrt .kn-tafel--zeitung.kn-anker { top: var(--kn-tafel-unten); max-height: calc(var(--kn-tafel-unten) - var(--kn-oben)); }
+  /* The screen of the phone gate is a rectangle anchor (--kn-aw, --kn-ah):
+     the board takes the part of it above --kn-tafel-unten, at least
+     22rem x 26rem (a narrower screen: the board stands centred on it and
+     reaches a little over both sides), and rolls. */
+  html.kn-fahrt .kn-tafel--handy.kn-anker {
+    --kn-h-w: min(100% - 2 * var(--kn-rand), max(22rem, var(--kn-aw, var(--kn-aw-fest, 22rem))));
+    --kn-h-oben: max(var(--kn-oben), min(var(--kn-ay, var(--kn-ay-fest, 14svh)), var(--kn-tafel-unten) - 26rem));
+    width: var(--kn-h-w);
+    left: clamp(var(--kn-rand), var(--kn-ax, var(--kn-ax-fest, 54%)) + (var(--kn-aw, var(--kn-aw-fest, 22rem)) - var(--kn-h-w)) / 2, 100% - var(--kn-rand) - var(--kn-h-w));
+    top: var(--kn-h-oben);
+    height: calc(min(var(--kn-ay, var(--kn-ay-fest, 14svh)) + var(--kn-ah, var(--kn-ah-fest, 50svh)), var(--kn-tafel-unten)) - var(--kn-h-oben));
+    min-height: min(26rem, var(--kn-tafel-unten) - var(--kn-h-oben));
+    max-height: calc(var(--kn-tafel-unten) - var(--kn-h-oben));
+    transform: none;
+  }
+}
+/* Below 840 px only boards with kn-anker--immer follow their anchor (the
+   phone gate); the same rules as above. */
+html.kn-fahrt .kn-tafel.kn-anker--immer {
+  width: min(var(--kn-tafel-b), 100% - 2 * var(--kn-rand));
+  left: clamp(var(--kn-rand), var(--kn-ax, var(--kn-ax-fest, 50%)) - min(var(--kn-tafel-b), 100% - 2 * var(--kn-rand)) / 2, 100% - var(--kn-rand) - min(var(--kn-tafel-b), 100% - 2 * var(--kn-rand)));
+  top: min(var(--kn-ay, var(--kn-ay-fest, 50svh)), var(--kn-tafel-unten));
+  max-height: max(8rem, min(var(--kn-ay, var(--kn-ay-fest, 50svh)), var(--kn-tafel-unten)) - var(--kn-oben));
+  transform: translateY(-100%);
+}
+html.kn-fahrt .kn-tafel--handy.kn-anker--immer {
+  --kn-h-w: min(100% - 2 * var(--kn-rand), max(22rem, var(--kn-aw, var(--kn-aw-fest, 22rem))));
+  --kn-h-oben: max(var(--kn-oben), min(var(--kn-ay, var(--kn-ay-fest, 14svh)), var(--kn-tafel-unten) - 26rem));
+  width: var(--kn-h-w);
+  left: clamp(var(--kn-rand), var(--kn-ax, var(--kn-ax-fest, 54%)) + (var(--kn-aw, var(--kn-aw-fest, 22rem)) - var(--kn-h-w)) / 2, 100% - var(--kn-rand) - var(--kn-h-w));
+  top: var(--kn-h-oben);
+  height: calc(min(var(--kn-ay, var(--kn-ay-fest, 14svh)) + var(--kn-ah, var(--kn-ah-fest, 50svh)), var(--kn-tafel-unten)) - var(--kn-h-oben));
+  min-height: min(26rem, var(--kn-tafel-unten) - var(--kn-h-oben));
+  max-height: calc(var(--kn-tafel-unten) - var(--kn-h-oben));
+  transform: none;
+}
+
+/* The newspaper's flight, all from --kn-tp: in from the upper right while
+   it turns from 24 to 0 degrees and grows from 0.6 to 1 (tp 0 to 0.2),
+   still and readable (0.2 to 0.8), away to the upper left with the wind
+   (0.8 to 1). Scrolling back flies it back. */
+html.kn-fahrt .kn-tafel--zeitung {
+  --kn-z-ein: clamp(0, var(--kn-tp, 0) / 0.2, 1);
+  --kn-z-aus: clamp(0, (var(--kn-tp, 0) - 0.8) / 0.2, 1);
+  translate: calc((1 - var(--kn-z-ein)) * 55vw - var(--kn-z-aus) * 80vw) calc((var(--kn-z-ein) - 1) * 70svh - var(--kn-z-aus) * 60svh);
+  rotate: calc((1 - var(--kn-z-ein)) * 24deg - var(--kn-z-aus) * 18deg);
+  scale: calc(0.6 + 0.4 * var(--kn-z-ein));
+  transition: opacity var(--motion-base) var(--ease-standard);
+}
+html.kn-fahrt .kn-tafel--zeitung[data-kn-an] { translate: calc((1 - var(--kn-z-ein)) * 55vw - var(--kn-z-aus) * 80vw) calc((var(--kn-z-ein) - 1) * 70svh - var(--kn-z-aus) * 60svh); }
+
+/* Low windows (a phone held sideways): writing and air one step smaller;
+   boards where the tractor stops roll. */
+@media (max-height: 559px) {
+  html.kn-fahrt .kn-tafel { --kn-t-gross: 1.25rem; font-size: 1.125rem; line-height: 1.45; }
+  html.kn-fahrt .kn-tafel__inhalt { padding: var(--s-16); gap: var(--s-12); }
+  html.kn-fahrt .kn-titel--tafel { font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem); }
+}
+
+/* ---- The reading version ----------------------------------------------- */
+
+/* Without scripts, without WebGL, with reduced motion or the switch: the
+   scenes one below the other on their ground, each its drawing (under the
+   sky of data-kn-himmel), then its boards as calm cards in reading order.
+   Nothing moves. */
+html:not(.kn-fahrt) .kn-szene { background: var(--kn-flaeche); padding-bottom: var(--kn-luft); }
+html:not(.kn-fahrt) .kn-szene:first-child { padding-top: calc(var(--kn-kopf-h) + env(safe-area-inset-top)); }
+html:not(.kn-fahrt) .kn-szene[data-kn-flaeche="nacht"] { background: linear-gradient(to bottom, var(--kn-himmel-nacht), var(--kn-dunst-nacht)); }
+html:not(.kn-fahrt) .kn-szene__buehne { display: grid; justify-items: center; gap: var(--s-32); }
+html:not(.kn-fahrt) .kn-szene__buehne > * { min-width: 0; }
+html:not(.kn-fahrt) .kn-bild { width: 100%; height: clamp(240px, 56.25vw, 72svh); overflow: hidden; }
+html:not(.kn-fahrt) .kn-tafel { width: min(100% - 2 * var(--kn-rand), var(--kn-tafel-lesen)); }
+html:not(.kn-fahrt) [data-kn-himmel="morgen"] .kn-bild { background: linear-gradient(to bottom, var(--kn-himmel-morgen), var(--kn-dunst-morgen) 62%); }
+html:not(.kn-fahrt) [data-kn-himmel="mittag"] .kn-bild { background: linear-gradient(to bottom, var(--kn-himmel-mittag), var(--kn-dunst-mittag) 62%); }
+html:not(.kn-fahrt) [data-kn-himmel="nachmittag"] .kn-bild { background: linear-gradient(to bottom, var(--kn-himmel-nachmittag), var(--kn-dunst-nachmittag) 62%); }
+html:not(.kn-fahrt) [data-kn-himmel="abend"] .kn-bild { background: linear-gradient(to bottom, var(--kn-himmel-abend), #E6C3B0 40%, var(--kn-dunst-abend) 62%); }
+html:not(.kn-fahrt) [data-kn-himmel="nacht"] .kn-bild { background: linear-gradient(to bottom, var(--kn-himmel-nacht), var(--kn-dunst-nacht) 62%); }
+
+/* Entering, in the reading version only: [data-kn-da] rises a little once,
+   once main.js runs (kn-bereit) and motion is on; otherwise everything
+   simply stands. */
+html.kn-bereit:not(.kn-fahrt):not(.kn-ruhe) [data-kn-da] { opacity: 0; transform: translateY(16px); transition: opacity var(--motion-slow) var(--ease-standard), transform var(--motion-calm) var(--ease-settle); }
+html.kn-bereit:not(.kn-fahrt):not(.kn-ruhe) [data-kn-da].kn-da { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html.kn-bereit [data-kn-da] { opacity: 1; transform: none; transition: none; } }
+
+/* A scene whose partial is still a placeholder. */
+.kn-fehlt { outline: 2px dashed var(--line-strong); outline-offset: 4px; }
+
+/* ---- Contact dialog (kontakt-dialog.html, kontakt-form.html) ------------ */
+
+.kn .kit-hero-actions { margin: 0; }
+.kit-dialog {
+  color-scheme: light;
+  width: min(560px, calc(100vw - 2 * var(--s-16))); max-height: calc(100dvh - 2 * var(--s-16));
+  padding: var(--s-24);
+  border: 1px solid var(--line-strong); border-radius: var(--r-16);
+  background: var(--bg); color: var(--text);
+  font-size: 1rem; line-height: 1.5;
+}
+.kit-dialog::backdrop { background: rgb(18 19 17 / 0.5); }
+.kit-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-16); margin: 0 0 var(--s-24); }
+.kit-dialog-top h2 { margin: 0; font: 600 1.375rem/1.2 var(--font-sans); }
+.kit-form { display: grid; gap: var(--s-24); }
+.kit-form .hz-field label { font-size: 0.9375rem; }
+.kit-form .hz-input { min-height: 48px; font-size: 1rem; }
+.kit-form .hz-input::placeholder { color: var(--text-muted); opacity: 1; }
+.kit-form-message { min-height: 132px; padding-block: var(--s-12); font: 1rem/1.5 var(--font-sans); resize: vertical; }
+.kit-form-consent { display: grid; grid-template-columns: auto 1fr; gap: var(--s-12); align-items: start; color: var(--text-muted); font-size: 0.875rem; line-height: 1.45; }
+.kit-form-consent input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); }
+.kit-form-consent a { color: var(--kn-weide-text); text-underline-offset: 0.2em; }
+.kit-form-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.kit-form .kit-form-status { margin: 0; color: var(--text); font-size: 0.9375rem; }
+.kit-form .kit-form-status--error { color: var(--critical); }
+/* The server's answer to a browser without script, shown via the anchor
+   (#kontakt-ok, #kontakt-fehler of kontakt-form.html). */
+.kit-form-note { display: none; margin: 0 0 var(--s-16); }
+.kit-form-note:target { display: block; }
+.kit-form-note--error { color: var(--critical); }
+/* In a dialog the primary button stands on the right. */
+.kit-dialog .kit-form-actions { display: flex; justify-content: flex-end; }
+@media (max-width: 640px) {
+  .kit-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: var(--s-16) var(--s-16) calc(var(--s-16) + env(safe-area-inset-bottom)); border: 0; border-radius: 0; }
+}

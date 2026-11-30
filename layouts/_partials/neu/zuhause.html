@@ -1,0 +1,98 @@
+{{- /*
+  Scene "zuhause" of /neu/: the inside of its sticky box; the frame comes
+  from layouts/neu.html. A family house below the dyke; on the way there
+  the tractor gets mudguards, a headlight and a roll bar, then it rolls
+  out and stops (from p 0.22; the stop goes on in "abo").
+
+    the drawing     the house (saddle roof in brick red, six windows, hedge,
+                    mailbox) with three flat rings over the garden (the WLAN
+                    reaches everywhere now), a tube monitor and a modem by
+                    the way, the tractor at stage 1 before them
+    Altlast         a wooden sign over the monitor (anchor zuhause-monitor)
+    Station         a poster wall at the house, carries the h2: the people
+                    of the home page (people.html: at the desk with a laptop,
+                    standing with a phone) above, then "Das kennen Sie" as a
+                    grey program window and "Das mache ich daraus"
+    Leistungen      a second poster wall: what I do at home, the note on
+                    prices, the hint to the subscription and the button
+
+  Both poster walls stand on the place "halt" and roll when they are taller
+  than the sky. Every word comes from texte.zuhause (.t) and
+  texte.gemeinsam (.g) in content/neu.md.
+*/ -}}
+{{- $t := .t -}}
+{{- $g := .g -}}
+{{- $seite := .seite -}}
+{{- /* The house: foot y 690, middle x 820, 220 high. Morning light from the
+       left, so each surface has its lit and its shaded half. First the
+       rings the WLAN draws over the garden, behind the house. */ -}}
+{{- $mitte := `<g fill="none" stroke="var(--kn-papier)" stroke-width="2"><ellipse cx="820" cy="688" rx="150" ry="16" opacity=".7"/><ellipse cx="820" cy="690" rx="236" ry="26" opacity=".5"/><ellipse cx="820" cy="692" rx="330" ry="36" opacity=".32"/></g>
+    <rect x="860" y="488" width="16" height="48" fill="var(--kn-b-ziegel-2)"/>
+    <rect x="730" y="580" width="90" height="110" fill="var(--kn-b-putz)"/>
+    <rect x="820" y="580" width="90" height="110" fill="var(--kn-b-putz-2)"/>
+    <path d="M714 586L820 470V586Z" fill="var(--kn-b-ziegel)"/>
+    <path d="M820 470L926 586H820Z" fill="var(--kn-b-ziegel-2)"/>
+    <g fill="var(--kn-b-fenster)"><rect x="810" y="536" width="20" height="18"/><rect x="752" y="600" width="24" height="22"/><rect x="808" y="600" width="24" height="22"/><rect x="866" y="600" width="24" height="22"/><rect x="752" y="646" width="24" height="22"/><rect x="866" y="646" width="24" height="22"/></g>
+    <rect x="806" y="640" width="28" height="50" fill="var(--kn-b-holz-2)"/>
+    <path d="M640 690V676Q640 662 654 662H712V690Z" fill="var(--kn-b-laub)"/><rect x="640" y="680" width="72" height="10" fill="var(--kn-b-laub-2)"/>
+    <path d="M930 690V672Q930 660 942 660H1000V690Z" fill="var(--kn-b-laub)"/><rect x="930" y="680" width="70" height="10" fill="var(--kn-b-laub-2)"/>
+    <rect x="1022" y="660" width="5" height="30" fill="var(--kn-b-tinte)"/><rect x="1012" y="648" width="26" height="14" rx="3" fill="var(--kn-b-laub-2)"/><rect x="1012" y="648" width="13" height="14" rx="3" fill="var(--kn-b-laub)"/>` | safeHTML -}}
+{{- $vorn := printf "%s%s" (partial "neu/altlast.html" (dict "g" $.g "art" "monitor" "x" 960 "y" 806 "h" 130)) (partial "neu/altlast.html" (dict "g" $.g "art" "modem" "x" 1090 "y" 806 "h" 90)) | safeHTML -}}
+{{ partial "neu/bild.html" (dict "stufe" 1 "tx" 560 "mitte" $mitte "vorn" $vorn "fern" (slice
+  (dict "name" "kopfweide" "x" 300 "h" 96)
+  (dict "name" "kirchturm" "x" 1320 "h" 130)
+  (dict "name" "kopfweide" "x" 1460 "h" 84))) }}
+<div class="kn-tafel kn-tafel--schild kn-anker kn-zuhause__schild" data-kn-anker="zuhause-monitor"
+  data-kn-von="0.04" data-kn-bis="0.22" style="--kn-ax-fest: 60%; --kn-ay-fest: 60svh">
+  <div class="kn-tafel__inhalt"><p>{{ with $t.schild_bild }}<span class="kn-nur-vorlesen">{{ . }} </span>{{ end }}{{ $t.schild }}</p></div>
+</div>
+<div class="kn-tafel kn-tafel--halt kn-zuhause__station" data-kn-material="plakatwand" data-kn-platz="halt" data-kn-rolle
+  data-kn-von="0.24" data-kn-bis="0.60">
+  <div class="kn-tafel__inhalt">
+    <div class="kn-zuhause__menschen" aria-hidden="true">{{ partial "people.html" (dict "body" "#D3D1C6" "device" "#5A7A4E") }}</div>
+    <p class="kn-kennung">{{ $t.kennung }}</p>
+    {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-zuhause-titel") }}
+    <div class="kn-station">
+      <div class="kn-station__kennen">
+        <h3 class="kn-station__kopf">{{ $g.kennen_kopf }}</h3>
+        <p>{{ $t.kennen }}</p>
+        <p class="kn-station__ok" aria-hidden="true"><span>{{ $g.ok }}</span></p>
+      </div>
+      <div class="kn-station__mache">
+        <h3 class="kn-station__kopf">{{ $g.mache_kopf }}</h3>
+        <p>{{ $t.mache }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<article class="kn-tafel kn-tafel--halt kn-zuhause__leistungen" data-kn-material="plakatwand" data-kn-platz="halt" data-kn-rolle
+  data-kn-von="0.62" data-kn-bis="0.96" aria-labelledby="kn-zuhause-leistungen">
+  <div class="kn-tafel__inhalt">
+    <h3 class="kn-zuhause__h3" id="kn-zuhause-leistungen">{{ $t.leistungen_titel }}</h3>
+    <dl class="kn-leistungen">
+      {{- range $t.leistungen }}
+      {{ partial "neu/leistung.html" (dict "l" . "preise" $.preise) }}
+      {{- end }}
+    </dl>
+    {{- with $t.weitere }}
+    <p class="kn-leise kn-zuhause__weitere">{{ . }}</p>
+    {{- end }}
+    {{- with $.preise }}
+    {{- /* The flat rates and fees the list does not show, by their ids
+           (texte.zuhause.preis_weitere), with the names of the price list. */}}
+    <ul class="kn-preiszeilen">
+      {{- range split ($t.preis_weitere | default "") " " }}
+      {{- with index $.preise.posten . }}
+      <li><span class="kn-preiszeilen__name">{{ .name }}</span> {{ partial "neu/preis.html" (dict "preis" .preis "laufend" .laufend) }}</li>
+      {{- else }}{{ warnf "neu/zuhause.html: %q has no price in data/preise.yaml" . }}
+      {{- end }}
+      {{- end }}
+    </ul>
+    {{ partial "neu/preishinweis.html" (dict "preise" . "hinweis" .daten.einzelleistungen.hinweis) }}
+    {{- else }}
+    <p class="kn-preisnotiz">{{ $t.preisnotiz }}</p>
+    {{- end }}
+    <p class="kn-zuhause__hinweis">{{ $seite.RenderString $t.hinweis }}</p>
+    <div class="kn-knoepfe">{{ partial "neu/anfrage.html" (dict "text" $t.knopf.text "nachricht" $t.knopf.nachricht) }}</div>
+  </div>
+</article>

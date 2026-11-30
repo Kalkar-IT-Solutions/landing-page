@@ -1,0 +1,36 @@
+/* Section "zuhause" of /neu/ (layouts/_partials/neu/zuhause.html). Every
+   selector starts with .kn-zuhause; the shared building blocks live in
+   base.css.
+
+   Two poster walls at the house where the tractor stops: the station
+   (people, what you know, what I make of it) and the services. In the ride
+   they stand on the right half of the sky and roll; in the reading version
+   they are wide cards. */
+
+/* The people of the home page, on a hairline like their horizon. */
+.kn-zuhause .kn-zuhause__menschen {
+  display: flex; align-items: flex-end;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+.kn-zuhause .kn-zuhause__menschen svg { display: block; width: auto; height: clamp(88px, 14svh, 132px); }
+
+.kn-zuhause .kn-zuhause__station .kn-station { margin-top: var(--s-8); }
+.kn-zuhause .kn-zuhause__h3 { font: 300 clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem)/1.05 var(--font-serif); letter-spacing: -0.02em; text-wrap: balance; }
+.kn-zuhause .kn-zuhause__leistungen .kn-preisnotiz { margin-top: var(--s-8); }
+.kn-zuhause .kn-zuhause__hinweis a { color: var(--kn-weide-text); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.kn-zuhause .kn-zuhause__hinweis a:hover { text-decoration-thickness: 2px; }
+.kn-zuhause .kn-zuhause__schild p { font: 500 1.0625rem/1.45 var(--font-sans); }
+
+/* In the ride the poster walls are half the width of the frame: one
+   column, name over text. */
+html.kn-fahrt .kn-zuhause .kn-station { grid-template-columns: minmax(0, 1fr); gap: var(--s-16); }
+html.kn-fahrt .kn-zuhause .kn-leistungen > div { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-12); }
+html.kn-fahrt .kn-zuhause .kn-leistungen dd { font-size: 1.0625rem; line-height: 1.5; }
+
+/* Reading version from 840 px: the services in two columns of rows. */
+@media (min-width: 1000px) {
+  html:not(.kn-fahrt) .kn-zuhause .kn-leistungen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-48); }
+  html:not(.kn-fahrt) .kn-zuhause .kn-leistungen > div { grid-template-columns: minmax(0, 1fr); align-content: start; border-bottom: 0; }
+  html:not(.kn-fahrt) .kn-zuhause .kn-leistungen > div:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+}

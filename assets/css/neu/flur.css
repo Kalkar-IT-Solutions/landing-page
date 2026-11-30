@@ -1,0 +1,135 @@
+/* Section "flur" of /neu/ (layouts/_partials/neu/flur.html): the own
+   projects as seven fields in the evening. A head-up on the left, small
+   wooden signs over the parcels (ride, from 840 px), one head-up card per
+   project on the right; in the reading version the cards stand as a grid.
+   Every selector starts with .kn-flur (behind html.kn-fahrt where only the
+   ride is meant); the shared building blocks live in base.css. */
+
+/* ---- Ripeness: three stalks and the word ------------------------------ */
+
+/* The stalks stand at full, half or a fifth of their height, in the colour
+   of the project (willow green in the legend); the word always stands
+   beside them, so colour and height never speak alone. */
+.kn-flur .kn-flur__reife {
+  display: inline-flex; align-items: center; gap: var(--s-8);
+  font: 600 0.875rem/1.3 var(--font-mono); letter-spacing: 0.02em;
+}
+.kn-flur .kn-flur__halme {
+  flex: none; display: inline-flex; align-items: flex-end; gap: 3px;
+  width: 18px; height: 16px; padding: 0 1px;
+  border-bottom: 2px solid currentColor;
+}
+.kn-flur .kn-flur__halme i { flex: 1 1 0; height: 100%; border-radius: 2px 2px 0 0; background: var(--kn-projekt, var(--kn-weide)); }
+.kn-flur [data-kn-reife="laeuft"] .kn-flur__halme i:nth-child(1) { height: 82%; }
+.kn-flur [data-kn-reife="laeuft"] .kn-flur__halme i:nth-child(3) { height: 92%; }
+.kn-flur [data-kn-reife="vorschau"] .kn-flur__halme i { height: 55%; }
+.kn-flur [data-kn-reife="vorschau"] .kn-flur__halme i:nth-child(1) { height: 44%; }
+.kn-flur [data-kn-reife="vorschau"] .kn-flur__halme i:nth-child(3) { height: 50%; }
+.kn-flur [data-kn-reife="arbeit"] .kn-flur__halme i { height: 22%; }
+.kn-flur [data-kn-reife="arbeit"] .kn-flur__halme i:nth-child(2) { height: 30%; }
+
+/* ---- The head-up on the left ------------------------------------------ */
+
+.kn-flur .kn-flur__sprung { justify-self: start; font-size: var(--kn-t-klein); line-height: 1.45; }
+.kn-flur .kn-flur__legende { display: flex; flex-wrap: wrap; gap: var(--s-8) var(--s-24); padding-top: var(--s-4); color: var(--text); }
+
+/* ---- Signs over the parcels ------------------------------------------- */
+
+/* Wood, small: the icon on the left, name and ripeness beside it. They
+   belong to the ride at the desk only; the cards say the same. Seven stand
+   side by side, one per parcel: a sign is never wider than its parcel
+   (8 m at the depth of its anchor, --kn-am px per metre from the stage). */
+.kn-flur .kn-flur__schild {
+  --kn-tafel-b: clamp(5.5rem, var(--kn-am, 99) * 8px - 8px, min(11.5rem, 13.4vw));
+  container-type: inline-size;
+}
+.kn-flur .kn-flur__schild > .kn-tafel__inhalt {
+  grid-template-columns: 40px minmax(0, 1fr); align-items: center;
+  gap: 2px var(--s-8); padding: 8px 10px;
+}
+.kn-flur .kn-flur__schildicon { grid-row: 1 / 3; display: block; width: 40px; height: 40px; }
+.kn-flur .kn-flur__schildname { font: 600 0.875rem/1.15 var(--font-sans); overflow-wrap: break-word; }
+.kn-flur .kn-flur__schild .kn-flur__reife { gap: 6px; font-size: 0.8125rem; white-space: nowrap; }
+.kn-flur .kn-flur__schild .kn-flur__halme { width: 15px; height: 13px; gap: 2px; }
+/* Where a sign gets narrow, the icon and the stalks with their word stay;
+   the card names the project. */
+@container (max-width: 10rem) {
+  .kn-flur .kn-flur__schild > .kn-tafel__inhalt { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px; padding: 6px; }
+  .kn-flur .kn-flur__schildicon { grid-row: auto; }
+  .kn-flur .kn-flur__schildname { display: none; }
+}
+html:not(.kn-fahrt) .kn-flur .kn-flur__schild { display: none; }
+@media (max-width: 839px) {
+  .kn-flur .kn-flur__schild { display: none; }
+}
+/* The sign of the project whose card shows stands up a little, the others
+   step back (abschnitt/flur.js sets data-kn-gezeigt). */
+html.kn-fahrt .kn-flur .kn-flur__schild[data-kn-an][data-kn-gezeigt] { translate: 0 -8px; }
+html.kn-fahrt .kn-flur[data-kn-feld-gezeigt] .kn-flur__schild[data-kn-an]:not([data-kn-gezeigt]) { opacity: 0.72; }
+
+/* ---- One card per project ---------------------------------------------- */
+
+/* The line of its colour on top, between the corners of the head-up. */
+.kn-flur .kn-flur__karte::after {
+  content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 3px; z-index: 3;
+  background: var(--kn-projekt); pointer-events: none;
+}
+.kn-flur .kn-flur__karte > .kn-tafel__inhalt {
+  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-areas: "icon kopf" "text text" "link link";
+  gap: var(--s-12) var(--s-16);
+}
+.kn-flur .kn-flur__icon { grid-area: icon; display: block; width: 64px; height: 64px; }
+.kn-flur .kn-flur__kopf { grid-area: kopf; align-self: center; display: grid; gap: var(--s-4); }
+/* Under the name: what it is and how ripe, on one line where it fits. */
+.kn-flur .kn-flur__unter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-16); }
+.kn-flur .kn-flur__gattung { font: 600 0.875rem/1.3 var(--font-mono); letter-spacing: 0.02em; color: var(--text-muted); }
+.kn-flur .kn-flur__text { grid-area: text; }
+.kn-flur .kn-flur__link { grid-area: link; }
+/* Busclear with its real screen beside the words. */
+.kn-flur .kn-flur__karte--handy > .kn-tafel__inhalt {
+  grid-template-columns: 64px minmax(0, 1fr) 96px;
+  grid-template-areas: "icon kopf handy" "text text handy" "link link handy";
+}
+.kn-flur .kn-flur__handy { grid-area: handy; align-self: start; --w: 96px; }
+.kn-flur .kn-flur__handy img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+@media (max-width: 599px) {
+  .kn-flur .kn-flur__karte--handy > .kn-tafel__inhalt {
+    grid-template-columns: 64px minmax(0, 1fr) 72px;
+    grid-template-areas: "icon kopf kopf" "text text handy" "link link handy";
+  }
+  .kn-flur .kn-flur__handy { --w: 72px; }
+}
+
+/* In the ride at the desk the cards hang from the top of the sky and stay
+   above the signs; a longer one rolls (data-kn-rolle). From 1000 px they
+   take columns 5 to 12 (the head-up on the left is gone by then), so the
+   words need fewer lines. */
+@media (min-width: 840px) {
+  html.kn-fahrt .kn-flur .kn-flur__karte { max-height: min(38svh, var(--kn-tafel-unten) - var(--kn-oben)); }
+  html.kn-fahrt .kn-flur .kn-flur__karte > .kn-tafel__inhalt { padding: clamp(20px, 2.4vw, 32px); }
+}
+@media (min-width: 1000px) {
+  html.kn-fahrt .kn-flur :is(.kn-flur__karte, .kn-flur__aehnlich) {
+    left: calc(var(--kn-fl) + 4 * (var(--kn-sp) + var(--kn-spalte)));
+    width: calc(8 * var(--kn-sp) + 7 * var(--kn-spalte));
+  }
+}
+
+/* ---- The picture ------------------------------------------------------- */
+
+/* The low sun of the drawing belongs to the reading version; in the ride
+   the stage has its own. */
+html.kn-fahrt .kn-flur .kn-flur__sonne { display: none; }
+
+/* ---- Reading version ------------------------------------------------- */
+
+html:not(.kn-fahrt) .kn-flur .kn-tafel--hud { border: 1px solid #2B2D28; }
+html:not(.kn-fahrt) .kn-flur .kn-flur__karten {
+  display: grid; gap: var(--kn-spalte);
+  width: min(100% - 2 * var(--kn-rand), var(--kn-breite));
+}
+html:not(.kn-fahrt) .kn-flur .kn-flur__karten > .kn-tafel { width: auto; }
+@media (min-width: 840px) {
+  html:not(.kn-fahrt) .kn-flur .kn-flur__karten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

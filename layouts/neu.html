@@ -1,0 +1,213 @@
+{{- /*
+  The new landing page at /neu/, a whole document beside the start page
+  (layouts/home.html stays as it is). One ride of a tractor along the dyke,
+  from sunrise into the night: a fixed stage fills the screen (sky, sun and
+  stars in CSS, the drawn land on a transparent canvas above them), and over
+  it the scenes, each a tall see-through section with a sticky box that
+  holds its drawing and its boards (.kn-tafel). The scroll is the throttle.
+
+  This file is the frame only. The table "szenen" in content/neu.md names
+  the scenes in order; each one brings
+    layouts/_partials/neu/<id>.html     the inside of its sticky box
+    assets/css/neu/<id>.css             its rules, after base.css
+    assets/js/neu/abschnitt/<id>.js     optional, its own behaviour
+    assets/js/neu/szene/orte/<id>.js    its place in the 3D world (stage)
+  and whatever is missing is left out, so the page builds at every stage.
+  Every partial gets
+    (dict "seite" <page> "t" <texte.<id>> "g" <texte.gemeinsam> "szene" <row of szenen>
+          "preise" <false, or (dict "daten" data/preise.yaml "posten" <entry by id>)>)
+  /neu-preise/ (content/neu-preise.md, a draft) is the same page with the
+  prices of data/preise.yaml beside the services; /neu/ names none.
+  Scripts are ES modules, published one by one and tied together by an
+  import map ("kn/<path>" and "three"); nothing is bundled.
+
+  Two versions of one document (base.css):
+    html.kn-fahrt          the ride: stage, sticky boxes, boards fade in and out
+    html:not(.kn-fahrt)    the reading version: scenes one below the other,
+                           each its drawing, then its boards as cards
+  The script in the head sets kn-fahrt before the first paint where scripts,
+  import maps, WebGL 2, IntersectionObserver, sticky and light-dark() (the
+  colours of Horizont; Safari before 17.5 lacks it) are there and
+  neither the system nor the switch "Bewegung anhalten" (localStorage
+  kn-ruhe) asks for less motion; main.js takes it away again when needed.
+*/ -}}
+{{- /* The words and the scenes. A second version of the page (the one with
+       prices, content/neu-preise.md) has no texte of its own and reads
+       title, description, szenen and texte from /neu/, so every word is
+       written once. */ -}}
+{{- $quelle := . -}}
+{{- if not .Params.texte }}
+  {{- with site.GetPage "/neu" }}{{ $quelle = . }}{{ else }}{{ errorf "neu: %s has no texte and /neu/ is missing" .File.Path }}{{ end }}
+{{- end -}}
+{{- $p := $quelle.Params -}}
+{{- $g := $p.texte.gemeinsam -}}
+{{- /* Prices only where the page asks for them (front matter "preise: true"):
+       every service of data/preise.yaml by its id, handed to the partials
+       as .preise; without the switch .preise is false and no amount, no
+       euro sign and no price rule reaches the page. */ -}}
+{{- $preise := false -}}
+{{- if .Params.preise }}
+  {{- $d := site.Data.preise }}
+  {{- $posten := dict $d.abo.grundlage.id $d.abo.grundlage }}
+  {{- range slice $d.einzelleistungen.posten $d.pauschalen.posten $d.abo.bausteine $d.betriebe.posten $d.netz.posten }}
+    {{- range . }}{{ $posten = merge $posten (dict .id .) }}{{ end }}
+  {{- end }}
+  {{- $preise = dict "daten" $d "posten" $posten }}
+{{- end -}}
+{{- $hz := site.Data.horizont -}}
+{{- $mail := site.Params.contactMail -}}
+{{- $links := slice -}}
+{{- range slice "impressum" "datenschutz" }}
+  {{- with site.GetPage . }}{{ $links = $links | append (dict "name" .Title "url" .RelPermalink) }}{{ end }}
+{{- end -}}
+
+{{- /* CSS: tokens and components of Horizont, base.css, then one file per
+       scene in page order. One file, in css/, so ../fonts/ resolves. The
+       page uses neither the wide display cut of Mona Sans nor capitals: those
+       lines of Horizont's files are left out here. */ -}}
+{{- $teile := slice -}}
+{{- $tokens := resources.Get "css/horizont/tokens.css" | resources.ExecuteAsTemplate "css/horizont-tokens.css" $hz -}}
+{{- range slice $tokens (resources.Get "css/horizont/components.css") }}
+  {{- $rein := .Content | replaceRE `(?m)^[^\n]*Display Expande[d][^\n]*\n?` "" | replaceRE `text-transform:\s*u[p]percase;?` "" -}}
+  {{- $teile = $teile | append ($rein | resources.FromString (printf "css/neu-%s" (path.Base .Name))) -}}
+{{- end -}}
+{{- with resources.Get "css/neu/base.css" }}{{ $teile = $teile | append . }}{{ end -}}
+{{- range $p.szenen }}
+  {{- with resources.Get (printf "css/neu/%s.css" .id) }}{{ $teile = $teile | append . }}{{ end }}
+{{- end -}}
+{{- if $preise }}{{ with resources.Get "css/neu/preise.css" }}{{ $teile = $teile | append . }}{{ end }}{{ end -}}
+{{- $css := $teile | resources.Concat (cond (not $preise) "css/neu.css" "css/neu-preise.css") | minify | fingerprint -}}
+
+{{- /* Scripts: every module under assets/js/neu/ gets the name
+       "kn/<path without .js>" in the import map, three.js the name "three". */ -}}
+{{- $imports := dict -}}
+{{- with resources.Get "js/vendor/three.module.min.js" }}
+  {{- $imports = merge $imports (dict "three" (. | fingerprint).RelPermalink) }}
+{{- end -}}
+{{- range resources.Match "js/neu/**.js" }}
+  {{- $name := .Name | strings.TrimPrefix "/" | strings.TrimPrefix "js/neu/" | strings.TrimSuffix ".js" }}
+  {{- $imports = merge $imports (dict (printf "kn/%s" $name) (. | fingerprint).RelPermalink) }}
+{{- end -}}
+{{- $module := slice -}}
+{{- range $p.szenen }}
+  {{- if index $imports (printf "kn/abschnitt/%s" .id) }}{{ $module = $module | append .id }}{{ end }}
+{{- end -}}
+{{- /* The stage runs only once it follows the scenes of the ride: package A
+       marks buehne.js with this line. Until then the ride shows the drawings. */ -}}
+{{- $fahrtBuehne := false -}}
+{{- with resources.Get "js/neu/szene/buehne.js" }}{{ $fahrtBuehne = strings.Contains .Content "export const FASSUNG = 'fahrt';" }}{{ end -}}
+{{- $plan := dict "module" $module "szene" (and $fahrtBuehne (isset $imports "kn/szene/buehne") (isset $imports "three")) -}}
+<!doctype html>
+<html lang="de" data-product="regetskcob">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ $quelle.Title }} · {{ site.Title }}</title>
+  <meta name="description" content="{{ $quelle.Description }}">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="{{ $hz.color.neutral.light.bg }}">
+  {{- if fileExists "static/neu/bild/vorschau.png" }}
+  <meta property="og:title" content="{{ $quelle.Title }} · {{ site.Title }}">
+  <meta property="og:description" content="{{ $quelle.Description }}">
+  <meta property="og:image" content="{{ "neu/bild/vorschau.png" | absURL }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {{- end }}
+  {{- $icon := partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) | resources.FromString "neu/favicon.svg" | minify | fingerprint }}
+  <link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
+  {{- /* The two faces of the headlines and the text face, ahead of the CSS. */}}
+  {{- range slice "Literata/Literata-Light.woff2" "Literata/Literata-LightItalic.woff2" "MonaSans/MonaSans-Regular.woff2" }}
+  <link rel="preload" as="font" type="font/woff2" href="{{ printf "fonts/%s" . | relURL }}" crossorigin>
+  {{- end }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- /* Before the first paint: kn-js, and kn-fahrt where the ride can run.
+         Should main.js not come up (kn-bereit) within 4 s after load, the
+         page falls back to the reading version. */}}
+  <script>(function(w,d){var c=d.documentElement.classList,r=false;c.add('kn-js');try{r=w.localStorage.getItem('kn-ruhe')==='1'}catch(e){}try{var n=w.navigator.connection,s=w.HTMLScriptElement;if(!r&&!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!(n&&n.saveData)&&'WebGL2RenderingContext' in w&&'IntersectionObserver' in w&&w.CSS&&CSS.supports('position','sticky')&&CSS.supports('color','light-dark(#000,#fff)')&&s&&s.supports&&s.supports('importmap')){c.add('kn-fahrt');w.addEventListener('load',function(){w.setTimeout(function(){if(!c.contains('kn-bereit'))c.remove('kn-fahrt')},4000)})}}catch(e){}})(window,document);</script>
+  {{- if isset $imports "kn/main" }}
+  {{- /* Written as a whole: the template engine would escape the quotes
+         inside a script type it does not know. jsonify escapes "<". */}}
+  {{ printf "<script type=\"importmap\">%s</script>" (dict "imports" $imports | jsonify) | safeHTML }}
+  {{ printf "<script type=\"application/json\" id=\"kn-plan\">%s</script>" ($plan | jsonify) | safeHTML }}
+  <script type="module" src="{{ index $imports "kn/main" }}"></script>
+  {{- end }}
+</head>
+<body class="hz kn">
+<a class="kn-sprung" href="#inhalt">{{ $g.sprung }}</a>
+
+{{- /* The stage: decoration only. Sky, sun and stars are CSS and follow
+       --kn-tag and --kn-nacht, which scroll.js writes here; the canvas is
+       filled by assets/js/neu/szene/ once three.js has loaded. Hidden in
+       the reading version. */}}
+<div class="kn-buehne" id="kn-buehne" data-kn-zeit aria-hidden="true">
+  <div class="kn-himmel"><i class="kn-himmel__morgen"></i><i class="kn-himmel__mittag"></i><i class="kn-himmel__nachmittag"></i><i class="kn-himmel__abend"></i><i class="kn-himmel__nacht"></i></div>
+  <svg class="kn-sterne" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMin slice" focusable="false">
+    {{- range slice "92 64 1.6" "210 148 1.1" "318 42 1.3" "402 220 1" "476 96 1.8" "590 300 1" "655 58 1.2" "742 176 1.5" "828 34 1" "905 252 1.2" "968 118 1.7" "1046 60 1" "1120 204 1.3" "1188 330 1" "1262 88 1.6" "1338 160 1.1" "1410 46 1.4" "1486 236 1" "1552 120 1.5" "150 286 1" "282 356 1.2" "520 392 1" "706 348 1.3" "872 410 1" "1010 372 1.2" "1228 420 1" "1380 344 1.3" "1520 398 1" "46 196 1.2" "1090 276 1" }}
+    {{- $s := split . " " }}
+    <circle cx="{{ index $s 0 }}" cy="{{ index $s 1 }}" r="{{ index $s 2 }}"/>
+    {{- end }}
+  </svg>
+  <div class="kn-sonne"></div>
+  <canvas class="kn-canvas" id="kn-canvas"></canvas>
+  <div class="kn-mass"></div>
+</div>
+
+<header class="kn-kopf" data-kn-zeit>
+  <a class="kn-kopf__marke" href="#hero"><span class="kn-zeichen" aria-hidden="true">&gt;</span> {{ $g.marke }}</a>
+  <nav class="kn-kopf__nav" aria-label="{{ $g.nav }}">
+    <ul>
+      {{- range $p.szenen }}{{ if .kopf }}
+      <li><a href="#{{ .id }}" data-kn-ziel="{{ .id }}">{{ .kopf }}</a></li>
+      {{- end }}{{ end }}
+    </ul>
+  </nav>
+  <span class="kn-bogen" aria-hidden="true"><i></i></span>
+  {{ partial "neu/anfrage.html" (dict "text" $g.anfrage "klasse" "kn-knopf--klein") }}
+</header>
+
+<main id="inhalt">
+{{- range $i, $sz := $p.szenen }}
+{{- $tpl := printf "neu/%s.html" .id }}
+{{- $da := or (templates.Exists (printf "_partials/%s" $tpl)) (templates.Exists (printf "partials/%s" $tpl)) }}
+{{- $stil := printf "--kn-strecke-d: %vsvh; --kn-strecke-m: %vsvh" (index .strecke 0) (index .strecke 1) }}
+<section class="kn-szene kn-{{ .id }}" id="{{ .id }}" data-kn-szene data-kn-flaeche="{{ .flaeche }}" data-kn-himmel="{{ .himmel }}"
+  data-kn-tag0="{{ index .tag 0 }}" data-kn-tag1="{{ index .tag 1 }}"{{ with .halt }} data-kn-halt="{{ index . 0 }} {{ index . 1 }}"{{ end }}
+  aria-labelledby="kn-{{ .id }}-titel" style="{{ $stil | safeCSS }}">
+<div class="kn-szene__buehne">
+{{- if $da }}
+{{ partial $tpl (dict "seite" $ "t" (index $p.texte .id) "g" $g "szene" $sz "preise" $preise) }}
+{{- else }}
+{{- warnf "neu: layouts/_partials/neu/%s.html is missing, the scene shows a placeholder" .id }}
+<div class="kn-tafel kn-tafel--hud kn-fehlt" data-kn-platz="rechts" data-kn-von="0.04" data-kn-bis="0.96">
+  <div class="kn-tafel__inhalt"><h2 class="kn-titel kn-titel--tafel" id="kn-{{ .id }}-titel"><span class="kn-titel__eins">{{ .wort }}</span></h2></div>
+</div>
+{{- end }}
+</div>
+</section>
+{{- end }}
+</main>
+
+{{- /* The foot. In the ride it is a band under the head line that folds out
+       at the goal (html.kn-am-ziel), hidden by transform only: the contact
+       dialog for every request button of the page stands in it, once. */}}
+<footer class="kn-fuss" data-kn-flaeche="dunkel">
+  <div class="kn-rahmen kn-fuss__reihe">
+    <p class="kn-fuss__absender"><span class="kn-zeichen" aria-hidden="true">&gt;</span> {{ site.Title }} · {{ $g.fuss_absender }}</p>
+    <ul class="kn-fuss__links">
+      <li><a href="mailto:{{ $mail }}">{{ $mail }}</a></li>
+      <li><a href="{{ "heimnetz/" | relURL }}">{{ $g.fuss_heimnetz }}</a></li>
+      {{- range $links }}
+      <li><a href="{{ .url }}">{{ .name }}</a></li>
+      {{- end }}
+      <li class="kn-fuss__ruhe"><button type="button" class="kn-schalter" data-kn-ruhe aria-pressed="false">{{ $g.schalter }}</button></li>
+    </ul>
+    <div class="kn-fuss__dialog">
+      {{- /* The words of the start page's form, but its answer in the first
+             person: on this page Daniel speaks as "ich". */}}
+      {{ partial "kontakt-dialog.html" (dict "form" (merge site.Home.Params.form (dict "ok" $g.form_ok)) "button" $g.anfrage "page" .RelPermalink) }}
+    </div>
+  </div>
+</footer>
+</body>
+</html>

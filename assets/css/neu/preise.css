@@ -1,0 +1,46 @@
+/* The prices of /neu-preise/ (layouts/_partials/neu/preis.html), loaded
+   only when the page has "preise: true"; /neu/ never gets these rules.
+   Quiet and small: Mona Sans, tabular figures, the amount in the text
+   colour, the word before it and the unit muted. */
+
+.kn-preis {
+  font: 500 var(--kn-t-klein)/1.4 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.kn-preis__betrag { color: var(--text); }
+.kn-preis__leise,
+.kn-preis__text { color: var(--text-muted); font-weight: 400; }
+.kn-preis__laufend { color: var(--text-muted); font-weight: 400; }
+.kn-preis__laufend .kn-preis__betrag { font-weight: 500; }
+
+/* Beside a service: its own line under the name. */
+.kn-leistungen dt .kn-preis { display: block; margin-top: var(--s-2); white-space: normal; }
+
+/* The fees and flat rates under the list at home, a line each. */
+.kn-preiszeilen { display: grid; margin-top: var(--s-16); }
+.kn-preiszeilen > li {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s-16);
+  padding-block: var(--s-8);
+  border-top: 1px solid var(--line);
+  font-size: var(--kn-t-klein);
+}
+.kn-preiszeilen > li:last-child { border-bottom: 1px solid var(--line); }
+.kn-preiszeilen__name { color: var(--text-muted); }
+.kn-preiszeilen > li > .kn-preis { margin-left: auto; }
+
+/* The line on final prices, in place of the price note. */
+.kn-preishinweis { margin-top: var(--s-12); }
+
+/* The Abo: the amount at the right end of the base, of each block and of
+   each example; the running sum under the summary. */
+.kn-abo .kn-abo__kopf .kn-abo__preis { margin-left: var(--s-8); }
+.kn-abo .kn-abo__name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s-12); }
+.kn-abo .kn-abo__vorschlaege .kn-abo__preis { margin-left: var(--s-4); }
+.kn-abo .kn-abo__vorschlaege .kn-abo__preis .kn-preis__leise { display: none; }
+.kn-abo .kn-abo__summe {
+  margin-top: calc(-1 * var(--s-8));
+  font: 500 1.0625rem/1.5 var(--font-sans);
+}
+.kn-abo .kn-abo__summe .kn-preis { font-size: inherit; }

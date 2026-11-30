@@ -1,0 +1,34 @@
+/* Scene "werkstatt" of /neu/ (layouts/_partials/neu/werkstatt.html): the
+   first head-up in the sky, three cards on the right and a small status
+   line on the left while the paint turns willow green. Every selector
+   starts with .kn-werkstatt; the shared blocks live in base.css. The resting
+   state is the finished one (housing printed, paint done); movement only
+   under html.kn-fahrt. */
+
+/* The drawings on the cards: light willow green lines on the dark ground. */
+.kn-werkstatt__bild { display: block; width: min(100%, 15rem); height: auto; margin-bottom: var(--s-4); }
+.kn-werkstatt .kn-tafel--hud .kn-gross { color: #E7E7E0; }
+
+/* The status line of the paint: small, left, a bar running from the back
+   of the tractor to its front. Only in the ride and from 840 px; it says
+   nothing the picture does not show, so the reading version leaves it out. */
+.kn-werkstatt__lack { display: none; }
+.kn-werkstatt__status { font: 600 0.875rem/1.3 var(--font-mono); letter-spacing: 0.02em; color: #E7E7E0; }
+.kn-werkstatt__lauf { display: block; height: 6px; background: #2B2D28; border-radius: 3px; overflow: hidden; }
+.kn-werkstatt__lauf b { display: block; height: 100%; background: #9DB98C; border-radius: 3px; transform-origin: left center; }
+@media (min-width: 840px) {
+  html.kn-fahrt .kn-tafel.kn-werkstatt__lack[data-kn-platz] { display: block; width: min(18rem, 100% - 2 * var(--kn-rand)); }
+  html.kn-fahrt .kn-werkstatt__lack > .kn-tafel__inhalt { padding: var(--s-16) var(--s-24) var(--s-24); gap: var(--s-12); }
+  html.kn-fahrt .kn-werkstatt__lauf b { scale: clamp(0, var(--kn-tp, 1) * 1.1, 1) 1; }
+}
+
+/* The housing grows layer by layer, the nozzle rising with it, while the
+   card is on (--kn-tp 0.04 to 0.5). */
+html.kn-fahrt .kn-werkstatt__lage { opacity: clamp(0, (var(--kn-tp, 1) - 0.04 - var(--n) * 0.055) * 30, 1); }
+html.kn-fahrt .kn-werkstatt__duese { translate: 0 calc((1 - clamp(0, (var(--kn-tp, 1) - 0.04) / 0.44, 1)) * 42px); }
+
+/* On a low screen the drawings shrink a little, so the words of a card
+   show before it starts to roll. */
+@media (max-height: 800px) {
+  html.kn-fahrt .kn-werkstatt__bild { width: min(100%, 11rem); }
+}

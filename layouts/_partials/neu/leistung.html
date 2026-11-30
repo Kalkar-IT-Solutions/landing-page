@@ -1,0 +1,28 @@
+{{- /*
+  One service of a list "leistungen" (texte.<id>.leistungen in
+  content/neu.md): name and text, and in the version with prices the price
+  under the name. "preis" of the entry names the ids in data/preise.yaml,
+  separated by spaces; several make "ab" and the lowest amount ("Neues
+  Gerät": handy-neu computer-neu). Without .preise or without "preis" the
+  line is name and text only.
+
+    (dict "l" <entry> "preise" <.preise of the scene>)
+*/ -}}
+{{- $l := .l -}}
+{{- $pr := false -}}
+{{- $lauf := false -}}
+{{- with and .preise $l.preis }}
+  {{- $alle := slice }}
+  {{- range split . " " }}
+    {{- with index $.preise.posten . }}{{ $alle = $alle | append . }}{{ else }}{{ warnf "neu/leistung.html: %q has no price in data/preise.yaml" . }}{{ end }}
+  {{- end }}
+  {{- if eq (len $alle) 1 }}
+    {{- $pr = (index $alle 0).preis }}
+    {{- $lauf = (index $alle 0).laufend }}
+  {{- else if gt (len $alle) 1 }}
+    {{- $min := false }}
+    {{- range $alle }}{{ with .preis.betrag }}{{ if or (not $min) (lt . $min) }}{{ $min = . }}{{ end }}{{ end }}{{ end }}
+    {{- with $min }}{{ $pr = dict "zusatz" "ab" "betrag" . "einheit" (index $alle 0).preis.einheit }}{{ end }}
+  {{- end }}
+{{- end -}}
+<div><dt>{{ $l.name }}{{ with $pr }} {{ partial "neu/preis.html" (dict "preis" . "laufend" $lauf) }}{{ end }}</dt><dd>{{ $l.text }}</dd></div>

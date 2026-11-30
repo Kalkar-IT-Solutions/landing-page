@@ -1,0 +1,81 @@
+{{- /*
+  The tractor of the ride as a flat drawing, seen from the side, driving to
+  the right: for the pictures that stand in the windows of /neu/ where the
+  3D scene does not run (.kn-bild). Six stages, from the old-timer of the
+  start to the tractor of today; the scene builds the same parts
+  (assets/js/neu/szene/).
+
+    partial "neu/traktor.html" (dict "stufe" 0 "x" 820 "y" 806 "h" 170)
+
+  stufe  0 old-timer: open seat, upright exhaust, narrow wheels, orange rims
+         1 with mudguard, headlight and roll bar
+         2 with a cab
+         3 with wide tyres
+         4 with side exhaust, work lights, beacon and GPS aerial
+         5 painted willow green, golden rims, front weight, light bar, the sign
+  x, y   where the rear wheel touches the ground, in units of the picture
+  h      height of the stage-5 tractor in units of the picture (default
+         170); earlier stages are lower by themselves
+  Emits one <g>; put it inside the <svg> of a .kn-bild.
+*/ -}}
+{{- $st := .stufe | default 0 | int -}}
+{{- $s := div (.h | default 170 | float) 176.0 -}}
+{{- $gross := ge $st 3 -}}
+{{- $lack := cond (ge $st 5) "var(--kn-b-laub)" "var(--kn-b-metall-2)" -}}
+{{- $lack2 := cond (ge $st 5) "var(--kn-b-laub-2)" "var(--kn-b-tinte)" -}}
+{{- $felge := cond (ge $st 5) "var(--kn-kern)" "var(--kn-sonne)" -}}
+{{- $hr := cond $gross 46 38 -}}
+{{- $vr := cond $gross 28 20 -}}
+{{- $hoch := cond $gross -8 0 -}}
+{{- $kr := cond $gross 52 44 -}}
+<g class="kn-traktor kn-traktor--{{ $st }}" transform="translate({{ .x | default 0 }} {{ .y | default 0 }}) scale({{ printf "%.4f" $s }})">
+  <g transform="translate(0 {{ $hoch }})">
+    {{- if lt $st 4 }}
+    <rect x="132" y="-124" width="6" height="42" fill="var(--kn-b-tinte)"/>
+    <rect x="129" y="-128" width="12" height="5" fill="var(--kn-b-tinte)"/>
+    {{- end }}
+    {{- if ge $st 2 }}
+    <path d="M20 -80V-146H70L88 -104V-80Z" fill="var(--kn-b-glas)" stroke="var(--kn-b-tinte)" stroke-width="5" stroke-linejoin="miter"/>
+    <rect x="14" y="-154" width="64" height="9" fill="{{ $lack }}"/>
+    {{- else }}
+    <rect x="26" y="-104" width="6" height="26" fill="var(--kn-b-tinte)"/>
+    <rect x="28" y="-84" width="26" height="6" fill="var(--kn-b-tinte)"/>
+    {{- end }}
+    {{- if eq $st 1 }}
+    <path d="M22 -78V-138H42" fill="none" stroke="var(--kn-b-tinte)" stroke-width="5"/>
+    {{- end }}
+    {{- if ge $st 4 }}
+    <rect x="88" y="-150" width="5" height="60" fill="var(--kn-b-tinte)"/>
+    <rect x="42" y="-164" width="4" height="10" fill="var(--kn-b-tinte)"/>
+    <ellipse cx="44" cy="-166" rx="10" ry="4" fill="var(--kn-b-retro-hell)"/>
+    <rect x="20" y="-163" width="9" height="9" fill="var(--kn-sonne)"/>
+    <rect x="68" y="-150" width="8" height="5" fill="var(--kn-b-licht)"/>
+    {{- end }}
+    <path d="M74 -84L62 -106" fill="none" stroke="var(--kn-b-tinte)" stroke-width="4"/>
+    <rect x="52" y="-109" width="20" height="5" fill="var(--kn-b-tinte)" transform="rotate(-28 62 -106)"/>
+    <rect x="30" y="-54" width="132" height="12" fill="var(--kn-b-tinte)"/>
+    <rect x="84" y="-50" width="66" height="18" fill="var(--kn-b-tinte)"/>
+    <rect x="78" y="-86" width="82" height="36" rx="4" fill="{{ $lack }}"/>
+    <rect x="152" y="-86" width="8" height="36" fill="{{ $lack2 }}"/>
+    {{- if ge $st 1 }}
+    <circle cx="162" cy="-76" r="5" fill="var(--kn-b-licht)"/>
+    <path d="M{{ sub 40 $kr }} -40A{{ $kr }} {{ $kr }} 0 0 1 {{ add 40 $kr }} -40" fill="none" stroke="{{ $lack }}" stroke-width="8"/>
+    {{- end }}
+    {{- if ge $st 5 }}
+    <rect x="166" y="-62" width="11" height="22" fill="var(--kn-b-tinte)"/>
+    <rect x="150" y="-90" width="12" height="4" fill="var(--kn-b-retro-hell)"/>
+    <path d="M104 -79L117 -68L104 -57" fill="none" stroke="var(--kn-papier)" stroke-width="5" stroke-linecap="square"/>
+    {{- end }}
+  </g>
+  <circle cx="40" cy="{{ sub 0 $hr }}" r="{{ $hr }}" fill="var(--kn-b-tinte)"/>
+  <circle cx="40" cy="{{ sub 0 $hr }}" r="{{ cond $gross 26 24 }}" fill="{{ $felge }}"/>
+  <circle cx="40" cy="{{ sub 0 $hr }}" r="7" fill="var(--kn-b-tinte)"/>
+  <circle cx="{{ cond $gross 152 150 }}" cy="{{ sub 0 $vr }}" r="{{ $vr }}" fill="var(--kn-b-tinte)"/>
+  <circle cx="{{ cond $gross 152 150 }}" cy="{{ sub 0 $vr }}" r="{{ cond $gross 14 11 }}" fill="{{ $felge }}"/>
+  <circle cx="{{ cond $gross 152 150 }}" cy="{{ sub 0 $vr }}" r="4" fill="var(--kn-b-tinte)"/>
+  {{- if lt $st 4 }}
+  <g class="kn-traktor__qualm" fill="var(--kn-b-fern)" transform="translate(0 {{ $hoch }})">
+    <circle cx="131" cy="-140" r="6"/><circle cx="122" cy="-154" r="8"/><circle cx="108" cy="-170" r="10"/>
+  </g>
+  {{- end }}
+</g>
