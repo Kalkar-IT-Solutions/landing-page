@@ -12,7 +12,7 @@
 //     is that example, and pressing it again takes the choice back
 //   - kn:abo { bausteine } at every change and once at the start, for the
 //     windows of the 3D house (stage)
-//   - only in the version with prices (/neu-preise/): the running sum in
+//   - only in the version with prices (preise: true): the running sum in
 //     #kn-abo-summe, the base (data-kn-grund-betrag) plus data-kn-betrag of
 //     every chosen box, as "12 €" in its .kn-preis__betrag. Without that
 //     element (/neu/) nothing is counted.

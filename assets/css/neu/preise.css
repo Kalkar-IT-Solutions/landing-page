@@ -1,4 +1,4 @@
-/* The prices of /neu-preise/ (layouts/_partials/neu/preis.html), loaded
+/* The prices of the page (layouts/_partials/neu/preis.html), loaded
    only when the page has "preise: true"; /neu/ never gets these rules.
    Quiet and small: Mona Sans, tabular figures, the amount in the text
    colour, the word before it and the unit muted. */

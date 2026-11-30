@@ -16,8 +16,8 @@
   Every partial gets
     (dict "seite" <page> "t" <texte.<id>> "g" <texte.gemeinsam> "szene" <row of szenen>
           "preise" <false, or (dict "daten" data/preise.yaml "posten" <entry by id>)>)
-  /neu-preise/ (content/neu-preise.md, a draft) is the same page with the
-  prices of data/preise.yaml beside the services; /neu/ names none.
+  With "preise: true" in the front matter (content/neu.md) the page shows
+  the prices of data/preise.yaml beside the services; without it none.
   Scripts are ES modules, published one by one and tied together by an
   import map ("kn/<path>" and "three"); nothing is bundled.
 
@@ -31,8 +31,8 @@
   neither the system nor the switch "Bewegung anhalten" (localStorage
   kn-ruhe) asks for less motion; main.js takes it away again when needed.
 */ -}}
-{{- /* The words and the scenes. A second version of the page (the one with
-       prices, content/neu-preise.md) has no texte of its own and reads
+{{- /* The words and the scenes. A second version of the page (another
+       content file with layout neu) without texte of its own and reads
        title, description, szenen and texte from /neu/, so every word is
        written once. */ -}}
 {{- $quelle := . -}}

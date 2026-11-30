@@ -10,6 +10,8 @@ url: /neu/
 # sets robots to noindex.
 sitemap:
   disable: true
+# Prices of data/preise.yaml beside the services (released 30.11.2026).
+preise: true
 
 # The ride in page order; layouts/neu.html builds the frame of each scene
 # from this table and takes its inside from layouts/_partials/neu/<id>.html.
@@ -44,8 +46,8 @@ szenen:
 # line and the foot take theirs from there too). Links in running text are
 # Markdown with a path from the root (RenderString); "ziel" of a button has
 # no leading slash and goes through relURL, unless it starts with "#".
-# "preis" of a service names its ids in data/preise.yaml; only the version
-# with prices (content/neu-preise.md, same texts) shows them, /neu/ none.
+# "preis" of a service names its ids in data/preise.yaml; they show
+# while "preise: true" is set above.
 texte:
   gemeinsam:
     kennen_kopf: Das kennen Sie
@@ -119,7 +121,7 @@ texte:
       ein), Dias und Videos digitalisieren auf Anfrage und, in Planung, ein
       Kurs „Sicher im Internet“.
     preisnotiz: Preise folgen. Fragen Sie gern an.
-    # Only /neu-preise/: the prices under the list, by their ids in
+    # Only with prices: the prices under the list, by their ids in
     # data/preise.yaml (as "preis" of a service above).
     preis_weitere: glasfaser vorsorge digitalisieren kurs-internet anfahrt mindestauftrag
     hinweis: "Wer regelmäßig Hilfe braucht, nimmt das [Haus-IT-Abo](#abo)."
@@ -154,7 +156,7 @@ texte:
     auswahl_anfang: "Ihr Abo: Grundlage"
     auswahl_leer: "Ihr Abo: Grundlage. Wählen Sie Bausteine dazu."
     preisnotiz: Preise folgen. Fragen Sie gern an.
-    # Only /neu-preise/: the word before the monthly sum of the choice.
+    # Only with prices: the word before the monthly sum of the choice.
     summe: Zusammen
     knopf: { text: Dieses Abo anfragen, nachricht: "Ich interessiere mich für das Haus-IT-Abo mit: Grundlage." }
     nachricht_anfang: "Ich interessiere mich für das Haus-IT-Abo mit: "
