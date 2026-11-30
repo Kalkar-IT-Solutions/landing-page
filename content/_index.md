@@ -78,7 +78,6 @@ texte:
     zeile: "IT-Hilfe aus Kalkar: für Zuhause, für Betrieb und Hof, für den Verein."
     knopf: { text: Anfrage schreiben }
     zweitknopf: { text: Leistungen ansehen, ziel: "#einstiege" }
-    leise: Sie schreiben mir direkt. Es antwortet kein Automat.
     hinweis: Scrollen Sie, und der Traktor fährt los.
     vorlesen: >-
       Die Seite erzählt eine Fahrt mit dem Traktor auf dem Deich am Niederrhein,

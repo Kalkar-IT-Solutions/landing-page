@@ -49,7 +49,7 @@
       <a class="kn-knopf kn-knopf--zweit" href="{{ $ziel }}">{{ .text }}</a>
       {{- end }}
     </div>
-    <p class="kn-leise">{{ $t.leise }}</p>
+    {{- with $t.leise }}<p class="kn-leise">{{ . }}</p>{{ end }}
     <div class="kn-hero__fuss">
       <p class="kn-hero__hinweis"><span class="kn-hero__pfeil" aria-hidden="true"></span>{{ $t.hinweis }}</p>
       <button type="button" class="kn-schalter kn-hero__schalter" data-kn-ruhe data-kn-wieder="{{ $g.schalter_wieder }}">{{ $g.schalter }}</button>
