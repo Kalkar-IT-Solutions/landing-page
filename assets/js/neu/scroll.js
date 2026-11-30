@@ -20,8 +20,8 @@
 // kn-am-ziel (the last scene at p 0.9 or more, ride only).
 //
 // Rolling: a board with data-kn-rolle whose content is taller than the
-// board lengthens its scene by exactly that overhang. When p reaches the
-// middle of the board's time, p stands still while the scroll moves the
+// board lengthens its scene by exactly that overhang. When p reaches a
+// tenth of the board's time, p stands still while the scroll moves the
 // content up 1 to 1; then p runs on. So the times of all boards stay as
 // planned, and reading feels like plain scrolling.
 //
@@ -93,9 +93,12 @@ function nimmWeg(el, name, merker) {
 function zeit(t) {
   return zustand.breit ? [t.von, t.bis] : [t.vonM, t.bisM];
 }
+// Where a rolling board starts to roll: a tenth into its time, so it is
+// in and settled, but the reader need not scroll on through still air
+// before its content moves (half its time was too long).
 function mitte(t) {
   const [von, bis] = zeit(t);
-  return (von + bis) / 2;
+  return von + (bis - von) * 0.1;
 }
 
 function sammle() {
