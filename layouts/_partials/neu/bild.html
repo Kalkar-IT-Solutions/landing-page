@@ -14,7 +14,9 @@
                                         kirchturm, deich) or "rathaus" (the town hall
                                         of kompakt/town-hall.html); x is the middle,
                                         h the height in units of the picture, farbe
-                                        optional (default the haze grey --kn-b-fern)
+                                        optional (default the haze grey --kn-b-fern;
+                                        "icon" draws the town hall in the colours
+                                        of the app icon of Kalkar Kompakt)
       "mitte" $svg                      optional SVG markup (template.HTML) between
                                         the land and the dyke: the station, foot y 690
       "vorn"  $svg                      optional SVG markup on the way, before the
@@ -30,13 +32,22 @@
   slides the picture so the tractor stands at a third, as on the stage.
 */ -}}
 {{- $fern := .fern | default slice -}}
+{{- /* The town hall in its colours, cut from the app icon of Kalkar Kompakt
+       (Horizont): brick, slate roof, tower with clock and the red shield.
+       Used where a far shape asks for farbe "icon". */ -}}
+{{- $icon := partial "horizont/app-icon.html" (dict "product" "kalkar-kompakt" "size" 64) | string -}}
+{{- $rathausIcon := index (findRE `<g transform="translate\(50 66\.7\) scale\(\.88\)[\s\S]*?</g>\s*</g>` $icon 1) 0 | default "" -}}
 <figure class="kn-bild" aria-hidden="true" style="--kn-bild-tx: {{ .tx | default 420 }}">
   <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" focusable="false">
     {{- range $fern }}
     {{- $h := .h | default 120 | float }}
     {{- if eq .name "rathaus" }}
     {{- $w := mul $h (div 64.0 66.7) }}
+    {{- if and (eq .farbe "icon") $rathausIcon }}
+    <svg x="{{ sub .x (div $w 2) }}" y="{{ sub 558 $h }}" width="{{ $w }}" height="{{ $h }}" viewBox="18 0 64 66.7" overflow="visible" stroke="#3A3B35" stroke-linejoin="round">{{ $rathausIcon | safeHTML }}</svg>
+    {{- else }}
     <svg x="{{ sub .x (div $w 2) }}" y="{{ sub 558 $h }}" width="{{ $w }}" height="{{ $h }}" style="fill:{{ .farbe | default "var(--kn-b-fern)" | safeCSS }}">{{ partial "kompakt/town-hall.html" . }}</svg>
+    {{- end }}
     {{- else }}
     {{- $w := mul $h (div 120.0 130.0) }}
     <g transform="translate({{ sub .x (div $w 2) }} {{ sub 558 $h }})">{{ partial "horizont/silhouette.html" (dict "name" .name "height" $h "color" (.farbe | default "var(--kn-b-fern)")) }}</g>
