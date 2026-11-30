@@ -865,3 +865,24 @@ html.kn-fahrt .kn-tafel--handy:is(.kn-anker, .kn-anker--immer) {
   html.kn-fahrt :is(.kn-tafel--plakat, .kn-tafel--schild).kn-anker:not([data-kn-an]) { translate: 4rem 0; }
   html.kn-fahrt .kn-tafel--schild.kn-anker::after { display: none; }
 }
+
+/* ---- The short version (content/neu-kurz.md, html.kn-kurz) ------------ */
+/* Only the first screen of the ride, standing still: the drawing of the
+   start, its title and the request, nothing to scroll. No script runs, so
+   the boards from p 0 show (see "Boards in the ride") and the sky of the
+   stage stands at morning. */
+html.kn-kurz, html.kn-kurz body.kn { height: 100%; overflow: hidden; }
+html.kn-kurz .kn-szene { height: 100svh; }
+html.kn-kurz :is(.kn-kopf__nav, .kn-bogen, .kn-hero__fuss, .kn-knopf--zweit) { display: none; }
+html.kn-kurz .kn-fuss {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 3;
+  padding-block: var(--s-8) calc(var(--s-8) + env(safe-area-inset-bottom));
+  background: transparent; color-scheme: light; color: var(--kn-tinte);
+}
+html.kn-kurz .kn-fuss__absender, html.kn-kurz .kn-fuss__ruhe { display: none; }
+html.kn-kurz .kn-fuss a { color: var(--kn-tinte); }
+/* The foot keeps only the legal links and the address, in one small line;
+   the request button of the page is in the head and on the title. */
+html.kn-kurz .kn-fuss__dialog .kit-hero-actions > a, html.kn-kurz .kn-fuss__links > li:nth-child(2) { display: none; }
+html.kn-kurz .kn-fuss__links { gap: var(--s-4) var(--s-16); font-size: 0.8125rem; }
+html.kn-kurz .kn-tafel.kn-hero__titel { max-height: none; }
