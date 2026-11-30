@@ -129,6 +129,9 @@ function sammle() {
         r: 0,       // overhang in px
         ziel: 0,    // more roll at the goal, where the foot makes it lower
         an: false,
+        // A poster or sign on posts stays up past its time while its
+        // anchor is in the picture, so no bare posts are left behind.
+        bleibt: t.classList.contains('kn-anker') && (t.classList.contains('kn-tafel--plakat') || t.classList.contains('kn-tafel--schild')),
       };
       t._knTafel = rec;
       sz.tafeln.push(rec);
@@ -332,7 +335,9 @@ function takt(jetzt) {
       // is half open, so two boards that follow each other (one ends where
       // the next begins) never show at once; a time that ends at 1 keeps
       // its end.
-      schalte(t, fahrt && sz === aktiv && p >= von && (p < bis || (bis >= 1 && p <= bis)));
+      const imZeit = fahrt && sz === aktiv && p >= von && (p < bis || (bis >= 1 && p <= bis));
+      const nachher = sz === aktiv ? p >= bis : sz.index < aktiv.index;
+      schalte(t, imZeit || (fahrt && t.bleibt && t.an && nachher && t.el.hasAttribute('data-kn-sicht')));
     }
   }
   // Boards further away are off.

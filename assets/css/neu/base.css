@@ -230,10 +230,12 @@ html.kn-nachtmodus .kn-kopf { color-scheme: dark; }
 .kn-kopf__nav a:hover, .kn-kopf__nav a[aria-current="true"] { border-bottom-color: var(--kn-weide); }
 @media (min-width: 1000px) { .kn-kopf__nav { display: block; } }
 /* The day as a small arc: the sun runs over it and goes down. */
-.kn-bogen { position: relative; flex: none; width: 44px; height: 24px; overflow: hidden; }
-.kn-bogen::before { content: ""; position: absolute; left: 2px; top: 2px; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 50%; }
+/* The box leaves room for the whole sun at both ends of the line; the
+   lower half of the circle is cut at the line, not the sun. */
+.kn-bogen { position: relative; flex: none; width: 52px; height: 30px; clip-path: inset(0 0 0 0); }
+.kn-bogen::before { content: ""; position: absolute; left: 6px; top: 6px; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 50%; clip-path: inset(0 0 50% 0); }
 .kn-bogen i {
-  position: absolute; left: 18px; top: 18px; width: 8px; height: 8px; border-radius: 50%;
+  position: absolute; left: 22px; top: 22px; width: 8px; height: 8px; border-radius: 50%;
   background: var(--kn-sonne);
   transform: rotate(calc(clamp(0, var(--kn-tag) / 0.9, 1) * 180deg)) translateX(-20px);
   opacity: calc(1 - var(--kn-nacht) * 0.6);
@@ -810,4 +812,26 @@ html.kn-bereit:not(.kn-fahrt):not(.kn-ruhe) [data-kn-da].kn-da { opacity: 1; tra
 .kit-dialog .kit-form-actions { display: flex; justify-content: flex-end; }
 @media (max-width: 640px) {
   .kit-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: var(--s-16) var(--s-16) calc(var(--s-16) + env(safe-area-inset-bottom)); border: 0; border-radius: 0; }
+}
+
+/* The phone gate: the board is the screen of the phone. It stands inside
+   the screen rectangle (--kn-ax/ay/aw/ah from the stage), reaches down past
+   the sky to the screen's lower edge and rolls inside; it never stands over
+   the frame. From 840 px on; on a phone the phone is too small to read
+   in, there the board keeps standing in the sky. Overrides the anchor
+   rules above (same weight, later). */
+@media (min-width: 840px) {
+html.kn-fahrt .kn-tafel--handy:is(.kn-anker, .kn-anker--immer) {
+  --kn-h-w: min(100% - 2 * var(--kn-rand), max(18rem, var(--kn-aw, var(--kn-aw-fest, 22rem))));
+  --kn-h-oben: max(var(--kn-oben), var(--kn-ay, var(--kn-ay-fest, 14svh)));
+  width: var(--kn-h-w);
+  left: clamp(var(--kn-rand), var(--kn-ax, var(--kn-ax-fest, 54%)) + (var(--kn-aw, var(--kn-aw-fest, 22rem)) - var(--kn-h-w)) / 2, 100% - var(--kn-rand) - var(--kn-h-w));
+  top: var(--kn-h-oben);
+  height: calc(min(var(--kn-ay, var(--kn-ay-fest, 14svh)) + var(--kn-ah, var(--kn-ah-fest, 60svh)), 100svh - 12px) - var(--kn-h-oben));
+  min-height: 0;
+  max-height: none;
+  transform: none;
+  border-color: transparent;
+  border-radius: 16px;
+}
 }
