@@ -46,13 +46,12 @@ function pv(s, x, y, z, b, t, neig, farbe = F.tinte, glut = 0) {
 
 // ---- Start and crossing ----
 
-// The two posts of the poster at the start; its board is HTML and stands
-// on their heads (PLAN.pfosten above the crown, anchor hero-plakat).
+// The poster at the start: its board is HTML (anchor hero-plakat, the head
+// of its posts PLAN.pfosten above the crown) and brings its two posts
+// along as HTML too (.kn-plakat__beine, base.css), so they come and go
+// with it and never stand bare. Here only its foot in the grass.
 export function bauePlakat(welt, x) {
-  const s = welt.statisch;
-  const z = -2.4;
-  for (const dx of [-1.5, 1.5]) s.quader(x + dx, KRONE, z, 0.14, PLAN.pfosten, 0.14, F.holzDunkel);
-  s.quader(x, KRONE, z, 3.6, 0.08, 0.5, F.deich);
+  welt.statisch.quader(x, KRONE, -2.4, 3.6, 0.08, 0.5, F.deich);
 }
 
 // The signpost with three arms, all pointing ahead (the stations lie ahead).
