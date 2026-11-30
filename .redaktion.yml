@@ -182,6 +182,15 @@ singletons:
               - { name: nav, label: Name der Navigation, type: string, hint: Hört nur, wer sich die Seite vorlesen lässt. }
               - { name: anfrage, label: Knopf zum Kontaktformular, type: string }
               - { name: schalter, label: Schalter für weniger Bewegung, type: string }
+              - { name: schalter_wieder, label: "Derselbe Schalter, wenn die Bewegung aus ist", type: string, hint: Etwa „Fahrt starten“. }
+              - name: ziel
+                label: Ende der Fahrt (Fußzeile)
+                type: object
+                fields:
+                  - { name: text, label: Satz, type: string }
+                  - { name: hinweis, label: Hinweis darunter, type: string }
+                  - { name: lesen, label: Knopf „Weiter zur Seite“, type: string }
+                  - { name: direkt, label: Knopf „Nächstes Mal direkt“, type: string }
               - { name: fuss_absender, label: Absender in der Fußzeile, type: string }
               - { name: fuss_heimnetz, label: Link zur Heimnetz-Anleitung, type: string }
               - { name: form_ok, label: Meldung nach dem Senden, type: string }

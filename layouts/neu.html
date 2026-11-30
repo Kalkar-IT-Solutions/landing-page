@@ -40,6 +40,11 @@
   {{- with site.GetPage "/neu" }}{{ $quelle = . }}{{ else }}{{ errorf "neu: %s has no texte and /neu/ is missing" .File.Path }}{{ end }}
 {{- end -}}
 {{- $p := $quelle.Params -}}
+{{- /* "kurz: true" (content/neu-kurz.md): only the first screen of the ride,
+       standing still, without scripts, scrolling or ride; the drawing of the
+       start, its title and the request, the legal links at the foot. */ -}}
+{{- $kurz := .Params.kurz -}}
+{{- $szenen := cond $kurz (first 1 $p.szenen) $p.szenen -}}
 {{- $g := $p.texte.gemeinsam -}}
 {{- /* Prices only where the page asks for them (front matter "preise: true"):
        every service of data/preise.yaml by its id, handed to the partials
@@ -72,11 +77,11 @@
   {{- $teile = $teile | append ($rein | resources.FromString (printf "css/neu-%s" (path.Base .Name))) -}}
 {{- end -}}
 {{- with resources.Get "css/neu/base.css" }}{{ $teile = $teile | append . }}{{ end -}}
-{{- range $p.szenen }}
+{{- range $szenen }}
   {{- with resources.Get (printf "css/neu/%s.css" .id) }}{{ $teile = $teile | append . }}{{ end }}
 {{- end -}}
 {{- if $preise }}{{ with resources.Get "css/neu/preise.css" }}{{ $teile = $teile | append . }}{{ end }}{{ end -}}
-{{- $css := $teile | resources.Concat (cond (not $preise) "css/neu.css" "css/neu-preise.css") | minify | fingerprint -}}
+{{- $css := $teile | resources.Concat (cond $kurz "css/neu-kurz.css" (cond (not $preise) "css/neu.css" "css/neu-preise.css")) | minify | fingerprint -}}
 
 {{- /* Scripts: every module under assets/js/neu/ gets the name
        "kn/<path without .js>" in the import map, three.js the name "three". */ -}}
@@ -89,7 +94,7 @@
   {{- $imports = merge $imports (dict (printf "kn/%s" $name) (. | fingerprint).RelPermalink) }}
 {{- end -}}
 {{- $module := slice -}}
-{{- range $p.szenen }}
+{{- range $szenen }}
   {{- if index $imports (printf "kn/abschnitt/%s" .id) }}{{ $module = $module | append .id }}{{ end }}
 {{- end -}}
 {{- /* The stage runs only once it follows the scenes of the ride: package A
@@ -98,7 +103,7 @@
 {{- with resources.Get "js/neu/szene/buehne.js" }}{{ $fahrtBuehne = strings.Contains .Content "export const FASSUNG = 'fahrt';" }}{{ end -}}
 {{- $plan := dict "module" $module "szene" (and $fahrtBuehne (isset $imports "kn/szene/buehne") (isset $imports "three")) -}}
 <!doctype html>
-<html lang="de" data-product="regetskcob">
+<html lang="de" data-product="regetskcob"{{ if $kurz }} class="kn-js kn-fahrt kn-kurz"{{ end }}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -123,16 +128,20 @@
   <link rel="preload" as="font" type="font/woff2" href="{{ printf "fonts/%s" . | relURL }}" crossorigin>
   {{- end }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-  {{- /* Before the first paint: kn-js, and kn-fahrt where the ride can run.
+  {{- /* Before the first paint: on to the start page if the visitor asked for
+       that at the end of an earlier ride (kn-fahrt-aus; ?fahrt takes it back);
+       kn-js, and kn-fahrt where the ride can run.
          Should main.js not come up (kn-bereit) within 4 s after load, the
          page falls back to the reading version. */}}
-  <script>(function(w,d){var c=d.documentElement.classList,r=false;c.add('kn-js');try{r=w.localStorage.getItem('kn-ruhe')==='1'}catch(e){}try{var n=w.navigator.connection,s=w.HTMLScriptElement;if(!r&&!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!(n&&n.saveData)&&'WebGL2RenderingContext' in w&&'IntersectionObserver' in w&&w.CSS&&CSS.supports('position','sticky')&&CSS.supports('color','light-dark(#000,#fff)')&&s&&s.supports&&s.supports('importmap')){c.add('kn-fahrt');w.addEventListener('load',function(){w.setTimeout(function(){if(!c.contains('kn-bereit'))c.remove('kn-fahrt')},4000)})}}catch(e){}})(window,document);</script>
+  {{- if not $kurz }}
+  <script>(function(w,d){try{var q=/[?&]fahrt\b/.test(w.location.search);if(q)w.localStorage.removeItem('kn-fahrt-aus');else if(w.localStorage.getItem('kn-fahrt-aus')==='1'){w.location.replace('{{ "/" | relURL }}');return}}catch(e){}var c=d.documentElement.classList,r=false;c.add('kn-js');try{r=w.localStorage.getItem('kn-ruhe')==='1'}catch(e){}try{var n=w.navigator.connection,s=w.HTMLScriptElement;if(!r&&!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!(n&&n.saveData)&&'WebGL2RenderingContext' in w&&'IntersectionObserver' in w&&w.CSS&&CSS.supports('position','sticky')&&CSS.supports('color','light-dark(#000,#fff)')&&s&&s.supports&&s.supports('importmap')){c.add('kn-fahrt');w.addEventListener('load',function(){w.setTimeout(function(){if(!c.contains('kn-bereit'))c.remove('kn-fahrt')},4000)})}}catch(e){}})(window,document);</script>
   {{- if isset $imports "kn/main" }}
   {{- /* Written as a whole: the template engine would escape the quotes
          inside a script type it does not know. jsonify escapes "<". */}}
   {{ printf "<script type=\"importmap\">%s</script>" (dict "imports" $imports | jsonify) | safeHTML }}
   {{ printf "<script type=\"application/json\" id=\"kn-plan\">%s</script>" ($plan | jsonify) | safeHTML }}
   <script type="module" src="{{ index $imports "kn/main" }}"></script>
+  {{- end }}
   {{- end }}
 </head>
 <body class="hz kn">
@@ -159,7 +168,7 @@
   <a class="kn-kopf__marke" href="#hero"><span class="kn-zeichen" aria-hidden="true">&gt;</span> {{ $g.marke }}</a>
   <nav class="kn-kopf__nav" aria-label="{{ $g.nav }}">
     <ul>
-      {{- range $p.szenen }}{{ if .kopf }}
+      {{- range $szenen }}{{ if .kopf }}
       <li><a href="#{{ .id }}" data-kn-ziel="{{ .id }}">{{ .kopf }}</a></li>
       {{- end }}{{ end }}
     </ul>
@@ -169,7 +178,7 @@
 </header>
 
 <main id="inhalt">
-{{- range $i, $sz := $p.szenen }}
+{{- range $i, $sz := $szenen }}
 {{- $tpl := printf "neu/%s.html" .id }}
 {{- $da := or (templates.Exists (printf "_partials/%s" $tpl)) (templates.Exists (printf "partials/%s" $tpl)) }}
 {{- $stil := printf "--kn-strecke-d: %vsvh; --kn-strecke-m: %vsvh" (index .strecke 0) (index .strecke 1) }}
@@ -194,6 +203,13 @@
        at the goal (html.kn-am-ziel), hidden by transform only: the contact
        dialog for every request button of the page stands in it, once. */}}
 <footer class="kn-fuss" data-kn-flaeche="dunkel">
+  {{- with and (not $kurz) $g.ziel }}
+  <div class="kn-rahmen kn-fuss__ziel">
+    <p class="kn-fuss__ziel-text">{{ .text }}{{ with .hinweis }}<small>{{ . }}</small>{{ end }}</p>
+    <a class="kn-knopf" href="{{ "/" | relURL }}">{{ .lesen }}</a>
+    <button type="button" class="kn-schalter" data-kn-direkt="{{ "/" | relURL }}">{{ .direkt }}</button>
+  </div>
+  {{- end }}
   <div class="kn-rahmen kn-fuss__reihe">
     <p class="kn-fuss__absender"><span class="kn-zeichen" aria-hidden="true">&gt;</span> {{ site.Title }} · {{ $g.fuss_absender }}</p>
     <ul class="kn-fuss__links">
@@ -202,7 +218,7 @@
       {{- range $links }}
       <li><a href="{{ .url }}">{{ .name }}</a></li>
       {{- end }}
-      <li class="kn-fuss__ruhe"><button type="button" class="kn-schalter" data-kn-ruhe aria-pressed="false">{{ $g.schalter }}</button></li>
+      <li class="kn-fuss__ruhe"><button type="button" class="kn-schalter" data-kn-ruhe data-kn-wieder="{{ $g.schalter_wieder }}">{{ $g.schalter }}</button></li>
     </ul>
     <div class="kn-fuss__dialog">
       {{- /* The words of the start page's form, but its answer in the first

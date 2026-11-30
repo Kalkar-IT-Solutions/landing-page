@@ -361,9 +361,9 @@ function takt(jetzt) {
       else nimmWeg(t.el, '--kn-rollpx', '_knRoll');
       // Shown only while the scene sticks, and only in the ride. The time
       // is half open, so two boards that follow each other (one ends where
-      // the next begins) never show at once; a time that ends at 1 keeps
-      // its end.
-      const imZeit = fahrt && sz === aktiv && p >= von && (p < bis || (bis >= 1 && p <= bis));
+      // the next begins) never show at once; a time that ends at 1 stays
+      // to the end, also where p runs a little over 1 at the end of the page.
+      const imZeit = fahrt && sz === aktiv && p >= von && (p < bis || bis >= 1);
       // Boards on posts ride with the land: they come in from the right a
       // little before their time (VORLAUF) and leave to the left after it,
       // as long as their post is in the picture.

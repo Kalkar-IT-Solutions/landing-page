@@ -53,6 +53,11 @@ szenen:
 # while "preise: true" is set above.
 texte:
   gemeinsam:
+    ziel:
+      text: Ende der Fahrt.
+      hinweis: Wer mag, kommt beim nächsten Besuch gleich zur Seite. Dafür merkt sich Ihr Browser eine Einstellung, nichts davon geht an mich.
+      lesen: Weiter zur Seite
+      direkt: Beim nächsten Mal direkt zur Seite
     kennen_kopf: Das kennen Sie
     mache_kopf: Das mache ich daraus
     ok: OK
@@ -63,6 +68,7 @@ texte:
     nav: Abschnitte der Seite
     anfrage: Anfrage schreiben
     schalter: Bewegung anhalten
+    schalter_wieder: Fahrt starten
     fuss_absender: Inhaber Daniel Bocksteger · Kalkar am Niederrhein
     fuss_heimnetz: Heimnetz sicher in 30 Minuten
     # The answer of the contact form after sending (the other words of the
