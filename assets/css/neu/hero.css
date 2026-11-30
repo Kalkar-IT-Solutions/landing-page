@@ -64,6 +64,11 @@ html:not(.kn-fahrt) .kn-hero .kn-hero__fuss { justify-content: flex-start; }
 html.kn-fahrt .kn-hero .kn-hero__hinweis { opacity: clamp(0, 1 - var(--p, 0) * 10, 1); }
 @media (max-width: 839px) {
   html.kn-fahrt .kn-hero .kn-tafel.kn-hero__titel { max-height: calc(var(--kn-horizont) - 1.5svh - max(8svh, 64px) - var(--kn-oben)); }
+  /* The sky of a phone is short: the line above the title (the name is in
+     the head) and the second button (the services, where the scroll leads
+     anyway) give way, so the request is never cut. */
+  html.kn-fahrt .kn-hero .kn-hero__titel .kn-kennung,
+  html.kn-fahrt .kn-hero .kn-hero__knoepfe > .kn-knopf--zweit { display: none; }
   .kn-hero .kn-hero__titel > .kn-tafel__inhalt { gap: var(--s-12); }
   .kn-hero .kn-hero__titel .kn-titel { margin-block: 0 var(--s-4); }
 }
@@ -152,9 +157,18 @@ html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-tafel--fehler[data-kn-an] :is(.kn-fehle
 /* The answer stands over the windows, lower and a little wider. */
 html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-fehler__antwort { width: min(28rem, 100%); left: auto; right: 0; top: auto; bottom: 0; }
 @media (max-width: 839px) {
-  html.kn-fahrt:not(.kn-ruhe) .kn-hero :is(.kn-fehler__fenster, .kn-fehler__antwort) { width: calc(100% - 3 * 6%); top: calc(var(--i) * min(5.25rem, 10svh)); }
+  html.kn-fahrt:not(.kn-ruhe) .kn-hero :is(.kn-fehler__fenster, .kn-fehler__antwort) { width: calc(100% - 3 * 6%); top: calc(var(--i) * min(6.5rem, 12.5svh)); }
   html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-fehler__antwort { width: 100%; top: auto; }
-  .kn-hero .kn-fehler__fenster { font-size: 0.9375rem; }
+  /* Smaller, and without the OK button in the cascade: each window keeps
+     its title and its whole message in view under the next. */
+  .kn-hero .kn-fehler__fenster { font-size: 0.8125rem; }
+  .kn-hero .kn-fehler__kopf { font-size: 0.8125rem; }
+  .kn-hero .kn-fehler__text { padding: var(--s-8) var(--s-12) var(--s-12); }
+  .kn-hero .kn-fehler__zeichen { width: 22px; height: 22px; font-size: 0.875rem; }
+  html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-fehler__fenster .kn-station__ok { display: none; }
+  /* Stacked by their own height, a little over each other, so no message
+     is cut however long it runs. */
+  html.kn-fahrt:not(.kn-ruhe) .kn-hero .kn-fehler__fenster { position: relative; top: auto; margin-bottom: -6px; }
 }
 
 .kn-hero .kn-hero__plakat-kopf { display: flex; align-items: center; gap: var(--s-16); }
