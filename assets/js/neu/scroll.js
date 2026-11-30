@@ -347,13 +347,6 @@ function takt(jetzt) {
       const vorher = sz === aktiv && p < von && p >= von - VORLAUF;
       const nachher = t.an && (sz === aktiv ? p >= bis : sz.index < aktiv.index);
       schalte(t, imZeit || (fahrt && t.bleibt && (vorher || nachher) && t.el.hasAttribute('data-kn-sicht')));
-      // Past its scene the sticky box scrolls up and would take the board
-      // with it: --kn-box-dy (its box's top, <= 0) lets base.css hold it.
-      if (t.bleibt) {
-        const kasten = t.an && sz !== aktiv ? t.el.closest('.kn-szene__buehne') : null;
-        if (kasten) setze(t.el, '--kn-box-dy', Math.round(kasten.getBoundingClientRect().top), '_knBox', 'px');
-        else nimmWeg(t.el, '--kn-box-dy', '_knBox');
-      }
     }
   }
   // Boards further away are off.
