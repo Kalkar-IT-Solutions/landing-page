@@ -192,8 +192,21 @@ function richteDialog() {
   }, true);
   const dialog = document.getElementById('kit-kontakt');
   if (!dialog || !('MutationObserver' in window)) return;
-  new MutationObserver(() => melde('dialog', { offen: dialog.open }))
-    .observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  // The ride stays where it was: a phone scrolls the page behind the dialog
+  // (the keyboard, a swipe), and the scroll is the ride. So the place is
+  // kept on opening and taken back on closing, also after the focus has
+  // returned to the button that opened it.
+  let stelle = null;
+  new MutationObserver(() => {
+    melde('dialog', { offen: dialog.open });
+    if (dialog.open) { stelle = window.scrollY; return; }
+    if (stelle === null) return;
+    const y = stelle;
+    stelle = null;
+    const zurueck = () => window.scrollTo({ top: y, behavior: 'instant' });
+    zurueck();
+    requestAnimationFrame(() => requestAnimationFrame(zurueck));
+  }).observe(dialog, { attributes: true, attributeFilter: ['open'] });
 }
 
 // The head line marks the scene one is in.

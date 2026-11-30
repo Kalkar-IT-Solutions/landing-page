@@ -28,9 +28,16 @@ html.kn-fahrt:not(.kn-ruhe) .kn-nacht .kn-nacht__zeichen[data-kn-an] .kn-nacht__
 .kn-nacht .kn-nacht__kontakt .kn-titel--tafel { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); }
 .kn-nacht .kn-nacht__formular { padding-top: var(--s-8); }
 .kn-nacht .kn-nacht__mail { overflow-wrap: anywhere; }
-/* On a phone the screen fills the sky, like the phone it is. */
+/* On a phone the screen fills the sky, like the phone it is. There the
+   form gives way to a button for the contact dialog: the keyboard would
+   scroll the page, and the scroll drives the ride, so a field in the board
+   would slide out of view while one types. */
+.kn-nacht .kn-nacht__knopf { display: none; }
+.kn-nacht .kn-nacht__knopf .kn-knopf { width: 100%; }
 @media (max-width: 839px) {
   html.kn-fahrt .kn-nacht .kn-nacht__kontakt { height: calc(var(--kn-tafel-unten) - var(--kn-oben)); }
+  html.kn-fahrt .kn-nacht .kn-nacht__knopf { display: block; }
+  html.kn-fahrt .kn-nacht .kn-nacht__formular { display: none; }
 }
 
 /* ---- The picture ------------------------------------------------------- */
