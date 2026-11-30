@@ -849,7 +849,10 @@ html.kn-fahrt .kn-tafel--handy:is(.kn-anker, .kn-anker--immer) {
     --kn-mind: 21rem;
     top: max(var(--kn-ay, var(--kn-ay-fest, 50svh)), var(--kn-oben) + var(--kn-mind));
     max-height: none;
-    transform: translateY(calc(-100% - var(--kn-box-dy, 0px)));
+    /* Fixed, not in the box of their scene: past the scene that box scrolls
+       up and clips what it holds, while these stand on the land until their
+       post has left the picture. The anchor is in screen coordinates. */
+    position: fixed;
   }
   html.kn-fahrt .kn-tafel--schild.kn-anker { --kn-mind: 7rem; }
   /* The posts of a poster are part of it: 3 m apart, from its lower edge
