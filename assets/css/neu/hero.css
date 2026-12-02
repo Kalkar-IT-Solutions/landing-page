@@ -86,10 +86,14 @@ html.kn-fahrt .kn-hero .kn-hero__hinweis { opacity: clamp(0, 1 - var(--p, 0) * 1
     width: calc(7 * var(--kn-sp) + 6 * var(--kn-spalte));
   }
 }
-/* Low screens on the desk: a little less air. */
-@media (min-width: 840px) and (max-height: 760px) {
-  .kn-hero .kn-hero__titel > .kn-tafel__inhalt { gap: var(--s-12); }
+/* Low screens on the desk: a little less air and a smaller headline, so
+   the whole board with the hint at its foot fits into the sky and nothing
+   rolls (the hint fades with the first scroll and would never be seen). */
+@media (min-width: 840px) and (max-height: 860px) {
+  .kn-hero .kn-hero__titel > .kn-tafel__inhalt { gap: var(--s-12); padding-bottom: var(--s-4); }
   .kn-hero .kn-hero__titel .kn-titel { margin-block: 0 var(--s-4); }
+  html.kn-fahrt .kn-hero .kn-hero__titel .kn-titel--riese { font-size: clamp(2.5rem, min(5.2vw, 7.5svh), 6.25rem); }
+  html.kn-fahrt .kn-hero .kn-hero__hinweis { font-size: 0.875rem; gap: var(--s-8); }
 }
 
 /* ---- Wooden sign and poster ------------------------------------------------- */
