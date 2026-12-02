@@ -19,9 +19,10 @@
 /* ---- Tokens of the page --------------------------------------------- */
 
 :root {
-  /* The page keeps a fixed rhythm of light and dark grounds and does not
-     follow the system scheme: a scene or a board sets color-scheme, and the
-     tokens of Horizont (light-dark()) follow it. */
+  /* The page keeps a fixed rhythm of light and dark grounds: a scene or a
+     board sets color-scheme, and the tokens of Horizont (light-dark())
+     follow it. With a dark system scheme dunkel.css turns the grounds and
+     the sky dark; the boards keep theirs. */
   color-scheme: light;
   --kn-weide: light-dark(#5A7A4E, #9DB98C);        /* the sign >, lines, grounds */
   --kn-weide-text: light-dark(#47633D, #9DB98C);   /* willow green as a text colour */
