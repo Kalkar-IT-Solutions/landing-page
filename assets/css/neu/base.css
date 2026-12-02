@@ -19,9 +19,10 @@
 /* ---- Tokens of the page --------------------------------------------- */
 
 :root {
-  /* The page keeps a fixed rhythm of light and dark grounds and does not
-     follow the system scheme: a scene or a board sets color-scheme, and the
-     tokens of Horizont (light-dark()) follow it. */
+  /* The page keeps a fixed rhythm of light and dark grounds: a scene or a
+     board sets color-scheme, and the tokens of Horizont (light-dark())
+     follow it. With a dark system scheme dunkel.css turns the grounds and
+     the sky dark; the boards keep theirs. */
   color-scheme: light;
   --kn-weide: light-dark(#5A7A4E, #9DB98C);        /* the sign >, lines, grounds */
   --kn-weide-text: light-dark(#47633D, #9DB98C);   /* willow green as a text colour */
@@ -170,7 +171,7 @@ html:not(.kn-fahrt) .kn-buehne { display: none; }
 .kn-himmel__morgen { background: linear-gradient(to bottom, var(--kn-himmel-morgen) 0, var(--kn-dunst-morgen) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 8svh), var(--kn-dunst-morgen) 100%); }
 .kn-himmel__mittag { background: linear-gradient(to bottom, var(--kn-himmel-mittag) 0, var(--kn-dunst-mittag) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 8svh), var(--kn-dunst-mittag) 100%); opacity: clamp(0, var(--kn-tag) / 0.3, 1); }
 .kn-himmel__nachmittag { background: linear-gradient(to bottom, var(--kn-himmel-nachmittag) 0, var(--kn-dunst-nachmittag) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 8svh), var(--kn-dunst-nachmittag) 100%); opacity: clamp(0, (var(--kn-tag) - 0.3) / 0.25, 1); }
-.kn-himmel__abend { background: linear-gradient(to bottom, var(--kn-himmel-abend) 0, #E6C3B0 calc(var(--kn-horizont-ist, var(--kn-horizont)) - 26svh), var(--kn-dunst-abend) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 8svh), var(--kn-dunst-abend) 100%); opacity: clamp(0, (var(--kn-tag) - 0.55) / 0.25, 1); }
+.kn-himmel__abend { background: linear-gradient(to bottom, var(--kn-himmel-abend) 0, var(--kn-himmel-abend-mitte, #E6C3B0) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 26svh), var(--kn-dunst-abend) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 8svh), var(--kn-dunst-abend) 100%); opacity: clamp(0, (var(--kn-tag) - 0.55) / 0.25, 1); }
 .kn-himmel__nacht { background: linear-gradient(to bottom, var(--kn-himmel-nacht) 0, #121311 calc(var(--kn-horizont-ist, var(--kn-horizont)) - 30svh), var(--kn-dunst-nacht) calc(var(--kn-horizont-ist, var(--kn-horizont)) - 8svh), var(--kn-dunst-nacht) 100%); opacity: var(--kn-nacht); }
 
 .kn-sterne { position: absolute; left: 0; top: 0; width: 100%; height: var(--kn-horizont-ist, var(--kn-horizont)); fill: #E7E7E0; opacity: var(--kn-nacht); }
