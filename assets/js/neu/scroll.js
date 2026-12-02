@@ -396,6 +396,18 @@ function takt(jetzt) {
   wurzel.classList.toggle('kn-nachtmodus', zustand.nacht >= 0.5);
   wurzel.classList.toggle('kn-am-ziel', fahrt && aktiv.index === szenen.length - 1 && p >= 0.9);
 
+  // At the end of the page the foot pushes the last scene's box up; the
+  // stage rides up with it by the same way (--kn-hub), so the tractor
+  // stands on the foot instead of sinking behind it.
+  const buehne = document.getElementById('kn-buehne');
+  if (buehne) {
+    const letzte = szenen[szenen.length - 1];
+    const kasten = fahrt && letzte && aktiv === letzte ? letzte.el.querySelector('.kn-szene__buehne') : null;
+    const hub = kasten ? Math.max(0, -kasten.getBoundingClientRect().top) : 0;
+    if (hub > 0) setze(buehne, '--kn-hub', hub, '_knHub', 'px');
+    else nimmWeg(buehne, '--kn-hub', '_knHub');
+  }
+
   for (const fn of hoerer) fn(zustand);
 
   // Keep going until the speed has run out, so listeners see it reach zero.
