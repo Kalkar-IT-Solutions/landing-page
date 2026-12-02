@@ -1,0 +1,54 @@
+/* The dark mode of the page (layouts/neu.html loads this file last, in
+   every version). With a dark system scheme the ride runs at dusk: the
+   sky is a deep blue hour over a warm dark haze, the stage is dimmed
+   (palette.js), the moon takes the place of the sun, and everything that
+   is written straight on the sky or on a ground of the page turns light.
+   The boards keep their material: paper, wood, a display stay what they
+   are, each sets its own color-scheme in base.css.
+     The page has its own dark mode, so dark-mode extensions of the browser
+   (Noir, Dark Reader) have no reason to repaint it. */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --kn-himmel-morgen: #18202B;      --kn-dunst-morgen: #2E2A2A;
+    --kn-himmel-mittag: #1A222C;      --kn-dunst-mittag: #272B2C;
+    --kn-himmel-nachmittag: #1C2221;  --kn-dunst-nachmittag: #2B2A25;
+    --kn-himmel-abend: #1A1D28;       --kn-dunst-abend: #3A2A24;
+    --kn-himmel-abend-mitte: #2A2330;
+    --kn-mond: #EDEBE2;  --kn-mond-kern: #F8F6EE;
+  }
+
+  body.kn { background: #121311; }
+
+  /* The grounds of the page follow the scheme; dark ones stay dark. */
+  :is([data-kn-flaeche="offen"], [data-kn-flaeche="hell"], [data-kn-flaeche="vertieft"], [data-kn-flaeche="weiss"]) { color-scheme: dark; }
+  .kn-kopf { color-scheme: dark; }
+  .kn-tafel--himmel { color-scheme: dark; color: var(--text); }
+  html.kn-kurz .kn-fuss a { color: var(--text); }
+
+  /* The moon instead of the sun, and always a few stars. */
+  .kn-sonne { background: radial-gradient(circle, var(--kn-mond-kern) 0 44%, var(--kn-mond) 45% 100%); opacity: 0.9; }
+  .kn-bogen i { background: var(--kn-mond); opacity: 1; }
+  .kn-sterne { opacity: max(0.55, var(--kn-nacht)); }
+
+  /* The drawings at dusk: the colours of the night, windows lit. */
+  .kn-bild {
+    --kn-b-land: #2C3328;     --kn-b-land-2: #252B21;
+    --kn-b-acker: #35322A;    --kn-b-acker-2: #2C2A23;
+    --kn-b-deich: #283024;    --kn-b-deich-2: #21281E;
+    --kn-b-weg: #3A3C36;
+    --kn-b-fern: #2B2A28;
+    --kn-b-putz: #4A4B44;     --kn-b-putz-2: #3A3B35;
+    --kn-b-ziegel: #5E3427;   --kn-b-ziegel-2: #4A2A20;
+    --kn-b-dach: #22231F;     --kn-b-dach-2: #1A1B18;
+    --kn-b-holz: #5A4830;     --kn-b-holz-2: #3F3222;
+    --kn-b-metall: #4A4B44;   --kn-b-metall-2: #3A3B35;
+    --kn-b-laub: #33452D;     --kn-b-laub-2: #283722;
+    --kn-b-tinte: #0C0D0B;
+    --kn-b-glas: #33433F;
+    --kn-b-fenster: #F2B33D;
+    --kn-b-retro: #4A4B44;    --kn-b-retro-hell: #5A5C54;  --kn-b-retro-dunkel: #2B2D28;
+    --kn-b-kirche: #5A3A30;   --kn-b-rathaus: #5E3328;
+  }
+}

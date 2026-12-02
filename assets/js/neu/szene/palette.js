@@ -91,6 +91,10 @@ const ZEITEN = [
 ];
 const NACHT = [[0.24, 0.26, 0.30], '#0C0D0B', 0.42, 'nacht', '#1A1B18'];
 
+// In the dark mode of the page (css/neu/dunkel.css) the land never gets
+// more light than at dusk: the night share starts here instead of at 0.
+const DAEMMERUNG = 0.45;
+
 const klemme = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 
 function liesDunst(name, ersatz) {
@@ -119,6 +123,18 @@ export function bauePalette() {
     dunst: liesDunst(NACHT[3], NACHT[4]),
   };
 
+  // The scheme may change while the page is open: then the haze is read
+  // again (dunkel.css sets other tones), the next frame takes it.
+  const schema = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+  let dunkel = !!(schema && schema.matches);
+  if (schema && schema.addEventListener) {
+    schema.addEventListener('change', () => {
+      dunkel = schema.matches;
+      ZEITEN.forEach((z, i) => { tag[i].dunst = liesDunst(z[4], z[5]); });
+      nacht.dunst = liesDunst(NACHT[3], NACHT[4]);
+    });
+  }
+
   // Writes licht, schatten, anteil, dunst and sonne for the time of day
   // `t` (0 to 1) and the night share `n` (0 to 1) into the uniforms.
   function licht(t, n, uniforms) {
@@ -128,7 +144,7 @@ export function bauePalette() {
     const a = tag[i];
     const b = tag[i + 1];
     const k = klemme((zeit - a.t) / (b.t - a.t));
-    const nn = klemme(n);
+    const nn = dunkel ? Math.max(DAEMMERUNG, klemme(n)) : klemme(n);
     const anteil = a.anteil + (b.anteil - a.anteil) * k;
     uniforms.uLicht.value.lerpVectors(a.licht, b.licht, k).lerp(nacht.licht, nn);
     uniforms.uSchatten.value.lerpColors(a.schatten, b.schatten, k).lerp(nacht.schatten, nn);

@@ -83,6 +83,7 @@
   {{- with resources.Get (printf "css/neu/%s.css" .id) }}{{ $teile = $teile | append . }}{{ end }}
 {{- end -}}
 {{- if $preise }}{{ with resources.Get "css/neu/preise.css" }}{{ $teile = $teile | append . }}{{ end }}{{ end -}}
+{{- with resources.Get "css/neu/dunkel.css" }}{{ $teile = $teile | append . }}{{ end -}}
 {{- $css := $teile | resources.Concat (cond $kurz "css/neu-kurz.css" (cond (not $preise) "css/neu.css" "css/neu-preise.css")) | minify | fingerprint -}}
 
 {{- /* Scripts: every module under assets/js/neu/ gets the name
@@ -114,10 +115,12 @@
   {{- if not .IsHome }}
   <meta name="robots" content="noindex">
   {{- end }}
-  <meta name="color-scheme" content="light only">
-  {{- /* Dark-mode extensions (Dark Reader and its kind) leave the page alone: it sets its own light and night. */}}
+  {{- /* The page has its own dark mode (css/neu/dunkel.css). Dark-mode
+         extensions (Dark Reader, Noir and their kind) leave it alone. */}}
+  <meta name="color-scheme" content="light dark">
   <meta name="darkreader-lock">
-  <meta name="theme-color" content="{{ $hz.color.neutral.light.bg }}">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ $hz.color.neutral.light.bg }}">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ $hz.color.neutral.dark.bg }}">
   {{- if fileExists "static/neu/bild/vorschau.png" }}
   <meta property="og:title" content="{{ $quelle.Title }} · {{ site.Title }}">
   <meta property="og:description" content="{{ $quelle.Description }}">
