@@ -1,0 +1,149 @@
+{{- /*
+  The page of Morgenausgabe at /morgenausgabe/: one screen that says it all.
+  Words on the left; on the right the mailbox of the app icon on its post at
+  the horizon. A few rolled papers are thrown into it, the flag goes up, and
+  behind the mailbox the app rises from the horizon. Below the fold only the
+  help and the contact (the support URL of the App Store points here).
+  Words in content/morgenausgabe.md, screens in assets/morgenausgabe/, the
+  play in js/morgenausgabe.js and css/morgenausgabe.css. Without the script
+  or with reduced motion the stage stands in its final picture.
+*/ -}}
+{{- $p := .Params -}}
+{{- $links := slice -}}
+{{- range slice "impressum" "datenschutz" }}
+  {{- with site.GetPage . }}{{ $links = $links | append (dict "name" .Title "url" .RelPermalink) }}{{ end }}
+{{- end -}}
+{{- /* The icon's colours, so mailbox and papers match the app icon. */ -}}
+{{- /* The paper colours came with Horizont 0.28; until the module is
+       bumped they stand here, the module's values win once it has them. */ -}}
+{{- $o := merge (dict "paper" "#F8F5EE" "paperLight" "#FFFFFF" "paperDark" "#D3CBB8") site.Data.horizont.color.product.landbote.icon.obj -}}
+<!doctype html>
+<html lang="de" data-product="landbote">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ .Title }} – {{ $p.hero.title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <meta name="color-scheme" content="light dark">
+  {{ partial "horizont/theme-color.html" dict }}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- with resources.Get "morgenausgabe/heute-light.png" }}{{ with .Fill "1200x630 top webp q85" }}
+  <meta property="og:image" content="{{ .Permalink }}">
+  {{- end }}{{ end }}
+  {{- $icon := partial "horizont/app-icon.html" (dict "product" "landbote" "size" 64) | resources.FromString "morgenausgabe/favicon.svg" | minify | fingerprint }}
+  <link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
+  {{- $hz := site.Data.horizont }}
+  {{- $css := slice
+    (resources.Get "css/horizont/tokens.css" | resources.ExecuteAsTemplate "css/horizont-tokens.css" $hz)
+    (resources.Get "css/horizont/components.css")
+    (resources.Get "css/morgenausgabe.css")
+    | resources.Concat "css/morgenausgabe.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- /* Before the first paint: with the script and motion the stage
+         starts empty, so the final picture does not flash. */}}
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ma-js');
+  </script>
+</head>
+<body class="hz ma">
+<a class="ma-skip" href="#main">Zum Inhalt</a>
+{{ partial "horizont/nav/horizon.html" (dict
+    "product" "landbote"
+    "mark" "landbote"
+    "place" (printf "%s / %s" site.Title .Title)
+    "marks" "auto"
+    "link" (dict "url" ("" | relURL) "hint" site.Title)) }}
+<div class="hz-feld">
+<main id="main">
+  <section class="ma-hero">
+    <div class="ma-words">
+      <div class="ma-brand">
+        {{ partial "horizont/app-icon.html" (dict "product" "landbote" "size" 56) }}
+        <span class="ma-name">{{ .Title }}</span>
+      </div>
+      {{ partial "horizont/kennung.html" $p.hero.kennung }}
+      <h1 class="t-display">{{ $p.hero.title }}</h1>
+      <p class="ma-text">{{ $p.hero.text }}</p>
+      <div class="hz-feld-actions ma-actions">
+        {{- with $p.store }}
+        <a class="hz-button hz-button--primary" href="{{ . }}">{{ $p.hero.store }}{{ partial "horizont/symbol.html" "arrow_forward" }}</a>
+        {{- else }}
+        <span class="ma-soon">{{ partial "horizont/symbol.html" "schedule" }}{{ $p.hero.soon }}</span>
+        {{- end }}
+        <a class="hz-button hz-button--secondary" href="#hilfe">{{ $p.hero.help }}{{ partial "horizont/symbol.html" "expand_more" }}</a>
+      </div>
+      <div class="ma-facts">{{ partial "horizont/facts.html" (dict "items" $p.facts "term" "5.5rem") }}</div>
+    </div>
+
+    <div class="ma-stage">
+      <div class="ma-dawn" aria-hidden="true"></div>
+      {{- $screens := "" }}
+      {{- range $i, $s := $p.screens }}
+      {{- $screens = printf "%s%s" $screens (partial "morgenausgabe/shot.html" (dict "name" $s.name "alt" $s.alt "width" 300 "class" (printf "ma-slide%s" (cond (eq $i 0) " is-on" "")) "eager" (eq $i 0))) }}
+      {{- end }}
+      <div class="ma-phone">
+        {{ partial "horizont/device.html" (dict "device" "iphone" "width" 300 "cropped" true "height" 520 "inner" $screens "class" "ma-device") }}
+      </div>
+
+      {{- /* The mailbox of the icon (horizont/app-icon.html, landbote), on
+             its own: post, box, the door at the left end with the paper
+             in it, the flag on the right. Light from the upper left. */}}
+      <svg class="ma-box" viewBox="14 8 72 62.4" aria-hidden="true" focusable="false">
+        <g transform="translate(7 0)">
+          <g class="ma-stuck">
+            <path d="M11 30.6h19v10.8H11z" fill="{{ $o.paper }}"/>
+            <ellipse cx="11" cy="36" rx="3" ry="5.4" fill="{{ $o.paperDark }}"/>
+            <path d="M18.6 30.6h3v10.8h-3z" fill="{{ $o.flag }}"/>
+            <path d="M13.6 31.8h16.4v1.8H13.6z" fill="{{ $o.paperLight }}" opacity=".7"/>
+            <path d="M13.6 38.8h16.4v1.6H13.6z" fill="{{ $o.paperDark }}" opacity=".6"/>
+          </g>
+          <path d="M47 70.4V45h6v25.4z" fill="{{ $o.wood }}"/>
+          <path d="M47.9 47.2h2.2v23.2h-2.2z" fill="{{ $o.woodLight }}"/>
+          <path d="M40 46.4v-3h20v3z" fill="{{ $o.woodDark }}"/>
+          <g class="ma-flag">
+            <path d="M64.6 40V12.6h2.8V40z" fill="{{ $o.flagDark }}"/>
+            <path d="M67.4 12.6h11v8h-11z" fill="{{ $o.flag }}"/>
+            <path d="M67.4 17.4h10.2v2.2H67.4z" fill="{{ $o.flagDark }}" opacity=".6"/>
+          </g>
+          <g class="ma-body">
+            <path d="M22 44V36a9 9 0 0 1 9-9h34a9 9 0 0 1 9 9v8z" fill="{{ $o.mid }}"/>
+            <path d="M22 44V36a9 9 0 0 1 9-9h0v17z" fill="{{ $o.light }}"/>
+            <path d="M33 29.4h31a7 7 0 0 1 6.4 4.2H33z" fill="{{ $o.light }}" opacity=".7"/>
+            <path d="M31.8 40.2h41.4V43.2H31.8z" fill="{{ $o.dark }}"/>
+            <circle cx="26.6" cy="36.4" r="1.5" fill="{{ $o.knob }}"/>
+          </g>
+          <circle cx="66" cy="37.6" r="1.9" fill="{{ $o.knob }}"/>
+        </g>
+      </svg>
+
+      {{- /* The papers thrown in: outer element moves across, the inner
+             one up and down, the roll itself spins (morgenausgabe.css). */}}
+      {{- range seq 0 2 }}
+      <span class="ma-paper" style="--i: {{ . }}" aria-hidden="true"><i><svg viewBox="8 30.6 22 10.8" focusable="false">
+        <path d="M11 30.6h19v10.8H11z" fill="{{ $o.paper }}"/>
+        <ellipse cx="11" cy="36" rx="3" ry="5.4" fill="{{ $o.paperDark }}"/>
+        <path d="M18.6 30.6h3v10.8h-3z" fill="{{ $o.flag }}"/>
+        <path d="M13.6 31.8h16.4v1.8H13.6z" fill="{{ $o.paperLight }}" opacity=".7"/>
+      </svg></i></span>
+      {{- end }}
+
+      <button class="ma-replay" type="button" hidden>{{ partial "horizont/symbol.html" "replay" }}{{ $p.hero.replay }}</button>
+    </div>
+  </section>
+  <hr class="hz-feld-horizon ma-horizon">
+
+  <section class="hz-feld-section ma-help" id="hilfe">
+    {{ partial "horizont/kennung.html" "Hilfe & Kontakt" }}
+    <div class="ma-content">{{ .Content }}</div>
+  </section>
+</main>
+{{ partial "horizont/feld/foot.html" (dict "links" $links) }}
+</div>
+{{ partial "horizont/nav/script.html" . }}
+{{- $js := resources.Get "js/morgenausgabe.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

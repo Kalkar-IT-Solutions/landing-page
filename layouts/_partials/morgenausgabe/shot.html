@@ -1,0 +1,16 @@
+{{- /*
+  A screen of the app from assets/morgenausgabe/, light or dark with the page.
+
+    partial "morgenausgabe/shot.html" (dict "name" "heute" "alt" "…" "width" 300 "class" "…" "eager" true)
+
+  name      <name>-light.png and <name>-dark.png (iPhone simulator, about 790 px wide)
+  width     shown width in px; WebP at twice that
+*/ -}}
+{{- $w := mul (int (.width | default 300)) 2 -}}
+{{- $l := (resources.Get (printf "morgenausgabe/%s-light.png" .name)).Resize (printf "%dx webp q88" $w) -}}
+{{- $d := (resources.Get (printf "morgenausgabe/%s-dark.png" .name)).Resize (printf "%dx webp q88" $w) -}}
+<picture{{ with .class }} class="{{ . }}"{{ end }}>
+  <source media="(prefers-color-scheme: dark)" srcset="{{ $d.RelPermalink }}">
+  <img src="{{ $l.RelPermalink }}" width="{{ div $l.Width 2 }}" height="{{ div $l.Height 2 }}" alt="{{ .alt }}"{{ if not .eager }} loading="lazy"{{ end }} decoding="async">
+</picture>
+{{- /**/ -}}

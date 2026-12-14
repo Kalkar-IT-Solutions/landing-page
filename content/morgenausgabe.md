@@ -3,19 +3,37 @@ title: Morgenausgabe
 description: >-
   RSS-Reader für iPhone, iPad und Mac, der sich wie eine Zeitung liest:
   frei ohne Feed-Limit, ohne Konto und ohne Tracking.
+layout: morgenausgabe
 url: /morgenausgabe/
+
+# The App Store link once the app is out; until then the hero says it
+# comes soon.
+store: ""
+
+hero:
+  kennung: RSS-Reader · iPhone · iPad · Mac
+  title: Feeds lesen wie eine Zeitung.
+  text: >-
+    Morgenausgabe stellt deine Feeds als ruhige Ausgabe zu. „Heute“ zeigt,
+    was neu ist, was liegen bleibt, wandert leise ins Archiv. Ohne Konto,
+    ohne Werbung, ohne Tracking.
+  store: Im App Store laden
+  soon: Erscheint bald im App Store
+  help: Hilfe & Kontakt
+  replay: Noch einmal zustellen
+
+facts:
+  - [Frei, "ohne Feed-Limit: Ordner, Suche, Volltext, Widget, Safari-Erweiterung"]
+  - [Abgleich, "iCloud, FreshRSS, Miniflux, Nextcloud News"]
+  - [Plus, "4,99 € einmalig, kein Abo: Überblick mit Apple Intelligence, Filter, Smart Feeds, Lesestil"]
+  - [Umzug, "OPML aus jedem anderen Reader"]
+
+# The screens the phone behind the mailbox shows, from assets/morgenausgabe/
+# (<name>-light.png and <name>-dark.png, taken in the iPhone simulator).
+screens:
+  - { name: heute, alt: "„Heute“ mit dem Überblick über sechs neue Beiträge und der Liste darunter" }
+  - { name: lesen, alt: "Ein Beitrag in der Leseansicht, gesetzt wie eine Zeitungsseite" }
 ---
-
-Morgenausgabe ist ein RSS-Reader für iPhone, iPad und Mac, der sich wie eine
-Zeitung liest, nicht wie ein Posteingang. „Heute“ zeigt, was neu ist; was
-liegen bleibt, wandert nach 3 bis 30 Tagen leise ins Archiv.
-
-Frei und ohne Feed-Limit: Ordner, Suche, Volltext auf Knopfdruck,
-Safari-Erweiterung, Widget, eine Zustellung zur Wunschzeit und der Abgleich
-über iCloud oder mit FreshRSS, Miniflux und Nextcloud News.
-**Morgenausgabe Plus** kostet einmalig 4,99 € (kein Abo) und bringt Filter,
-Smart Feeds, Apple Intelligence auf dem Gerät, Lesestil und mehr; sieben Tage
-lassen sich kostenlos ausprobieren.
 
 ## Hilfe
 
@@ -28,8 +46,9 @@ lassen sich kostenlos ausprobieren.
 - **Umzug aus einem anderen Reader:** Dort die Quellen als OPML-Datei
   exportieren und in Morgenausgabe unter Einstellungen mit „Aus anderer App
   übernehmen (OPML)“ einlesen.
-- **Plus wiederherstellen:** Einstellungen › Morgenausgabe Plus › Käufe
-  wiederherstellen.
+- **Plus ausprobieren und wiederherstellen:** Plus lässt sich sieben Tage
+  kostenlos ausprobieren. Schon gekauft? Einstellungen › Morgenausgabe Plus ›
+  Käufe wiederherstellen.
 
 ## Kontakt
 
