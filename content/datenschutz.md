@@ -10,7 +10,8 @@ Hoster, wenn Sie uns eine E-Mail schreiben und wenn Sie das Kontaktformular
 nutzen. Für die Web-App Kalkar Kompakt unter
 [kalkar-it.de/kompakt](/kompakt/) gilt zusätzlich
 der Abschnitt „Kalkar Kompakt“ weiter unten, für unser Kundenportal unter
-[kalkar-it.de/kundenportal](/kundenportal/) der Abschnitt „Kundenportal“.
+[kalkar-it.de/kundenportal](/kundenportal/) der Abschnitt „Kundenportal“, für die App
+[Morgenausgabe](/morgenausgabe/) der Abschnitt „Morgenausgabe“.
 
 ## Verantwortlich
 
@@ -118,6 +119,46 @@ berechtigten Interesses an einer nachvollziehbaren Pflege der Webseite
 wird; auf Wunsch löschen wir ihn. Die Web-App lädt keine Inhalte von
 Servern Dritter, setzt keine Cookies und enthält keine Analyse.
 
+## Morgenausgabe {#morgenausgabe}
+
+Morgenausgabe ist ein RSS-Reader für iPhone, iPad und Mac mit einer
+Erweiterung für Safari. Die App braucht kein Konto und schickt uns keine
+Daten: Wir betreiben dafür keinen Server, und es gibt keine Analyse-,
+Werbe- oder Tracking-Dienste.
+
+**Feeds und Beiträge.** Die App ruft die Feeds und, wenn Sie den Volltext
+wünschen, die Beitragsseiten direkt bei den Seiten ab, die Sie abonniert
+haben. Diese Seiten erhalten dabei technisch notwendig Ihre IP-Adresse und die
+Kennung der App, wie bei jedem Aufruf im Browser. Was sie damit tun, regeln
+ihre eigenen Datenschutzhinweise. Quellen, Beiträge und Einstellungen liegen
+auf Ihrem Gerät.
+
+**Abgleich.** Schalten Sie den iCloud-Abgleich ein, speichert die App Ihre
+Quellen und den Lesestand in Ihrer privaten iCloud-Datenbank bei Apple; wir
+haben darauf keinen Zugriff. Für den Abgleich mit FreshRSS, Miniflux oder
+Nextcloud News verbindet sich die App mit dem Server, den Sie angeben; die
+Zugangsdaten liegen im Schlüsselbund Ihres Geräts.
+
+**Apple Intelligence.** Kurzfassungen, der Überblick und Smart Feeds nach
+Thema entstehen mit dem Sprachmodell auf Ihrem Gerät. Die Texte verlassen
+das Gerät dafür nicht.
+
+**Safari-Erweiterung.** Die Erweiterung liest auf der geöffneten Seite, ob
+diese einen Feed anbietet, und zeigt die Zahl am Symbol. Sie überträgt
+nichts; einen Feed übernimmt sie erst, wenn Sie „Abonnieren“ tippen.
+
+**Käufe.** Morgenausgabe Plus kaufen Sie über den App Store. Den Kauf
+wickelt Apple ab; wir erhalten nur zusammengefasste Verkaufszahlen ohne
+Angaben zu Ihrer Person. Die siebentägige Probezeit zählt die App auf Ihrem
+Gerät.
+
+**Mitteilungen.** Mitteilungen und Zustellungen plant die App auf Ihrem
+Gerät, ohne Push-Dienst.
+
+**Absturzberichte.** Haben Sie in den Einstellungen Ihres Geräts erlaubt,
+Analysedaten mit App-Entwicklern zu teilen, gibt Apple uns Absturzberichte
+ohne Angaben zu Ihrer Person weiter.
+
 ## Ihre Rechte
 
 Sie haben das Recht auf Auskunft über Ihre bei uns gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Einer Verarbeitung auf Grundlage berechtigter Interessen können Sie jederzeit widersprechen (Art. 21). Eine formlose E-Mail an [hi@kalkar-it.de](mailto:hi@kalkar-it.de) genügt.
@@ -126,4 +167,4 @@ Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, e
 
 ## Stand
 
-November 2026
+Dezember 2026
