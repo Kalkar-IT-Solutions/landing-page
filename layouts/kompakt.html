@@ -73,7 +73,11 @@
       <p>{{ $p.hero.text }}</p>
       <div class="hz-feld-actions">
         <a class="hz-button hz-button--primary" href="{{ $app }}">{{ $p.hero.primary }}{{ partial "horizont/symbol.html" "arrow_forward" }}</a>
+        {{- with $p.beta }}
+        <a class="hz-button hz-button--secondary" href="{{ . }}">{{ $p.hero.beta }}{{ partial "horizont/symbol.html" "arrow_forward" }}</a>
+        {{- else }}
         <a class="hz-button hz-button--secondary" href="#{{ (index $p.sections 0).id }}">{{ $p.hero.secondary }}{{ partial "horizont/symbol.html" "expand_more" }}</a>
+        {{- end }}
       </div>
       <p class="kk-note t-caption">{{ $p.hero.note }}</p>
     </div>
