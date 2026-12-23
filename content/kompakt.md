@@ -2,34 +2,34 @@
 title: Kalkar Kompakt
 description: >-
   Öffentliche Infos zu Kalkar auf einen Blick: Wetter und Rhein,
-  Abfuhrtermine, Veranstaltungen, Hofläden, Vereine und das Rathaus. Als
-  Web-App für jedes Gerät, frei zum Selbsthosten.
+  Abfuhrtermine, Veranstaltungen, Karte und Öffnungszeiten. Für iPhone,
+  iPad, Android und den Browser, ohne Konto. Kein Angebot der Stadt Kalkar.
 layout: kompakt
 url: /kompakt/
 
-# The web app itself (app/ of kalkar-kompakt, a static folder, see
+# The web app itself (the Flutter build of kalkar-kompakt, see
 # .github/workflows/pages.yml).
 app: app/
 
 hero:
-  kennung: Bürger-App · Web · jedes Gerät
+  kennung: Bürger-App · iPhone · iPad · Android · Web
   title: Kalkar auf einen Blick.
   text: >-
     Wetter und Rhein, Abfuhrtermine, Veranstaltungen, Hofläden, Vereine
     und das Rathaus: was in Kalkar und den 13 Ortsteilen gerade wichtig
-    ist, an einem ruhigen Ort.
+    ist. Zuerst das Wichtigste, Einzelheiten auf Antippen.
   primary: Web-App öffnen
   secondary: Was drin ist
-  note: Ohne Konto, ohne Werbung. Kein Angebot der Stadt Kalkar.
+  note: Die Apps für iPhone, iPad und Android sind in Arbeit. Kein Angebot der Stadt Kalkar.
 
 # The screens the phone in the hero runs through, from assets/kompakt/
-# (<name>-light.png and <name>-dark.png, 390 × 844 at 2x, taken from the web app).
+# (<name>-light.png and <name>-dark.png, 390 × 844 at 2x, taken from the iPhone app).
 screens:
-  - { name: start, label: Start, alt: "Startseite mit Straßensperrungen, Wetter und Rheinpegel, Abfall, Terminen und Einkaufen" }
+  - { name: start, label: Start, alt: "Startseite mit Kacheln für Wetter und Rhein, Abfall, Termine, Einkaufen, Essen und Info" }
   - { name: wetter, label: Wetter & Rhein, alt: "Wetter, Warnungen für den Kreis Kleve und der Pegel des Rheins" }
-  - { name: abfall, label: Abfall, alt: "Die nächsten Abfuhrtermine des gewählten Bezirks" }
+  - { name: abfall, label: Abfall, alt: "Die nächsten Abfuhren und der Schalter für die Erinnerung am Vorabend" }
   - { name: termine, label: Termine, alt: "Veranstaltungen und Ratssitzungen der Woche" }
-  - { name: karte, label: Karte, alt: "Die eigene Karte von Kalkar mit Hofläden, Haltestellen und Sehenswertem" }
+  - { name: karte, label: Karte, alt: "Die Karte von Kalkar mit dem Thema Ausflüge" }
 
 # What runs along under the horizon, the Rhine below the town.
 ticker:
@@ -49,13 +49,13 @@ sections:
     kennung: Auf einen Blick
     title: Eine Startseite statt zwanzig Webseiten.
     text: >-
-      Die Startseite zeigt untereinander, was heute zählt: ob es Warnungen
+      Die Startseite zeigt in Kacheln, was heute zählt: ob es Warnungen
       gibt, wie hoch der Rhein steht, wann die nächste Tonne raus muss, was
-      diese Woche los ist und was gerade geöffnet hat. Ein Tipp auf eine
-      Zeile führt zu allem Weiteren.
+      als Nächstes los ist und was gerade geöffnet hat. Ein Tipp auf eine
+      Kachel führt zu allem Weiteren.
     facts:
       - { term: Wetter, value: "Warnungen, Vorhersage, Pegel, Pollen" }
-      - { term: Abfall, value: "Termine je Straße, Erinnerung im eigenen Kalender" }
+      - { term: Abfall, value: "Termine je Straße, Erinnerung am Vorabend" }
       - { term: Termine, value: "Veranstaltungen, Rat, Vereine" }
       - { term: Einkaufen, value: "Märkte und Hofläden, jetzt geöffnet" }
       - { term: Essen, value: "Lokale, jetzt geöffnet" }
@@ -64,11 +64,12 @@ sections:
     shots: [start, wetter, termine]
   - id: karte
     kennung: Unterwegs
-    title: Eine eigene Karte von Kalkar.
+    title: Eine Karte, ein Thema.
     text: >-
-      Hofläden, Märkte, Termine, Sehenswertes, Haltestellen und Sperrungen
-      auf einer Karte, die nur für Kalkar und Umgebung gezeichnet ist.
-      Selbst gehostet, nicht bei einem großen Kartendienst.
+      Einkaufen, Essen, Bus, Ausflüge, Gesundheit: Die Karte zeigt immer
+      ein Thema und bleibt so übersichtlich. Gezeichnet ist sie nur für
+      Kalkar und Umgebung, selbst gehostet, nicht bei einem großen
+      Kartendienst.
     facts:
       - { term: Karte, value: "OpenStreetMap, selbst gehostet" }
       - { term: Straßen, value: "Sperrungen und Baustellen im Umkreis" }
@@ -100,11 +101,11 @@ sections:
     text: >-
       Die Daten kommen aus öffentlichen Quellen wie dem Deutschen
       Wetterdienst, der Warn-App NINA, den Pegeln am Rhein und den Seiten
-      der Stadt. Kein Konto, keine Werbung, nichts von Google. Auf Deutsch
-      und Englisch.
+      der Stadt. Kein Konto, keine Werbung, keine Nutzungsanalyse. Auf
+      Deutsch und Englisch.
     facts:
       - { term: Web, value: "jetzt, im Browser" }
-      - { term: Hosten, value: "ein Ordner, per FTP überall" }
+      - { term: Apps, value: "iPhone, iPad und Android, in Arbeit" }
       - { term: Sprachen, value: "Deutsch, Englisch" }
       - { term: Von, value: "Kalkar IT Solutions" }
 ---

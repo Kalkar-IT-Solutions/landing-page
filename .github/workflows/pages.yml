@@ -31,7 +31,7 @@ jobs:
       - name: Build the site
         run: hugo --gc --minify
       # Kalkar Kompakt (private repo Kalkar-IT-Solutions/kalkar-kompakt)
-      # pushes its web app, the static folder app/, to the branch
+      # pushes its web app, a Flutter build, to the branch
       # kompakt-build of this repo; it is served at /kompakt/app/, below
       # the teaser page at /kompakt/. Without that branch the site still
       # deploys.
@@ -43,7 +43,7 @@ jobs:
             git --work-tree="$dir" checkout FETCH_HEAD -- .
             # The branch carries the workflow that started this run.
             rm -rf "$dir/.github"
-            test -f "$dir/config.js" || echo "::warning::kompakt-build holds no app/ folder (no config.js)."
+            test -f "$dir/index.html" || echo "::warning::kompakt-build holds no index.html."
           else
             echo "::warning::No branch kompakt-build, deploying without /kompakt/app/."
           fi

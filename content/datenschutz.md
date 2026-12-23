@@ -7,8 +7,8 @@ Werbedienste, keine eingebetteten Inhalte Dritter. Schriften und Symbole
 liegen auf demselben Server wie die Seite. Personenbezogene Daten fallen auf
 der Seite selbst nur an drei Stellen an: beim Aufruf der Seite durch den
 Hoster, wenn Sie uns eine E-Mail schreiben und wenn Sie das Kontaktformular
-nutzen. Für die Web-App Kalkar Kompakt unter
-[kalkar-it.de/kompakt](/kompakt/) gilt zusätzlich
+nutzen. Für Kalkar Kompakt, als App und im Browser unter
+[kalkar-it.de/kompakt](/kompakt/), gilt zusätzlich
 der Abschnitt „Kalkar Kompakt“ weiter unten, für unser Kundenportal unter
 [kalkar-it.de/kundenportal](/kundenportal/) der Abschnitt „Kundenportal“, für die Apps
 [Morgenausgabe](/morgenausgabe/), [Blende](/blende/), [Rechenfaden](/rechenfaden/)
@@ -48,8 +48,8 @@ Um Missbrauch zu begrenzen, verarbeitet der Server Ihre IP-Adresse kurz; gespeic
 ## Kalkar Kompakt
 
 Kalkar Kompakt bündelt Termine, Warnungen, Wetter, Verkehr und weitere
-Informationen für Kalkar und seine Ortsteile, im Browser unter
-[kalkar-it.de/kompakt](/kompakt/).
+Informationen für Kalkar und seine Ortsteile, als App für iPhone, iPad und
+Android und im Browser unter [kalkar-it.de/kompakt](/kompakt/).
 
 **Inhalte und Server.** Die Inhalte holt ein Dienst von uns bei Supabase
 (Supabase, Inc.; Rechenzentrum in Frankfurt am Main, EU) aus öffentlichen
@@ -70,8 +70,8 @@ erhalten wie jeder Server Ihre IP-Adresse und die üblichen
 Verbindungsdaten. Rechtsgrundlage ist unser berechtigtes Interesse an
 aktuellen Wetter- und Pegeldaten (Art. 6 Abs. 1 lit. f DSGVO).
 
-**Darstellung im Browser.** Die Web-App bringt alle Programmteile und
-Schriften selbst mit und lädt sie nicht von Servern Dritter, auch nicht
+**Darstellung.** Die Apps und die Web-App bringen alle Programmteile und
+Schriften selbst mit und laden sie nicht von Servern Dritter, auch nicht
 von Google.
 
 **Melden und Prüfen.** Wenn Sie einen Termin oder einen Hinweis melden oder
@@ -84,11 +84,13 @@ Bestätigte Meldungen sind für alle sichtbar. Rechtsgrundlage ist Art. 6
 Abs. 1 lit. f DSGVO. Auf Wunsch löschen wir Ihre Meldungen; schreiben Sie
 dazu an [hi@kalkar-it.de](mailto:hi@kalkar-it.de).
 
-**Auf Ihrem Gerät.** Einstellungen wie Ihr Ortsteil und die Gerätenummer
-liegen nur im Speicher Ihres Browsers (localStorage). Erinnerungen an die
-Abfuhr gibt es als Kalenderdatei, die Ihr Gerät selbst verwaltet, ohne
-Push-Dienst. Es gibt keine Cookies, keine
-Analyse und keine Werbung.
+**Auf Ihrem Gerät.** Ihr Ortsteil, Ihr Abfuhrbezirk, gemerkte Termine und die
+Gerätenummer liegen nur auf Ihrem Gerät: im Speicher der App oder Ihres
+Browsers (localStorage). Die Erinnerung an die Abfuhr plant die App auf dem
+Gerät selbst, ohne Push-Dienst und nur, wenn Sie sie einschalten und
+Mitteilungen erlauben. Den Standort fragt Kalkar Kompakt nicht ab. Es gibt
+keine Cookies, keine Analyse und keine Werbung. Löschen Sie die App oder die
+Websitedaten, sind auch diese Angaben weg.
 
 ## Kundenportal
 
