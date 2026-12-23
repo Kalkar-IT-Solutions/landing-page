@@ -284,7 +284,7 @@ texte:
     reife: { laeuft: läuft, vorschau: Vorschau, arbeit: in Arbeit }
     projekte:
       - { key: kompakt, produkt: kalkar-kompakt, seite: /kompakt, gattung: Bürger-App, linktext: Kalkar Kompakt ansehen,
-          text: "Kalkar auf einen Blick: Warnungen, Wetter und Rhein, Abfuhrtermine, Veranstaltungen, Hofläden, Vereine und das Rathaus. Läuft im Browser auf jedem Gerät, ohne Konto. Kein Angebot der Stadt Kalkar." }
+          text: "Kalkar auf einen Blick: Warnungen, Wetter und Rhein, Abfuhrtermine, Veranstaltungen, Hofläden, Vereine und das Rathaus. Im Browser auf jedem Gerät, Apps für iPhone, iPad und Android in Arbeit. Ohne Konto. Kein Angebot der Stadt Kalkar." }
       - { key: redaktion, produkt: "", seite: /redaktion-webseiten, gattung: Webseiten-Pflege, linktext: Mehr zu Redaktion,
           text: "Webseiten, die Betriebe, Praxen und Vereine selbst pflegen: Texte, Termine und Öffnungszeiten in einfachen Formularen, jede Änderung als Version. Die Demo läuft im Browser." }
       - { key: busclear, produkt: knx, flur: knx, gattung: Busmonitor für KNX, linktext: Zu busclear.de,
