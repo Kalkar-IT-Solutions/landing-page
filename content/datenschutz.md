@@ -10,8 +10,9 @@ Hoster, wenn Sie uns eine E-Mail schreiben und wenn Sie das Kontaktformular
 nutzen. Für die Web-App Kalkar Kompakt unter
 [kalkar-it.de/kompakt](/kompakt/) gilt zusätzlich
 der Abschnitt „Kalkar Kompakt“ weiter unten, für unser Kundenportal unter
-[kalkar-it.de/kundenportal](/kundenportal/) der Abschnitt „Kundenportal“, für die App
-[Morgenausgabe](/morgenausgabe/) der Abschnitt „Morgenausgabe“.
+[kalkar-it.de/kundenportal](/kundenportal/) der Abschnitt „Kundenportal“, für die Apps
+[Morgenausgabe](/morgenausgabe/), [Blende](/blende/), [Rechenfaden](/rechenfaden/)
+und [Streuwerk](/streuwerk/) die Abschnitte mit ihrem Namen.
 
 ## Verantwortlich
 
@@ -154,6 +155,66 @@ Gerät.
 
 **Mitteilungen.** Mitteilungen und Zustellungen plant die App auf Ihrem
 Gerät, ohne Push-Dienst.
+
+**Absturzberichte.** Haben Sie in den Einstellungen Ihres Geräts erlaubt,
+Analysedaten mit App-Entwicklern zu teilen, gibt Apple uns Absturzberichte
+ohne Angaben zu Ihrer Person weiter.
+
+## Blende {#blende}
+
+Blende arbeitet mit der Fotomediathek auf Ihrem Gerät. Die App braucht kein
+Konto und schickt uns keine Daten: Wir betreiben dafür keinen Server, und es
+gibt keine Analyse-, Werbe- oder Tracking-Dienste.
+
+**Fotos.** Blende liest und ändert Fotos nur in Ihrer Mediathek und nur mit
+Ihrer Erlaubnis. Suche, Bildtexte, Bildbewertung und das Erkennen von
+Gesichtern laufen auf dem Gerät.
+
+**iCloud.** Bewertungen, Rezepte und Ergebnisse der Bildanalyse gleicht die
+App über Ihre private iCloud bei Apple ab, Namen und Gesichtsprofile nur,
+wenn Sie das einschalten. Wir haben darauf keinen Zugriff.
+
+**Orte.** Für Ortsnamen und Karten fragt die App Dienste von Apple ab. Apple
+erhält dabei die Koordinaten der Aufnahme und Ihre IP-Adresse.
+
+**Trinkgeld.** Ein freiwilliges Trinkgeld wickelt Apple ab; wir erhalten nur
+zusammengefasste Verkaufszahlen ohne Angaben zu Ihrer Person.
+
+**Absturzberichte.** Haben Sie in den Einstellungen Ihres Geräts erlaubt,
+Analysedaten mit App-Entwicklern zu teilen, gibt Apple uns Absturzberichte
+ohne Angaben zu Ihrer Person weiter.
+
+## Rechenfaden {#rechenfaden}
+
+Rechenfaden braucht kein Konto und schickt uns keine Daten. Ihre Rechnungen
+liegen auf Ihrem Gerät. Es gibt keinen Server von uns und keine Analyse-,
+Werbe- oder Tracking-Dienste.
+
+**Bluetooth.** Die App nutzt Bluetooth nur, um Werte von Ihrem
+Lasermessgerät zu übernehmen.
+
+**Rechnung beschreiben.** Vorschläge entstehen mit dem Sprachmodell von
+Apple auf Ihrem Gerät. Ihre Eingabe verlässt das Gerät dafür nicht.
+
+**Trinkgeld.** Ein freiwilliges Trinkgeld wickelt Apple ab; wir erhalten nur
+zusammengefasste Verkaufszahlen ohne Angaben zu Ihrer Person.
+
+**Absturzberichte.** Haben Sie in den Einstellungen Ihres Geräts erlaubt,
+Analysedaten mit App-Entwicklern zu teilen, gibt Apple uns Absturzberichte
+ohne Angaben zu Ihrer Person weiter.
+
+## Streuwerk {#streuwerk}
+
+Die iPhone-App Streuwerk spricht mit dem Streuwerk, das Sie selbst auf Ihrem
+Mac oder einem Server betreiben. Beiträge, Nachrichten und Zahlen liegen dort,
+nicht bei uns. Es gibt keine Analyse-, Werbe- oder Tracking-Dienste.
+
+**Mitteilungen.** Erlauben Sie Mitteilungen, meldet die App eine Kennung
+Ihres Geräts an Ihr Streuwerk; zugestellt werden sie über Apple. Sie nennen
+Plattform und Art, nicht Absender oder Text einer Nachricht.
+
+**Kamera und Face ID.** Die Kamera dient zum Scannen des QR-Codes beim
+Koppeln. Face ID prüft das System; die App erfährt nur das Ergebnis.
 
 **Absturzberichte.** Haben Sie in den Einstellungen Ihres Geräts erlaubt,
 Analysedaten mit App-Entwicklern zu teilen, gibt Apple uns Absturzberichte
