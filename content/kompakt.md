@@ -10,6 +10,9 @@ url: /kompakt/
 # The web app itself (the Flutter build of kalkar-kompakt, see
 # .github/workflows/pages.yml).
 app: app/
+# The public TestFlight link (group „Beta“) until the App Store link exists.
+# Empty: the second button leads to the first section instead.
+beta: https://testflight.apple.com/join/KFKCDTay
 
 hero:
   kennung: Bürger-App · iPhone · iPad · Android · Web
@@ -20,7 +23,8 @@ hero:
     ist. Zuerst das Wichtigste, Einzelheiten auf Antippen.
   primary: Web-App öffnen
   secondary: Was drin ist
-  note: Die Apps für iPhone, iPad und Android sind in Arbeit. Kein Angebot der Stadt Kalkar.
+  beta: Beta für iPhone und iPad
+  note: Die Beta läuft über TestFlight und öffnet, sobald Apple sie freigegeben hat. Android folgt. Kein Angebot der Stadt Kalkar.
 
 # The screens the phone in the hero runs through, from assets/kompakt/
 # (<name>-light.png and <name>-dark.png, 390 × 844 at 2x, taken from the iPhone app).
@@ -105,7 +109,7 @@ sections:
       Deutsch und Englisch.
     facts:
       - { term: Web, value: "jetzt, im Browser" }
-      - { term: Apps, value: "iPhone, iPad und Android, in Arbeit" }
+      - { term: Apps, value: "iPhone und iPad als Beta, Android in Arbeit" }
       - { term: Sprachen, value: "Deutsch, Englisch" }
       - { term: Von, value: "Kalkar IT Solutions" }
 ---
