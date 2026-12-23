@@ -6,9 +6,11 @@ description: >-
 layout: morgenausgabe
 url: /morgenausgabe/
 
-# The App Store link once the app is out; until then the hero says it
+# The App Store link once the app is out. Until then the public TestFlight
+# link (group „Extern“) leads to the beta; without either the hero says it
 # comes soon.
 store: ""
+beta: https://testflight.apple.com/join/1gVqZqzj
 
 hero:
   kennung: RSS-Reader · iPhone · iPad · Mac
@@ -19,6 +21,7 @@ hero:
     ohne Werbung, ohne Tracking.
   store: Im App Store laden
   soon: Erscheint bald im App Store
+  beta: Beta in TestFlight testen
   help: Hilfe & Kontakt
   replay: Noch einmal zustellen
 

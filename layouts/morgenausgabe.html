@@ -70,6 +70,8 @@
       <div class="hz-feld-actions ma-actions">
         {{- with $p.store }}
         <a class="hz-button hz-button--primary" href="{{ . }}">{{ $p.hero.store }}{{ partial "horizont/symbol.html" "arrow_forward" }}</a>
+        {{- else with $p.beta }}
+        <a class="hz-button hz-button--primary" href="{{ . }}">{{ $p.hero.beta }}{{ partial "horizont/symbol.html" "arrow_forward" }}</a>
         {{- else }}
         <span class="ma-soon">{{ partial "horizont/symbol.html" "schedule" }}{{ $p.hero.soon }}</span>
         {{- end }}
