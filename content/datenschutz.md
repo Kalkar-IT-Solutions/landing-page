@@ -80,17 +80,20 @@ Gerätenummer mit, die nur auf Ihrem Gerät entsteht. Gespeichert werden ein
 Hash dieser Nummer, Ihre Meldung und die Antworten; Ihre IP-Adresse wird
 nur als Hash gespeichert, der sich täglich ändert, um Missbrauch zu
 begrenzen (höchstens 5 Meldungen pro Gerät und 10 pro Adresse am Tag).
-Bestätigte Meldungen sind für alle sichtbar. Rechtsgrundlage ist Art. 6
+Bestätigte Meldungen sind für alle sichtbar. Melden Sie den Eintrag eines
+anderen als unangemessen, speichern wir auf dieselbe Weise den Hash Ihrer
+Gerätenummer, den der IP-Adresse und den gewählten Grund (höchstens 10 pro
+Gerät und 20 pro Adresse am Tag). Rechtsgrundlage ist Art. 6
 Abs. 1 lit. f DSGVO. Auf Wunsch löschen wir Ihre Meldungen; schreiben Sie
 dazu an [hi@kalkar-it.de](mailto:hi@kalkar-it.de).
 
-**Auf Ihrem Gerät.** Ihr Ortsteil, Ihr Abfuhrbezirk, gemerkte Termine und die
-Gerätenummer liegen nur auf Ihrem Gerät: im Speicher der App oder Ihres
-Browsers (localStorage). Die Erinnerung an die Abfuhr plant die App auf dem
-Gerät selbst, ohne Push-Dienst und nur, wenn Sie sie einschalten und
-Mitteilungen erlauben. Den Standort fragt Kalkar Kompakt nicht ab. Es gibt
-keine Cookies, keine Analyse und keine Werbung. Löschen Sie die App oder die
-Websitedaten, sind auch diese Angaben weg.
+**Auf Ihrem Gerät.** Ihr Ortsteil, Ihr Abfuhrbezirk, gemerkte Termine,
+ausgeblendete Einträge und die Gerätenummer liegen nur auf Ihrem Gerät: im
+Speicher der App oder Ihres Browsers (localStorage). Die Erinnerung an die
+Abfuhr plant die App auf dem Gerät selbst, ohne Push-Dienst und nur, wenn
+Sie sie einschalten und Mitteilungen erlauben. Den Standort fragt Kalkar
+Kompakt nicht ab. Es gibt keine Cookies, keine Analyse und keine Werbung.
+Löschen Sie die App oder die Websitedaten, sind auch diese Angaben weg.
 
 ## Kundenportal
 
