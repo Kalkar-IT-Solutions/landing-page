@@ -19,7 +19,7 @@
 .wann { display: inline-block; background: #a2452c; color: #fff; font-weight: 600; padding: 6px 14px; border-radius: 6px 6px 0 0; margin-bottom: 0; }
 .wort { border-top: 4px solid #a2452c; padding: 18px 0 6px; }
 .tag h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); margin-bottom: 10px; } .mehr { color: #9a4129; }
-.tag .bild { width: min(300px, 82%); margin: 14px auto 0; height: 430px; overflow: hidden; border: 7px solid #24120c; border-bottom: 0; border-radius: 44px 44px 0 0; }
+.tag .bild { width: min(300px, 82%); margin: 14px auto 0; height: 430px; clip-path: inset(-20px -40px 0); }
 .tag .bild figcaption { bottom: 0; }
 @media (min-width: 900px) { .woche { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr auto; } .tag { display: grid; grid-row: 1 / 4; grid-template-rows: subgrid; padding-top: 64px; } .tag .wort { padding-right: 32px; } .wann { justify-self: start; } .tag:nth-child(2) .wann { background: #24120c; } }
 .preis { background: #a2452c; color: #fff; padding: clamp(44px, 6vw, 84px) var(--rand); display: grid; justify-items: center; text-align: center; gap: 16px; } .preis h2 { font-size: clamp(2rem, 4.6vw, 4rem); } .preis > p { max-width: 56ch; }

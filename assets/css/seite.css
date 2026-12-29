@@ -63,7 +63,6 @@ img { display: block; max-width: 100%; }
 .ganz .bild { flex: 1 1 100%; aspect-ratio: auto; padding: 0; margin: 0; }
 .ganz .bild img { aspect-ratio: auto; height: auto; object-fit: contain; border-radius: 12px; }
 .blatt.form-handy .ganz .bild { flex: 0 1 330px; } .blatt.form-uhr .ganz .bild { flex: 0 1 300px; }
-.blatt.form-handy .ganz .bild img { border-radius: 40px; } .blatt.form-uhr .ganz .bild img { border-radius: 26%; }
 
 .hilfe { padding: clamp(56px, 7vw, 112px) var(--rand); max-width: 900px; }
 .hilfe h2 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin: 48px 0 16px; }

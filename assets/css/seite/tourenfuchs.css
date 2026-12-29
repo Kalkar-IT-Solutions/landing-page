@@ -40,11 +40,9 @@
 .rast h2, .ziel h2 { font-size: clamp(2.1rem, 4vw, 3.75rem); margin-bottom: 16px; }
 .rast .wort > p, .ziel p { font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.45; max-width: 34ch; }
 .mehr { color: #216138; }
-.bilder { display: flex; gap: 24px; } .bild { flex: 1; } .bild img { box-shadow: 0 2px 4px rgba(10, 40, 20, .16), 0 24px 50px rgba(10, 40, 20, .2); }
-.rast-1 .bilder { max-width: 520px; } .rast-1 .bild img { border-radius: 27%; border: 9px solid #12211c; }
-.rast-2 .bilder { max-width: 640px; } .rast-2 .bild img { border-radius: 42px; border: 7px solid #12211c; }
-.rast-3 .bild img { border-radius: 14px; }
-.ganz .bild img { box-shadow: none; }
+.bilder { display: flex; gap: 24px; } .bild { flex: 1; }
+.rast-1 .bilder { max-width: 520px; }
+.rast-2 .bilder { max-width: 640px; }
 .ziel { position: relative; padding: clamp(32px, 5vw, 72px); border-radius: 28px; background: #216138; color: #f2f7f0; }
 .ziel p { max-width: 56ch; margin-bottom: 24px; } .ziel .wege { margin: 0; } .ziel .knopf { background: #d96b3b; color: #200a02; }
 
@@ -68,6 +66,6 @@
   .quelle { text-align: left; }
   .rast { display: grid; gap: 30px; } .rast-0 { padding-top: 48px; } .rast-1 { padding-top: 170px; } .rast-2 { padding-top: 270px; } .rast-3 { padding-top: 170px; }
   .rast-1 .wort, .rast-3 .wort { padding-left: 40px; } .rast-2 .wort { padding-right: 40px; }
-  .bilder { gap: 12px; } .rast-1 .bild img { border-width: 6px; } .rast-2 .bild img { border-radius: 26px; border-width: 5px; }
+  .bilder { gap: 12px; }
   .ziel { margin: 160px 0 12px; }
 }

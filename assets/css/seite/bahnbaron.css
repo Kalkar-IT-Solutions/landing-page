@@ -22,7 +22,7 @@
 .welt h1, .welt h2 { position: relative; }
 
 /* Corners in steps, as the windows of the time had them. */
-.anzeige, .sprech, .bild, .blatt, .knopf, .welt .mehr { box-shadow: 0 -4px 0 #141b38, 0 4px 0 #141b38, -4px 0 0 #141b38, 4px 0 0 #141b38; }
+.anzeige, .sprech, .blatt, .knopf, .welt .mehr { box-shadow: 0 -4px 0 #141b38, 0 4px 0 #141b38, -4px 0 0 #141b38, 4px 0 0 #141b38; }
 .welt .mehr { margin: 10px 4px 4px; padding: 8px 18px; background: #ffe9b0; color: #141b38; text-decoration: none; }
 .welt .feature:hover .mehr { background: #fff; }
 .anzeige { position: sticky; z-index: 4; top: calc(100vh - 64px); top: calc(100svh - 64px); width: max-content; height: 40px; margin: 0 24px -40px auto; padding: 6px 14px; background: #fffaf0; color: #141b38; font-size: 1rem; line-height: 28px; font-variant-numeric: tabular-nums; }
@@ -48,14 +48,14 @@
 .ort { display: grid; gap: calc(var(--t) * .5) var(--t); padding: calc(var(--t) * 2.5) var(--rand) 0; }
 .welt h2 { margin-bottom: 16px; font-size: clamp(1.6rem, 8.2vw, 2.75rem); }
 .ort .wort p, .ziel p { max-width: 34ch; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.42; }
-.fenster { display: flex; justify-content: center; gap: calc(var(--t) * .5); }
+.fenster { display: flex; justify-content: center; gap: calc(var(--t) * .5); } .fenster .bild { flex: 1; min-width: 0; }
 /* The town is drawn into the map; this only holds its place. */
 .stadt { height: calc(var(--t) * 14); margin: calc(var(--t) * 1.4) calc(var(--rand) * -1) 0; }
 /* Evening around the television: the map goes dark, the train stays lit. */
 .ort-3::before { content: ""; position: absolute; z-index: -2; left: 50%; top: calc(var(--t) * -.5); bottom: calc(var(--t) * -1.5); width: 100vw; transform: translateX(-50%); background: linear-gradient(transparent, rgba(8, 11, 27, .82) 24% 78%, transparent); pointer-events: none; }
 /* The television: a frame, a foot and the board it stands on. */
 .ort-3 .fenster { display: grid; justify-items: center; gap: 0; }
-.ort-3 .bild { border: clamp(8px, 1vw, 14px) solid #0b0f22; border-bottom-width: clamp(14px, 1.7vw, 24px); box-shadow: 0 -4px 0 #aab2d0, 0 4px 0 #6d7599, -4px 0 0 #aab2d0, 4px 0 0 #6d7599, 0 -8px 0 #0b0f22, 0 8px 0 #0b0f22, -8px 0 0 #0b0f22, 8px 0 0 #0b0f22, 0 0 120px 10px rgba(170, 220, 150, .4); }
+.ort-3 .bild { width: 100%; border: clamp(8px, 1vw, 14px) solid #0b0f22; border-bottom-width: clamp(14px, 1.7vw, 24px); box-shadow: 0 -4px 0 #aab2d0, 0 4px 0 #6d7599, -4px 0 0 #aab2d0, 4px 0 0 #6d7599, 0 -8px 0 #0b0f22, 0 8px 0 #0b0f22, -8px 0 0 #0b0f22, 8px 0 0 #0b0f22, 0 0 120px 10px rgba(170, 220, 150, .4); }
 .ort-3 .fenster::before { content: ""; order: 1; width: 34%; height: 30px; margin-top: 8px; background: linear-gradient(#4a5278 0 0) center / 36% 100% no-repeat, linear-gradient(#6d7599 0 0) bottom / 100% 10px no-repeat; }
 .ort-3 .fenster::after { content: ""; order: 2; width: 92%; height: 44px; border: 4px solid #0b0f22; background: linear-gradient(#0b0f22 0 0) 50% 100% / 4px 24px no-repeat, linear-gradient(#c98a4b 0 8px, #0b0f22 8px 12px, #9a6236 12px); }
 .bild { background: #141b38; } .bild img { image-rendering: auto; }

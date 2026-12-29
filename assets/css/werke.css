@@ -1,0 +1,17 @@
+/* The portfolio (layouts/portfolio.html), on top of start.css: one product after
+   the other, words and devices changing sides, the thread between them. */
+.marke a { font-size: inherit; }
+.leiste [aria-current] { text-decoration: underline; text-decoration-color: var(--weide); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.werk { display: grid; gap: 40px; align-items: center; padding: clamp(72px, 9vw, 136px) var(--rand); }
+.werk .wort p { margin-top: 18px; max-width: 38ch; color: var(--leise); }
+.werk .wort .zeile { margin: 0 0 14px; } .zeile b { font-weight: 600; color: var(--weide); }
+.werk .wort .fakten { font-size: 1rem; color: var(--tinte); }
+.werk .wort .quelle { font-size: .875rem; }
+.schau { display: flex; justify-content: center; align-items: center; gap: clamp(18px, 2.6vw, 36px); }
+.platz { flex: 0 1 100%; min-width: 0; }
+.iphone-platz { flex-basis: 272px; } .uhr-platz { flex-basis: 210px; } .laptop-platz + .iphone-platz { flex: none; width: 21%; align-self: flex-end; margin-left: -17%; z-index: 1; }
+.kontakt .knopf { margin-top: 28px; }
+@media (min-width: 860px) {
+  .werk { grid-template-columns: 1fr 1.35fr; gap: clamp(48px, 8vw, 140px); }
+  .werk:nth-of-type(odd) { grid-template-columns: 1.35fr 1fr; } .werk:nth-of-type(odd) .wort { order: 2; }
+}

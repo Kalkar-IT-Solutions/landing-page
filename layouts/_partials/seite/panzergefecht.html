@@ -1,6 +1,7 @@
 {{- /* Panzergefecht: the page opens on a battlefield. A tank follows the
        pointer, a click fires; the row below swaps it (js/motive.js, data-feld).
-       The features are scenes from the game, edge to edge. */ -}}
+       The features are scenes: two from the game, edge to edge, the others with
+       their devices (szene in the front matter). */ -}}
 {{- $p := .Params -}}{{- $o := $p.ordner -}}{{- $erste := index $p.motiv.figuren 0 -}}
 <section class="feld" data-feld>
   <canvas aria-hidden="true"></canvas>
@@ -21,8 +22,12 @@
   <p class="sagt" aria-live="polite"><strong>{{ $erste.name }}</strong> <span>{{ $erste.text }}</span></p>
 </div>
 {{- range $i, $k := $p.wand }}
-<section class="feature szene-{{ $i }}">
-  {{- range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "100vw") }}{{ end }}
+{{- $voll := in (slice "feld" "halten") .szene }}
+<section class="feature szene-{{ .szene }}">
+  <div class="geraete">
+  {{- range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" (cond $voll "100vw" "(min-width: 900px) 60vw, 94vw") "rahmen" (cond $voll "ohne" "")) }}{{ end }}
+  {{- if eq .szene "sofa" }}{{ partial "seite/controller.html" . }}{{ end }}
+  </div>
   <div class="tafel">{{ partial "seite/feature.html" (dict "k" $k "i" $i) }}</div>
 </section>
 {{- end }}

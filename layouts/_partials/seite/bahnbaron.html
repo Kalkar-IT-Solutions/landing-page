@@ -36,7 +36,7 @@
   {{- if .karte }}{{ with index .bilder 0 }}
   <div class="stadt" data-stadt="{{ (resources.Get (printf "produkt/bahnbaron/%s.webp" .name)).RelPermalink }}" role="img" aria-label="{{ .alt }}"></div>
   {{- end }}{{ else }}
-  <div class="fenster" data-bild>{{ range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "(min-width: 1200px) 700px, 94vw") }}{{ end }}</div>
+  <div class="fenster" data-bild>{{ range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "(min-width: 1200px) 700px, 94vw" "rahmen" (cond (eq .name "fernseher") "ohne" "")) }}{{ end }}</div>
   {{- end }}
 </section>
 {{- end }}

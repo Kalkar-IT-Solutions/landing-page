@@ -19,7 +19,7 @@
 {{- $links := partial "rechtslinks.html" . -}}
 {{- $css := slice (resources.Get "css/seite.css") (resources.Get (printf "css/seite/%s.css" $ordner)) -}}
 {{- if eq $ordner "rechenfaden" }}{{ $css = $css | append (resources.Get "css/rechenfaden-demo.css") }}{{ end -}}
-{{- $css = $css | resources.Concat (printf "css/seite-%s.css" $ordner) | minify | fingerprint -}}
+{{- $css = $css | append (resources.Get "css/geraete.css") | resources.Concat (printf "css/seite-%s.css" $ordner) | minify | fingerprint -}}
 {{- $icon := partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) | resources.FromString "portfolio/favicon.svg" | minify | fingerprint -}}
 <!doctype html>
 <html lang="de">
@@ -62,7 +62,7 @@
   <h2 id="{{ $id }}-titel">{{ .satz }}</h2>
   <p>{{ .mehr | default .text }}</p>
   <div class="ganz">
-    {{- range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $ordner "bild" (dict "name" .name "alt" .alt "quelle" .quelle) "sizes" "(min-width: 900px) 1000px, 94vw" "class" "") }}{{ end }}
+    {{- range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $ordner "bild" (dict "name" .name "alt" .alt "quelle" .quelle "geraet" .geraet "leiste" .leiste) "sizes" "(min-width: 900px) 1000px, 94vw" "class" "") }}{{ end }}
   </div>
 </div>
 {{- end }}

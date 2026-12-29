@@ -12,29 +12,103 @@ kopf:
     Spiele, Apps und Werkzeuge von Kalkar IT Solutions. Vieles davon können
     Sie heute schon ausprobieren.
 
-# One entry per product, mixed on purpose: no two games, no two wide tiles
-# after each other. A row is one wide tile ("breit") or a pair of a large one
-# ("gross") and a small one; "gespiegelt" puts the picture on the left. "bild"
-# is a file in assets/portfolio/, "form" its frame: voll (fills the tile),
-# fenster (a window that runs out of the tile), geraete or handy. "quelle" is a credit under it. Colours: the world of each product,
-# on its tile only.
+# One entry per product, mixed on purpose: no two games and no two times the same
+# device after each other. "bilder" are files in assets/, each in its "geraet"
+# (assets/css/geraete.css). "quelle" is a credit.
 produkte:
-  - { id: bahnbaron, breit: true, name: Bahnbaron, form: voll, bild: bahnbaron.webp, alt: "Eine gewachsene Pixelstadt mit Häusern, Straßen und zwei Bahnstrecken, auf denen Güterzüge fahren", grund: "#1c2541", schrift: "#f4e7c5", knopf: "#d4a73a", knopf_schrift: "#1c2541",
-      satz: "Aus einem Gleis wird eine Stadt.", text: "Züge fahren lassen, Höfe und Läden verbinden, immer weiterbauen. Mit eigenem Kindermodus.", geraete: "iPhone, iPad, Android", preis: "Ohne Werbung, Vollversion einmalig", stand: Erscheint bald, link: "https://bahnbaron.app/", linktext: Bahnbaron ansehen }
-  - { id: tourenfuchs, gross: true, name: Tourenfuchs, form: voll, bild: tourenfuchs.webp, alt: "Eine Rundwanderung mit neun Wegpunkten auf der Karte, steile Abschnitte rot markiert", quelle: "Karte: © OpenStreetMap-Mitwirkende, SRTM, OpenTopoMap (CC-BY-SA)", grund: "#ffffff", schrift: "#12211c", knopf: "#216138", knopf_schrift: "#ffffff",
-      satz: "Findet den Weg auch ohne Netz.", text: "Wandern und Radfahren mit Karte, Navigation und Höhenprofil, alles offline. An jedem Abzweig tippt die Uhr ans Handgelenk.", geraete: "iPhone, iPad, Mac, Apple Watch", preis: "Kostenlos, Plus einmal 7,99 €", stand: Beta, link: "https://tourenfuchs.de/", linktext: Tourenfuchs ansehen }
-  - { id: kompakt, name: Kalkar Kompakt, form: handy, bild: kompakt.webp, alt: "Der Startbildschirm mit Wetter, Abfuhrterminen, Veranstaltungen und Hofläden", grund: "#e8906f", schrift: "#24120c", knopf: "#a2452c", knopf_schrift: "#ffffff",
-      satz: "Die ganze Stadt auf einen Blick.", text: "Wetter und Rhein, Abfuhrtermine, Veranstaltungen, Hofläden und Vereine. Kein Angebot der Stadt Kalkar.", geraete: "Browser, iPhone, iPad, Android", preis: "Kostenlos, ohne Konto", stand: Läuft, link: /kompakt/, linktext: Kalkar Kompakt ansehen }
-  - { id: morgenausgabe, name: Morgenausgabe, form: fenster, bild: morgenausgabe.webp, alt: "Die Leseansicht mit einem Artikel und der Liste neuer Beiträge", grund: "#1e6b66", schrift: "#ffffff", knopf: "#6fc7bc", knopf_schrift: "#0c2422",
-      satz: "Nachrichten, die irgendwann zu Ende sind.", text: "Ihre Lieblingsseiten als ruhige Ausgabe, jeden Tag. Ohne Konto, ohne Werbung, ohne Algorithmus.", geraete: "iPhone, iPad, Mac", preis: "Kostenlos, Plus einmal 4,99 €", stand: Beta, link: /morgenausgabe/, linktext: Morgenausgabe ansehen }
-  - { id: blende, gross: true, name: Blende, form: fenster, bild: blende.webp, alt: "Ein Bergpanorama in der Bearbeitung mit Reglern für Licht und Farbe", grund: "#14181f", schrift: "#f1f3f6", knopf: "#b7c5df", knopf_schrift: "#14181f",
-      satz: "Mehr aus Apple Fotos holen.", text: "Bewerten, filtern und bearbeiten, direkt in der eigenen Fotomediathek. Ohne Import, ohne zweiten Katalog.", geraete: "Mac, iPad, iPhone", preis: "Kostenlos, Trinkgeld freiwillig", stand: Erscheint bald, link: /blende/, linktext: Mehr zu Blende }
-  - { id: panzergefecht, breit: true, name: Panzergefecht, form: geraete, bild: panzergefecht.webp, alt: "Panzergefecht auf iPhone, iPad, Fernseher, Mac und Apple Watch", grund: "#1e2616", schrift: "#e6e2d3", knopf: "#ffb300", knopf_schrift: "#1a1405",
-      satz: "Der Letzte gewinnt.", text: "Schnelle Panzerduelle von oben: allein, gegeneinander oder im Trupp gegen Wellen. Läuft sofort im Browser.", geraete: "Browser, iPhone, iPad, Mac, Android", preis: "Ohne Werbung, ohne Anmeldung", stand: Jetzt spielbar, link: "https://panzergefecht.de/", linktext: Jetzt spielen }
-  - { id: busclear, gross: true, name: Busclear, form: fenster, bild: busclear.webp, alt: "Die Übersicht einer KNX-Anlage mit Helligkeit, Wetter und einem Hinweis auf eine Auffälligkeit", grund: "#e8f2dc", schrift: "#12200a", knopf: "#437f18", knopf_schrift: "#ffffff",
-      satz: "Sehen, was im Smart Home wirklich passiert.", text: "Zeigt jedes Telegramm auf dem KNX-Bus im Klartext, ordnet es dem ETS-Projekt zu und findet Fehler in der Anlage.", geraete: "Home Assistant, Linux, iPhone, iPad, Mac, Android", preis: "Kostenlos, Plus ab 24,99 € im Jahr", stand: Läuft, link: "https://busclear.de/", linktext: Busclear ansehen }
-  - { id: rechenfaden, name: Rechenfaden, form: fenster, bild: rechenfaden.webp, alt: "Ein Fundament als verbundene Rechnung: Länge, Breite und Preise hängen mit Fäden zusammen", grund: "#6cb4ff", schrift: "#0a1e38", knopf: "#0062cc", knopf_schrift: "#ffffff",
-      satz: "Ändert sich eine Zahl, rechnet alles mit.", text: "Für Wandfarbe, Terrasse, Bad und Stromkosten, also für alles, was mehr als eine Zeile braucht.", geraete: "iPhone, iPad, Mac", preis: "Kostenlos, Trinkgeld freiwillig", stand: Beta, link: /rechenfaden/, linktext: Rechenfaden ausprobieren }
+  - id: bahnbaron
+    name: "Bahnbaron"
+    stand: "Erscheint bald"
+    satz: "Aus einem Gleis wird eine Stadt."
+    text: "Züge fahren lassen, Höfe und Läden verbinden, immer weiterbauen. Mit eigenem Kindermodus."
+    geraete: "iPhone, iPad, Android"
+    preis: "Ohne Werbung, Vollversion einmalig"
+    link: "https://bahnbaron.app/"
+    linktext: "Bahnbaron ansehen"
+    bilder:
+      - { geraet: tablet, bild: produkt/bahnbaron/stadt.webp, alt: "Eine gewachsene Pixelstadt mit Häusern, Straßen und zwei Bahnstrecken, auf denen Güterzüge fahren" }
+  - id: tourenfuchs
+    name: "Tourenfuchs"
+    stand: "Beta"
+    satz: "Findet den Weg auch ohne Netz."
+    text: "Wandern und Radfahren mit Karte, Navigation und Höhenprofil, alles offline. An jedem Abzweig tippt die Uhr ans Handgelenk."
+    geraete: "iPhone, iPad, Mac, Apple Watch"
+    preis: "Kostenlos, Plus einmal 7,99 €"
+    link: "https://tourenfuchs.de/"
+    linktext: "Tourenfuchs ansehen"
+    quelle: "Karte: © OpenStreetMap-Mitwirkende, SRTM, OpenTopoMap (CC-BY-SA)"
+    bilder:
+      - { geraet: iphone, bild: produkt/tourenfuchs/h-navigation.webp, alt: "Navigation auf einer Rundwanderung: in 200 Metern rechts" }
+      - { geraet: uhr, bild: produkt/tourenfuchs/uhr.webp, alt: "Derselbe Abzweig auf der Apple Watch" }
+  - id: morgenausgabe
+    name: "Morgenausgabe"
+    stand: "Beta"
+    satz: "Nachrichten, die irgendwann zu Ende sind."
+    text: "Ihre Lieblingsseiten als ruhige Ausgabe, jeden Tag. Ohne Konto, ohne Werbung, ohne Algorithmus."
+    geraete: "iPhone, iPad, Mac"
+    preis: "Kostenlos, Plus einmal 4,99 €"
+    link: "/morgenausgabe/"
+    linktext: "Morgenausgabe ansehen"
+    bilder:
+      - { geraet: laptop, bild: produkt/morgenausgabe/lesen.webp, alt: "Die Leseansicht mit einem Artikel und der Liste neuer Beiträge" }
+  - id: kompakt
+    name: "Kalkar Kompakt"
+    stand: "Läuft"
+    satz: "Die ganze Stadt auf einen Blick."
+    text: "Wetter und Rhein, Abfuhrtermine, Veranstaltungen, Hofläden und Vereine. Kein Angebot der Stadt Kalkar."
+    geraete: "Browser, iPhone, iPad, Android"
+    preis: "Kostenlos, ohne Konto"
+    link: "/kompakt/"
+    linktext: "Kalkar Kompakt ansehen"
+    bilder:
+      - { geraet: iphone, bild: produkt/kompakt/h-start.webp, alt: "Der Startbildschirm mit Wetter, Abfuhrterminen, Veranstaltungen und Hofläden" }
+      - { geraet: iphone, bild: produkt/kompakt/h-termine.webp, alt: "Die nächsten Veranstaltungen in Kalkar" }
+  - id: blende
+    name: "Blende"
+    stand: "Erscheint bald"
+    satz: "Mehr aus Apple Fotos holen."
+    text: "Bewerten, filtern und bearbeiten, direkt in der eigenen Fotomediathek. Ohne Import, ohne zweiten Katalog."
+    geraete: "Mac, iPad, iPhone"
+    preis: "Kostenlos, Trinkgeld freiwillig"
+    link: "/blende/"
+    linktext: "Mehr zu Blende"
+    bilder:
+      - { geraet: laptop, bild: portfolio/blende.webp, alt: "Ein Bergpanorama in der Bearbeitung mit Reglern für Licht und Farbe" }
+  - id: rechenfaden
+    name: "Rechenfaden"
+    stand: "Beta"
+    satz: "Ändert sich eine Zahl, rechnet alles mit."
+    text: "Für Wandfarbe, Terrasse, Bad und Stromkosten, also für alles, was mehr als eine Zeile braucht."
+    geraete: "iPhone, iPad, Mac"
+    preis: "Kostenlos, Trinkgeld freiwillig"
+    link: "/rechenfaden/"
+    linktext: "Rechenfaden ausprobieren"
+    bilder:
+      - { geraet: iphone, bild: produkt/rechenfaden/h-zettel.webp, alt: "Eine Badsanierung als Zettel, Zeile für Zeile" }
+      - { geraet: iphone, bild: produkt/rechenfaden/h-flaeche.webp, alt: "Wandfarbe als Karten, die Fäden verbinden" }
+  - id: panzergefecht
+    name: "Panzergefecht"
+    stand: "Jetzt spielbar"
+    satz: "Der Letzte gewinnt."
+    text: "Schnelle Panzerduelle von oben: allein, gegeneinander oder im Trupp gegen Wellen. Läuft sofort im Browser."
+    geraete: "Browser, iPhone, iPad, Mac, Apple TV, Apple Watch, Android"
+    preis: "Ohne Werbung, ohne Anmeldung"
+    link: "https://panzergefecht.de/"
+    linktext: "Jetzt spielen"
+    bilder:
+      - { geraet: laptop, bild: produkt/panzergefecht/gefecht.webp, alt: "Ein Gefecht in der Wüste von oben" }
+      - { geraet: iphone, bild: produkt/panzergefecht/h-gefecht.webp, alt: "Dasselbe Spiel auf dem iPhone mit zwei Sticks" }
+  - id: busclear
+    name: "Busclear"
+    stand: "Läuft"
+    satz: "Sehen, was im Smart Home wirklich passiert."
+    text: "Zeigt jedes Telegramm auf dem KNX-Bus im Klartext, ordnet es dem ETS-Projekt zu und findet Fehler in der Anlage."
+    geraete: "Home Assistant, Linux, iPhone, iPad, Mac, Android"
+    preis: "Kostenlos, Plus ab 24,99 € im Jahr"
+    link: "https://busclear.de/"
+    linktext: "Busclear ansehen"
+    bilder:
+      - { geraet: tablet, bild: produkt/busclear/hero-ipad.webp, alt: "Die Übersicht einer KNX-Anlage mit Helligkeit, Wetter und einem Hinweis auf eine Auffälligkeit" }
 
 auftrag:
   titel: Und was fehlt bei Ihnen?
@@ -42,12 +116,4 @@ auftrag:
     Alles hier ist selbst entworfen, entwickelt und gestaltet. Genauso
     entsteht, was Sie brauchen. Kundenprojekte stehen hier noch keine, denn das
     Unternehmen gibt es erst seit November 2026.
-  leistungen:
-    - { name: Apps und Software, text: "Vom kleinen Helfer für die Verwaltung bis zur App fürs Handy." }
-    - { name: Webseiten, text: "Für Betriebe, Höfe und Vereine, mit Hosting und Pflege." }
-    - { name: Smart Home, text: "Home Assistant und KNX, von der Beratung bis zur Übergabe." }
-    - { name: 3D-Druck, text: "Gehäuse und Ersatzteile, die es nicht mehr zu kaufen gibt." }
-  knopf: Projekt besprechen
-  betreff: Projekt besprechen
-  zurueck: Alle Leistungen
 ---

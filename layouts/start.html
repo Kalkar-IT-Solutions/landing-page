@@ -8,32 +8,7 @@
 {{- $p := .Params -}}
 {{- $mail := site.Params.contactMail -}}
 {{- $tel := "+4915781286921" -}}
-{{- $css := resources.Get "css/start.css" | minify | fingerprint -}}
-{{- $js := slice (resources.Get "js/faden.js") (resources.Get "js/druck.js") | resources.Concat "js/start.js" | minify | fingerprint -}}
-{{- $icon := partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) | resources.FromString "portfolio/favicon.svg" | minify | fingerprint -}}
-<!doctype html>
-<html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{{ .Title }} · Kalkar IT</title>
-  <meta name="description" content="{{ .Description }}">
-  <link rel="canonical" href="{{ .Permalink }}">
-  <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="{{ .Title }}">
-  <meta property="og:description" content="{{ .Description }}">
-  <meta property="og:url" content="{{ .Permalink }}">
-  <link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
-  <link rel="preload" as="font" type="font/woff2" href="{{ "fonts/MonaSans/MonaSans-SemiBold.woff2" | relURL }}" crossorigin>
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-</head>
-<body>
-<a class="sprung" href="#inhalt">Zum Inhalt</a>
-<header class="leiste">
-  <p class="marke"><span aria-hidden="true">&gt;</span> Kalkar IT</p>
-  <a href="{{ "portfolio/" | relURL }}">Portfolio</a>
-  <a class="tel" href="tel:{{ $tel }}"><span class="nummer">0157 81286921</span><span class="kurz">Anrufen</span></a>
-</header>
+{{ partial "start/kopf.html" (dict "page" .) }}
 <main id="inhalt">
   <svg class="faden" aria-hidden="true"></svg>
   <section class="auftakt">
@@ -69,10 +44,4 @@
     {{ partial "kontakt-form.html" (dict "form" site.Home.Params.form "id" "start" "page" "/" "notes" true) }}
   </section>
 </main>
-<footer class="fuss">
-  <p>Kalkar IT Solutions, Kalkar am Niederrhein</p>
-  <p><a href="{{ "portfolio/" | relURL }}">Portfolio</a>{{ range slice "impressum" "datenschutz" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}</p>
-</footer>
-<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
-</body>
-</html>
+{{ partial "start/fuss.html" (dict "page" . "js" (slice "faden" "druck")) }}

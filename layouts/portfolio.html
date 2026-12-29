@@ -1,76 +1,49 @@
 {{- /*
-  The portfolio (content/portfolio.md): one wall of tiles, a tile per product,
-  each in the colours of its own world with a real picture of it. The page
-  stands on its own on purpose: no component, token or navigation of Horizont,
-  only its font files (static/fonts) and the app icons. No script.
+  The portfolio (content/portfolio.md), cut from the same cloth as the start page
+  (layouts/start.html): its bar, its type, its horizon, its devices. The thread
+  leaves the desk again and runs from product to product, building each one up
+  (assets/js/faden.js), down to the question what is missing at yours.
 */ -}}
 {{- $p := .Params -}}
 {{- $mail := site.Params.contactMail -}}
-{{- $anfrage := printf "mailto:%s?subject=%s" $mail (replace ($p.auftrag.betreff | urlquery) "+" "%20") -}}
-{{- $css := resources.Get "css/portfolio.css" | minify | fingerprint -}}
-{{- $icon := partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) | resources.FromString "portfolio/favicon.svg" | minify | fingerprint -}}
-<!doctype html>
-<html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{{ .Title }} · {{ site.Title }}</title>
-  <meta name="description" content="{{ .Description }}">
-  <link rel="canonical" href="{{ .Permalink }}">
-  <meta name="theme-color" content="#f7f6f1">
-  <meta property="og:title" content="{{ .Title }} · {{ site.Title }}">
-  <meta property="og:description" content="{{ .Description }}">
-  <meta property="og:url" content="{{ .Permalink }}">
-  <link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
-  <link rel="preload" as="font" type="font/woff2" href="{{ "fonts/MonaSans/MonaSansDisplayExpanded-Black.woff2" | relURL }}" crossorigin>
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-</head>
-<body>
-<a class="sprung" href="#inhalt">Zum Inhalt</a>
-<header class="leiste">
-  <a class="marke" href="{{ "/" | relURL }}"><span aria-hidden="true">&gt;</span> Kalkar IT</a>
-  <a class="leistungen" href="{{ "/" | relURL }}">{{ $p.auftrag.zurueck }}</a>
-  <a class="knopf knopf-klein" href="{{ $anfrage | safeURL }}">{{ $p.auftrag.knopf }}</a>
-</header>
+{{ partial "start/kopf.html" (dict "page" .) }}
 <main id="inhalt">
-  <div class="auftakt">
-    <h1>{{ $p.kopf.titel }}</h1>
-    <p>{{ $p.kopf.text }}</p>
-  </div>
-  {{- $erstes := true }}
-  <div class="wand">
-      {{- range $p.produkte }}
-      <article class="kachel form-{{ .form }}{{ if .breit }} breit{{ end }}{{ if .gross }} gross{{ end }}{{ if .gespiegelt }} gespiegelt{{ end }}" id="{{ .id }}" style="{{ printf "--grund:%s;--schrift:%s;--knopf:%s;--knopf-schrift:%s" .grund .schrift .knopf .knopf_schrift | safeCSS }}">
-        <div class="wort">
-          <p class="zeile"><strong>{{ .name }}</strong> <span class="stand">{{ .stand }}</span></p>
-          <h2>{{ .satz }}</h2>
-          <p class="text">{{ .text }}</p>
-          <p class="fakten">{{ .geraete }}{{ with .preis }}<br>{{ . }}{{ end }}</p>
-          <a class="knopf" href="{{ .link }}">{{ .linktext }}</a>
-        </div>
-        {{- if .bild }}
-        {{- $b := resources.Get (printf "portfolio/%s" .bild) }}
-        <figure class="bild"><img src="{{ $b.RelPermalink }}"
-          {{- if gt $b.Width 900 }}{{ $klein := $b.Resize "900x webp q80" }} srcset="{{ $klein.RelPermalink }} 900w, {{ $b.RelPermalink }} {{ $b.Width }}w" sizes="(min-width: 900px) 62vw, 100vw"{{ end }} width="{{ $b.Width }}" height="{{ $b.Height }}" alt="{{ .alt }}"
-          {{- if $erstes }} fetchpriority="high"{{ $erstes = false }}{{ else }} loading="lazy"{{ end }} decoding="async">{{ with .quelle }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
-        {{- end }}
-      </article>
+  <svg class="faden" aria-hidden="true"></svg>
+  <section class="auftakt">
+    <div class="wort">
+      <h1>{{ $p.kopf.titel }}</h1>
+      <p>{{ $p.kopf.text }}</p>
+    </div>
+    <div class="buche" aria-hidden="true">{{ partial "beech.html" (dict "crown" "currentColor") | safeHTML }}</div>
+    <div class="leute" aria-hidden="true">{{ partial "people.html" (dict "body" "currentColor" "device" "#ba5236") | safeHTML }}</div>
+  </section>
+  {{- range $p.produkte }}
+  <section class="werk" id="{{ .id }}">
+    <div class="wort">
+      <p class="zeile"><b>{{ .name }}</b> {{ .stand }}</p>
+      <h2>{{ .satz }}</h2>
+      <p>{{ .text }}</p>
+      <p class="fakten">{{ .geraete }}<br>{{ .preis }}</p>
+      <a class="link" href="{{ .link }}">{{ .linktext }}</a>
+      {{- with .quelle }}<p class="quelle">{{ . }}</p>{{ end }}
+    </div>
+    <div class="schau schau-{{ len .bilder }}">
+      {{- range .bilder }}
+      {{- $b := resources.Get .bild }}{{ if not $b }}{{ errorf "portfolio: %s fehlt" .bild }}{{ end }}
+      <div class="platz {{ .geraet }}-platz">{{ partial "geraet.html" (dict "art" .geraet "bild" $b "alt" .alt "bau" true) }}</div>
       {{- end }}
-  </div>
-  <section class="auftrag" id="auftrag" aria-labelledby="auftrag-titel">
-    <h2 id="auftrag-titel">{{ $p.auftrag.titel }}</h2>
-    <p class="auftrag-text">{{ $p.auftrag.text }}</p>
-    <dl>
-      {{- range $p.auftrag.leistungen }}
-      <div><dt>{{ .name }}</dt><dd>{{ .text }}</dd></div>
-      {{- end }}
-    </dl>
-    <p class="auftrag-wege"><a class="knopf" href="{{ $anfrage | safeURL }}">{{ $p.auftrag.knopf }}</a> <a class="link" href="{{ "/" | relURL }}">{{ $p.auftrag.zurueck }}</a></p>
+    </div>
+  </section>
+  {{- end }}
+  <section class="kontakt" id="kontakt">
+    <div class="wort">
+      <h2>{{ $p.auftrag.titel }}</h2>
+      <p>{{ $p.auftrag.text }}</p>
+    </div>
+    <div class="wort">
+      <p class="wege"><a href="tel:+4915781286921">0157 81286921</a><br><a href="mailto:{{ $mail }}">{{ $mail }}</a></p>
+      <a class="knopf" href="{{ "/#kontakt" | relURL }}">Nachricht schreiben</a>
+    </div>
   </section>
 </main>
-<footer class="fuss">
-  <p>{{ site.Title }} · Inhaber Daniel Bocksteger · Kalkar am Niederrhein</p>
-  <p><a href="mailto:{{ $mail }}">{{ $mail }}</a>{{ range slice "impressum" "datenschutz" }}{{ with site.GetPage . }} <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}</p>
-</footer>
-</body>
-</html>
+{{ partial "start/fuss.html" (dict "page" . "js" (slice "faden")) }}

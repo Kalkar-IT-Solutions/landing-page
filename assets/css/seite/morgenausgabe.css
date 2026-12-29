@@ -10,7 +10,7 @@
 .aufmacher h1 { font-size: clamp(2.3rem, 5vw, 4.4rem); } .aufmacher .text { margin: 18px 0 22px; font-size: 1.25rem; max-width: 40ch; }
 .gross { border-top: 1px solid; padding: 24px 0 40px; } .gross .wort { margin-top: 20px; }
 .gross h2 { font-size: clamp(1.9rem, 3.6vw, 3.2rem); }
-.feature .bild img { filter: saturate(.9); border: 1px solid #c9c5bb; }
+.feature .bild img { filter: saturate(.9); }
 .spalten { border-block: 1px solid; } .spalten > * { padding: 24px 0 32px; }
 .spalten h2 { font-size: clamp(1.6rem, 2.2vw, 2rem); margin-bottom: 10px; } .spalten .bild { max-width: 270px; margin: 18px auto 0; }
 .mehr { color: #1b6661; }

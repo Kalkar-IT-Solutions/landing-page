@@ -1,7 +1,8 @@
 /* The red thread of the start page is a filament. It leaves the laptop under the
    beech and runs down the page as one scrolls; what it reaches gets built: the
    app, then the website. Each adds a thread of its own, and all three end in the
-   head that prints the town hall (druck.js). */
+   head that prints the town hall (druck.js). On the portfolio one thread runs from
+   product to product down to the last question. */
 (function () {
   'use strict';
   var main = document.querySelector('main'), svg = document.querySelector('.faden');
@@ -21,12 +22,11 @@
     }
     return d + 'L' + c[c.length - 1];
   }
-  function lay() {
-    var desk = rect('.leute'), k = desk.w / 55, phones = rect('.handys .geraet:last-of-type'), first = rect('.handys .geraet'), web = rect('.laptop');
+  /* The way down the start page: corners, where the second and third thread join, the end. */
+  function home(from, W, wide, edge) {
+    var phones = rect('.handys .geraet:last-of-type'), first = rect('.handys .geraet'), web = rect('.laptop');
     var press = rect('.druck'), soft = rect('#software'), site = rect('#webseiten'), stage = rect('#druck');
-    var W = main.clientWidth, wide = W >= 860, mid = press.l + press.w / 2, edge = W - 11, gap = wide ? 9 : 6, out = web.w * 0.06 + 34, x, c, probe, n, i, len, cuts;
-    /* over the edge of the desk and down to the ground */
-    c = [[desk.l + 28 * k, desk.t + 39 * k], [desk.l + 34.9 * k, desk.t + 39 * k], [desk.l + 34.9 * k, soft.t + 40]];
+    var mid = press.l + press.w / 2, out = web.w * 0.06 + 34, c = from(soft.t + 40), x;
     if (wide) {
       x = first.l + first.w / 2;
       c.push([x, soft.t + 40], [x, first.t + first.h / 2], [phones.l + phones.w / 2, first.t + first.h / 2], [phones.l + phones.w / 2, site.t]);
@@ -36,13 +36,30 @@
       c.push([edge, soft.t + 40], [edge, phones.t + phones.h * 0.4], [phones.l + phones.w / 2, phones.t + phones.h * 0.4], [phones.l + phones.w / 2, phones.t + phones.h * 0.7], [edge, phones.t + phones.h * 0.7]);
       c.push([edge, web.t + web.h * 0.3], [web.r - 60, web.t + web.h * 0.3], [web.r - 60, web.t + web.h * 0.75], [edge, web.t + web.h * 0.75], [edge, stage.t - 50], [mid, stage.t - 50], [mid, stage.t]);
     }
-    svg.style.height = stage.t + 'px'; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + stage.t);
-    probe = document.createElementNS(NS, 'path'); probe.setAttribute('d', round(c)); len = probe.getTotalLength(); n = Math.ceil(len / 5);
+    return { c: c, end: stage.t, joins: [wide ? phones.t + phones.h / 2 : phones.t + phones.h * 0.5, web.t + web.h * 0.6] };
+  }
+  /* The portfolio: down through every device and across in the gap between two. */
+  function works(from, W, wide, edge) {
+    var all = [].slice.call(document.querySelectorAll('.werk')), end = rect('.kontakt').t, c = from(rect('.werk').t + 40), x;
+    all.forEach(function (w, i) {
+      var top = rect('#' + w.id).t, d = rect('#' + w.id + ' .geraet');
+      x = d.l + d.w / 2;
+      if (wide) c.push([x, i ? top : top + 40], [x, i < all.length - 1 ? rect('#' + all[i + 1].id).t : end]);
+      else c.push([edge, i ? top : top + 40], [edge, d.t + d.h * 0.35], [x, d.t + d.h * 0.35], [x, d.t + d.h * 0.65], [edge, d.t + d.h * 0.65]);
+    });
+    if (!wide) c.push([edge, end]);
+    return { c: c, end: end, joins: [] };
+  }
+  function lay() {
+    var W = main.clientWidth, wide = W >= 860, edge = W - 11, gap = wide ? 9 : 6, desk = rect('.leute'), k = desk.w / 55, way, x, probe, n, i, len;
+    /* over the edge of the desk and down to the ground */
+    way = (document.querySelector('.werk') ? works : home)(function (y) { return [[desk.l + 28 * k, desk.t + 39 * k], [desk.l + 34.9 * k, desk.t + 39 * k], [desk.l + 34.9 * k, y]]; }, W, wide, edge);
+    svg.style.height = way.end + 'px'; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + way.end);
+    probe = document.createElementNS(NS, 'path'); probe.setAttribute('d', round(way.c)); len = probe.getTotalLength(); n = Math.ceil(len / 5);
     points = []; for (i = 0; i <= n; i++) { x = probe.getPointAtLength(len * i / n); points.push([x.x, x.y]); }
     /* the lowest point so far: the thread may run level, the tip never waits for it */
     var low = 0; points.forEach(function (p, i) { low = Math.max(low, p[1]); p[2] = low + i * 0.0001; });
-    cuts = [0, start(wide ? phones.t + phones.h / 2 : phones.t + phones.h * 0.5), start(web.t + web.h * 0.6)];
-    svg.replaceChildren(); strands = [['f-schiefer', cuts[1], -gap], ['f-licht', cuts[2], gap], ['f-ziegel', 0, 0]].map(function (s) {
+    svg.replaceChildren(); strands = way.joins.map(function (y, i) { return [['f-schiefer', 'f-licht'][i], start(y), i ? gap : -gap]; }).concat([['f-ziegel', 0, 0]]).map(function (s) {
       var line = document.createElementNS(NS, 'polyline'); line.setAttribute('class', s[0]); svg.append(line);
       return { line: line, from: s[1], pts: points.map(function (p, i) {
         var a = points[Math.max(0, i - 1)], b = points[Math.min(points.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;

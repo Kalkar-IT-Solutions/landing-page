@@ -40,8 +40,8 @@ wand:
     text: Im Demo-Haus haben von 32 Adressen 31 geantwortet. Welche schweigt, zeigt ein Tipp auf „Stumm“.
     mehr: Für Elektriker ist das der schnelle Weg zur Übergabe, das Protokoll kommt als PDF mit Unterschriftsfeld. Später findet dieselbe Prüfung den Fühler, der seit Dienstag schweigt, und den Taster, der das falsche Format schickt. Baust du gerade erst, führt „Haus planen“ vom Wunsch über jeden Raum zu Unterlagen, mit denen dein Elektriker etwas anfangen kann.
     bilder:
-      - { name: commissioning-phone, alt: "Die Checkliste zur Inbetriebnahme, 32 von 32 beantwortet" }
-      - { name: health-phone, alt: "Die Gesundheitsprüfung: 31 von 32 Adressen haben geantwortet" }
+      - { name: commissioning-phone, leiste: "#f5f8f0", alt: "Die Checkliste zur Inbetriebnahme, 32 von 32 beantwortet" }
+      - { name: health-phone, leiste: "#f5f8f0", alt: "Die Gesundheitsprüfung: 31 von 32 Adressen haben geantwortet" }
   - form: handy
     satz: Und mit Home Assistant?
     text: Busclear macht aus deinem ETS-Projekt die Einträge für Licht, Rollladen und Heizung. Du wählst aus, was du übernehmen willst.
@@ -49,7 +49,7 @@ wand:
     # A plain button on purpose: the official badge carries the Home Assistant
     # logo, which needs a written permission on the page of a paid product.
     knopf: { text: Add-on hinzufügen, link: "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fregetskcob%2FBusclear" }
-    bilder: [{ name: homeassistant-phone, alt: "64 Entitäten für Home Assistant aus dem ETS-Projekt, nach Typ und Raum auswählbar" }]
+    bilder: [{ name: homeassistant-phone, leiste: "#f5f8f0", alt: "64 Entitäten für Home Assistant aus dem ETS-Projekt, nach Typ und Raum auswählbar" }]
 
 preis:
   titel: Und was kostet das?
