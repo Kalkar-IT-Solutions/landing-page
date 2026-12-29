@@ -2,13 +2,14 @@
   The start page of Kalkar IT: who, what, how to reach. Three services, each
   with one picture, IT help as one sentence. The beech and the two at the desk
   open the page; the town hall of Kalkar is printed on a canvas beside the third
-  service (assets/js/druck.js). The words are in the front matter.
+  service (assets/js/druck.js), fed by the thread that runs down the page
+  (assets/js/faden.js). The words are in the front matter.
 */ -}}
 {{- $p := .Params -}}
 {{- $mail := site.Params.contactMail -}}
 {{- $tel := "+4915781286921" -}}
 {{- $css := resources.Get "css/start.css" | minify | fingerprint -}}
-{{- $js := resources.Get "js/druck.js" | minify | fingerprint -}}
+{{- $js := slice (resources.Get "js/faden.js") (resources.Get "js/druck.js") | resources.Concat "js/start.js" | minify | fingerprint -}}
 {{- $icon := partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) | resources.FromString "portfolio/favicon.svg" | minify | fingerprint -}}
 <!doctype html>
 <html lang="de">
@@ -33,6 +34,7 @@
   <a class="tel" href="tel:{{ $tel }}">0157 81286921</a>
 </header>
 <main id="inhalt">
+  <svg class="faden" aria-hidden="true"></svg>
   <section class="auftakt">
     <div class="wort">
       <h1>{{ replace $p.kopf.titel "3D-Druck" "<span>3D-Druck</span>" | safeHTML }}</h1>
@@ -40,10 +42,11 @@
       <a class="knopf" href="#kontakt">Nachricht schreiben</a>
     </div>
     <div class="buche" aria-hidden="true">{{ partial "beech.html" (dict "crown" "currentColor") | safeHTML }}</div>
-    <div class="leute" aria-hidden="true">{{ partial "people.html" (dict "body" "currentColor" "device" "#e9a13b") | safeHTML }}</div>
+    <div class="leute" aria-hidden="true">{{ partial "people.html" (dict "body" "currentColor" "device" "#ba5236") | safeHTML }}</div>
   </section>
   {{- range $p.leistungen }}
   <section class="leistung" id="{{ .id }}">
+    <div class="halt">
     <div class="wort">
       <h2>{{ .titel }}</h2>
       <p>{{ .text }}</p>
@@ -52,6 +55,7 @@
       {{- end }}
     </div>
     {{ partial (printf "start/%s.html" .id) $ }}
+    </div>
   </section>
   {{- end }}
   <p class="nebenbei">{{ $p.nebenbei }}</p>

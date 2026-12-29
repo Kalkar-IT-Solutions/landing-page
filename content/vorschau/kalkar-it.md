@@ -2,7 +2,7 @@
 title: Software, Webseiten und 3D-Druck aus Kalkar
 description: >-
   Kalkar IT entwickelt Software und Webseiten nach Maß, übernimmt das Hosting
-  und druckt Ersatzteile in 3D. Ein Ansprechpartner aus Kalkar.
+  und druckt in 3D, vom Werbematerial bis zum Ersatzteil. Ein Ansprechpartner aus Kalkar.
 layout: start
 draft: true
 # The new start page, still a draft. When approved, its front matter and layout
@@ -19,8 +19,8 @@ leistungen:
     titel: Webseiten, um die Sie sich nicht kümmern müssen.
     text: Ich gestalte und baue Ihre Seite, bringe sie ins Netz und halte sie aktuell. Hosting, Adresse und E-Mail kommen aus einer Hand.
   - id: druck
-    titel: Das Teil gibt es nicht mehr? Ich drucke es.
-    text: Ersatzteile, Halterungen und Gehäuse, auch als Einzelstück. Bringen Sie das kaputte Teil mit oder eine Skizze.
+    titel: Drucken lässt sich (fast) alles.
+    text: Egal ob Werbematerial für Verein und Firma, Dekoration für zuhause oder Ersatzteile. Auch als Einzelstück, nach einer Skizze oder dem kaputten Teil.
 nebenbei: Und wenn der Computer streikt oder das WLAN nicht reicht, helfe ich auch.
 kontakt:
   titel: Erzählen Sie mir davon.

@@ -2,7 +2,7 @@
    brick is what comes off the printer. */
 @font-face { font-family: "Mona"; src: url("../fonts/MonaSans/MonaSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Mona"; src: url("../fonts/MonaSans/MonaSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-:root { --tinte: #161a14; --leise: #596054; --weide: #3f6b35; --ziegel: #b5492c; --rand: clamp(20px, 5vw, 80px); color-scheme: light; }
+:root { --tinte: #161a14; --leise: #596054; --weide: #3f6b35; --ziegel: #ba5236; --rand: clamp(20px, 5vw, 80px); color-scheme: light; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { background: #fff; color: var(--tinte); font: 400 1.1875rem/1.55 "Mona", system-ui, sans-serif; overflow-x: clip; }
@@ -13,6 +13,10 @@ h1, h2 { font-weight: 600; letter-spacing: -.03em; line-height: 1.06; text-wrap:
 h1 { font-size: clamp(2.5rem, 5.4vw, 5.25rem); }
 h1 span { white-space: nowrap; }
 h2 { font-size: clamp(1.9rem, 3.4vw, 3.25rem); }
+main { position: relative; }
+.faden { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.f-ziegel { stroke: #ba5236; } .f-schiefer { stroke: #4e606e; } .f-licht { stroke: #f0b24a; }
+figure, .wort { position: relative; }
 .sprung { position: absolute; left: -999px; }
 .sprung:focus { left: 12px; top: 12px; z-index: 9; background: var(--tinte); color: #fff; padding: 12px 16px; }
 
@@ -33,18 +37,27 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 3.25rem); }
 .auftakt svg { display: block; width: 100%; height: auto; }
 .buche { position: absolute; bottom: 0; right: -9%; width: min(82vw, 400px); color: var(--weide); }
 .leute { position: absolute; bottom: 0; left: var(--rand); width: min(34vw, 170px); color: var(--tinte); }
-.druck { width: 100%; aspect-ratio: 1.12; cursor: grab; touch-action: pan-y; }
+/* The print stays in view while it grows; the threads come in from the top edge. */
+#druck { padding-block: 0; min-height: 230svh; }
+#druck .halt { position: sticky; top: 0; height: 100svh; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; padding-bottom: 24px; }
+#druck figure { order: -1; height: 100%; display: flex; flex-direction: column; }
+.druck { flex: 1; min-height: 0; width: 100%; cursor: grab; touch-action: pan-y; }
+#druck figcaption { margin-top: 0; }
 .druck:active { cursor: grabbing; }
 
-.leistung { display: grid; gap: 40px; align-items: center; padding: clamp(56px, 8vw, 120px) var(--rand); }
+.leistung { padding: clamp(88px, 11vw, 168px) var(--rand); }
+.halt { display: grid; gap: 40px; align-items: center; }
 .leistung .wort p { margin-top: 20px; max-width: 36ch; color: var(--leise); }
 figure { min-width: 0; }
 figcaption { margin-top: 18px; font-size: .9375rem; color: var(--leise); }
+/* What the thread reaches gets built: an empty frame that fills from the top (--p). */
+.bau { --p: 1; position: relative; overflow: hidden; background: #e9ede5; }
+.bau img { width: 100%; height: auto; clip-path: inset(0 0 calc((1 - var(--p)) * 100%) 0); }
+.bau.im-bau::after { content: ""; position: absolute; inset: calc(var(--p) * 100%) 0 auto; height: 5px; background: var(--ziegel); }
+.handys .bau { border-radius: 13% / 6%; border: 6px solid var(--tinte); }
+.fenster .bau { border: 1px solid #cfd3cb; border-top: 26px solid #dfe4da; border-radius: 12px; }
 .handys { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(14px, 2vw, 28px); max-width: 560px; }
-.handys img { width: 100%; height: auto; border-radius: 13% / 6%; border: 6px solid var(--tinte); }
 .handys figcaption { grid-column: 1 / -1; }
-.fenster div { border: 1px solid #cfd3cb; border-top: 26px solid #e6e9e3; border-radius: 12px; overflow: hidden; }
-.fenster img { width: 100%; height: auto; }
 
 .nebenbei { padding: clamp(24px, 4vw, 56px) var(--rand); font-size: clamp(1.25rem, 1.8vw, 1.625rem); color: var(--leise); }
 
@@ -70,6 +83,7 @@ figcaption { margin-top: 18px; font-size: .9375rem; color: var(--leise); }
 .fuss a { padding: 10px 0; }
 .fuss a + a { margin-left: 24px; }
 
+@media (max-width: 859px) { .faden { stroke-width: 4; } }
 @media (min-width: 860px) {
   .auftakt { height: calc(100svh - 92px); min-height: 600px; max-height: 860px; padding-bottom: 0; }
   .auftakt .wort { max-width: 56vw; }
@@ -77,8 +91,15 @@ figcaption { margin-top: 18px; font-size: .9375rem; color: var(--leise); }
   .buche { right: -3vw; width: auto; height: 88%; }
   .leute { left: 36vw; width: auto; height: 32%; }
   .buche svg, .leute svg { width: auto; height: 100%; }
-  .leistung { grid-template-columns: 1fr 1.2fr; gap: clamp(48px, 8vw, 140px); }
-  .leistung:nth-of-type(odd) { grid-template-columns: 1.2fr 1fr; }
-  .leistung:nth-of-type(odd) .wort { order: 2; }
+  .halt { grid-template-columns: 1fr 1.2fr; gap: clamp(48px, 8vw, 140px); }
+  #webseiten .halt { grid-template-columns: 1.2fr 1fr; }
+  #webseiten .wort { order: 2; }
+  #druck .halt { grid-template-rows: 100%; gap: clamp(48px, 8vw, 140px); padding-bottom: 0; }
+  #druck figure { order: 0; padding-bottom: 28px; }
   .kontakt { grid-template-columns: 1fr 1.1fr; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .buche g { transform-origin: 50px 52px; animation: wind 9s ease-in-out infinite alternate; }
+  @keyframes wind { from { transform: rotate(-.7deg); } to { transform: rotate(.9deg); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #druck { min-height: 0; } #druck .halt { position: static; } }
