@@ -22,16 +22,16 @@
     return d + 'L' + c[c.length - 1];
   }
   function lay() {
-    var desk = rect('.leute'), k = desk.w / 55, phones = rect('.handys .bau:last-of-type'), first = rect('.handys .bau'), web = rect('.fenster .bau');
+    var desk = rect('.leute'), k = desk.w / 55, phones = rect('.handys .geraet:last-of-type'), first = rect('.handys .geraet'), web = rect('.laptop');
     var press = rect('.druck'), soft = rect('#software'), site = rect('#webseiten'), stage = rect('#druck');
-    var W = main.clientWidth, wide = W >= 860, mid = press.l + press.w / 2, edge = W - 11, gap = wide ? 9 : 6, x, c, probe, n, i, len, cuts;
+    var W = main.clientWidth, wide = W >= 860, mid = press.l + press.w / 2, edge = W - 11, gap = wide ? 9 : 6, out = web.w * 0.06 + 34, x, c, probe, n, i, len, cuts;
     /* over the edge of the desk and down to the ground */
     c = [[desk.l + 28 * k, desk.t + 39 * k], [desk.l + 34.9 * k, desk.t + 39 * k], [desk.l + 34.9 * k, soft.t + 40]];
     if (wide) {
       x = first.l + first.w / 2;
       c.push([x, soft.t + 40], [x, first.t + first.h / 2], [phones.l + phones.w / 2, first.t + first.h / 2], [phones.l + phones.w / 2, site.t]);
       x = web.l + web.w / 2;
-      c.push([x, site.t], [x, web.t + web.h * 0.7], [web.r + 36, web.t + web.h * 0.7], [web.r + 36, stage.t - 60], [mid, stage.t - 60], [mid, stage.t]);
+      c.push([x, site.t], [x, web.t + web.h * 0.7], [web.r + out, web.t + web.h * 0.7], [web.r + out, stage.t - 60], [mid, stage.t - 60], [mid, stage.t]);
     } else {
       c.push([edge, soft.t + 40], [edge, phones.t + phones.h * 0.4], [phones.l + phones.w / 2, phones.t + phones.h * 0.4], [phones.l + phones.w / 2, phones.t + phones.h * 0.7], [edge, phones.t + phones.h * 0.7]);
       c.push([edge, web.t + web.h * 0.3], [web.r - 60, web.t + web.h * 0.3], [web.r - 60, web.t + web.h * 0.75], [edge, web.t + web.h * 0.75], [edge, stage.t - 50], [mid, stage.t - 50], [mid, stage.t]);

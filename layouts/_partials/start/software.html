@@ -1,6 +1,6 @@
 {{- $a := resources.Get "produkt/kompakt/h-start.webp" }}{{ $b := resources.Get "produkt/kompakt/h-abfall.webp" -}}
 <figure class="handys">
-  <div class="bau"><img src="{{ $a.RelPermalink }}" width="{{ $a.Width }}" height="{{ $a.Height }}" loading="lazy" alt="Kalkar Kompakt auf dem Handy: Wetter, Termine und Abfuhr auf einen Blick"></div>
-  <div class="bau"><img src="{{ $b.RelPermalink }}" width="{{ $b.Width }}" height="{{ $b.Height }}" loading="lazy" alt="Die Abfuhrtermine der eigenen Straße"></div>
+  <div class="geraet iphone"><div class="bau"><img src="{{ $a.RelPermalink }}" width="{{ $a.Width }}" height="{{ $a.Height }}" loading="lazy" alt="Kalkar Kompakt auf dem Handy: Wetter, Termine und Abfuhr auf einen Blick"></div></div>
+  <div class="geraet iphone"><div class="bau"><img src="{{ $b.RelPermalink }}" width="{{ $b.Width }}" height="{{ $b.Height }}" loading="lazy" alt="Die Abfuhrtermine der eigenen Straße"></div></div>
   <figcaption>Von mir für Kalkar: die App <a href="{{ "kompakt/" | relURL }}">Kalkar Kompakt</a></figcaption>
 </figure>

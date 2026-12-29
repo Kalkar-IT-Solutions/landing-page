@@ -1,5 +1,10 @@
 {{- $a := (resources.Get "start/webseite.jpg").Process "webp q82" -}}
 <figure class="fenster">
-  <div class="bau"><img src="{{ $a.RelPermalink }}" width="{{ $a.Width }}" height="{{ $a.Height }}" loading="lazy" alt="Die Startseite von tourenfuchs.de mit großer Wanderkarte"></div>
+  <div class="geraet laptop"><div class="bau"><img src="{{ $a.RelPermalink }}" width="{{ $a.Width }}" height="{{ $a.Height }}" loading="lazy" alt="Die Startseite von tourenfuchs.de mit großer Wanderkarte"></div>
+    <svg class="fuss-teil" viewBox="0 0 112 10" preserveAspectRatio="none" aria-hidden="true">
+      <path class="front" d="M0 8.3h112v.4c0 .7-.6 1.3-1.3 1.3H1.3C.6 10 0 9.4 0 8.7z"/><path class="top" d="M6 0h100l6 8.3H0z"/><path class="mulde" d="M9.1 1.2h93.8l3 4.2H6.1z"/>
+      <path class="tasten" d="M8.4 2.25h95.2M7.6 3.3h96.8M6.9 4.35h98.2" vector-effect="non-scaling-stroke"/><path class="mulde" d="M43 6.1h26l.4 1.8H42.6z"/>
+    </svg>
+  </div>
   <figcaption>Von mir gebaut: <a href="https://tourenfuchs.de/">tourenfuchs.de</a>. Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, SRTM, OpenTopoMap (CC-BY-SA)</figcaption>
 </figure>

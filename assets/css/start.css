@@ -56,9 +56,21 @@ figcaption { margin-top: 18px; font-size: .9375rem; color: var(--leise); }
 .bau { --p: 1; position: relative; overflow: hidden; background: #e9ede5; }
 .bau img { width: 100%; height: auto; clip-path: inset(0 0 calc((1 - var(--p)) * 100%) 0); }
 .bau.im-bau::after { content: ""; position: absolute; inset: calc(var(--p) * 100%) 0 auto; height: 5px; background: var(--ziegel); }
-.handys .bau { border-radius: 13% / 6%; border: 6px solid var(--tinte); }
-.fenster .bau { border: 1px solid #cfd3cb; border-top: 26px solid #dfe4da; border-radius: 12px; }
-.handys { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(14px, 2vw, 28px); max-width: 560px; }
+/* The devices of Horizont (hz-device), with a rim of metal. Sizes follow the width. */
+.geraet { position: relative; container-type: inline-size; --metall: linear-gradient(90deg, #5b615c, #c9cec9 5%, #8d948e 12%, #7a817b 50%, #8d948e 88%, #c9cec9 95%, #5b615c); }
+.iphone { aspect-ratio: 409 / 868; border-radius: 16.5% / 7.8%; background: var(--metall); box-shadow: 0 18px 40px -18px rgb(22 26 20 / .45); }
+.iphone > .bau { position: absolute; inset: 1.1cqw; border: 2.4cqw solid #0b0d0b; border-radius: 15.6cqw; }
+.iphone > .bau::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 2.6cqw; width: 30%; height: 8cqw; border-radius: 9cqw; background: #0b0d0b; transform: translateX(-50%); }
+.iphone::before, .iphone::after { content: ""; position: absolute; width: 1.8%; background: #747b75; }
+.iphone::before { right: 99.6%; top: 16%; height: 24%; border-radius: 2px 0 0 2px; background: linear-gradient(#747b75 0 17%, transparent 17% 32%, #747b75 32% 62%, transparent 62% 70%, #747b75 70%); }
+.iphone::after { left: 99.6%; top: 25%; height: 12%; border-radius: 0 2px 2px 0; }
+.laptop { width: 88%; margin: 0 auto 9%; }
+.laptop > .bau { aspect-ratio: 16 / 10; border: 1.5cqw solid #0b0d0b; border-top-width: 2.6cqw; border-radius: 2.6cqw 2.6cqw 0 0; box-shadow: 0 0 0 1.5px #8d948e; }
+.laptop > .bau::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -1.7cqw; width: .8cqw; height: .8cqw; border-radius: 50%; background: #3c433d; }
+.laptop > .bau { overflow: visible; }
+.fuss-teil { position: absolute; top: 100%; left: -6%; width: 112%; height: 7.5cqw; overflow: visible; filter: drop-shadow(0 14px 12px rgb(22 26 20 / .22)); }
+.fuss-teil .top { fill: #cfd3cf; } .fuss-teil .front { fill: #8d948e; } .fuss-teil .mulde { fill: #a9afaa; } .fuss-teil .tasten { stroke: #dfe2df; fill: none; }
+.handys { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(18px, 2.6vw, 36px); max-width: 580px; }
 .handys figcaption { grid-column: 1 / -1; }
 
 .nebenbei { padding: clamp(24px, 4vw, 56px) var(--rand); font-size: clamp(1.25rem, 1.8vw, 1.625rem); color: var(--leise); }
