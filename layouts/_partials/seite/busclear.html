@@ -1,0 +1,28 @@
+{{- /* Busclear: the green bus cable runs down the page and every part of it
+       hangs on it like a device. No tiles, hairlines and a price table. */ -}}
+{{- $p := .Params -}}{{- $o := $p.ordner -}}
+<div class="kabel">
+  <section class="anfang knoten">
+    <h1>{{ $p.auftakt.satz }}</h1>
+    <div>
+      <p class="text">{{ $p.auftakt.text }}</p>
+      {{ partial "produkt/knoepfe.html" . }}
+    </div>
+  </section>
+  <section class="knoten probe" aria-label="Zum Ausprobieren">{{ partial "produkt/motiv/taster.html" (dict "m" $p.motiv) }}</section>
+  {{- range $i, $k := $p.wand }}
+  <section class="feature knoten zeile-{{ $i }}">
+    <div class="wort">{{ partial "seite/feature.html" (dict "k" $k "i" $i) }}</div>
+    <div class="bilder">{{ range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "(min-width: 900px) 62vw, 94vw") }}{{ end }}</div>
+  </section>
+  {{- end }}
+  <section class="knoten"><p class="dazu">{{ $p.dazu }}</p></section>
+  <section class="knoten preis" id="preis">
+    <h2>{{ $p.preis.titel }}</h2>
+    <table>
+      <tbody>{{ range $p.preis.stufen }}<tr><th scope="row">{{ .name }}</th><td>{{ .preis }}</td><td>{{ .text }}</td></tr>{{ end }}</tbody>
+    </table>
+    <p>{{ $p.preis.text }}</p>
+    <p class="fakten">{{ $p.auftakt.fakten }}</p>
+  </section>
+</div>

@@ -1,0 +1,28 @@
+{{- /* Bahnbaron: one landscape from top to bottom. Tracks cross it, and the
+       trains on them get younger: horse, steam, electric, express. They run as
+       you scroll (js/motive.js, data-fahrt). */ -}}
+{{- $p := .Params -}}{{- $o := $p.ordner -}}
+{{- $gleis := resources.Get "produkt/bahnbaron/gleis.webp" -}}
+<section class="anfang">
+  <h1>{{ $p.auftakt.satz }}</h1>
+  <p class="text">{{ $p.auftakt.text }}</p>
+  {{ partial "produkt/knoepfe.html" . }}
+  <p class="fakten">{{ $p.auftakt.fakten }}</p>
+</section>
+{{ partial "produkt/motiv/reihe.html" (dict "m" $p.motiv "ordner" $o) }}
+{{- $zuege := slice "z-mill" "z-house" "z-station" }}
+{{- $bauten := slice "g-farm" "g-cowfarm" "g-dairy" "g-house" }}
+{{- range $i, $k := $p.wand }}
+<section class="feature grund-{{ $i }}">
+  <div class="schild">{{ partial "seite/feature.html" (dict "k" $k "i" $i) }}</div>
+  <div class="fenster">{{ range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "(min-width: 900px) 1100px, 94vw") }}{{ end }}</div>
+  {{- with resources.Get (printf "produkt/bahnbaron/%s.webp" (index $bauten $i)) }}<img class="haus" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}
+</section>
+{{- with index $zuege $i }}{{ with resources.Get (printf "produkt/bahnbaron/%s.webp" .) }}
+<div class="strecke" data-fahrt style="background-image:url({{ $gleis.RelPermalink }})"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" style="width:{{ div .Width 2 }}px" alt=""></div>
+{{- end }}{{ end }}
+{{- end }}
+<section class="kasse" id="preis">
+  {{- with resources.Get "produkt/bahnbaron/g-station.webp" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}
+  <div class="schild"><h2>{{ $p.preis.titel }}</h2><p>{{ $p.preis.text }}</p>{{ partial "produkt/knoepfe.html" . }}</div>
+</section>

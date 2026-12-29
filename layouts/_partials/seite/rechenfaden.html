@@ -1,0 +1,24 @@
+{{- /* Rechenfaden: the page is a sheet of the app. Everything on it is a card,
+       and threads lead from one to the next (js/rechenfaden.js, data-karte). */ -}}
+{{- $p := .Params -}}{{- $o := $p.ordner -}}
+<div class="flaeche">
+  <svg class="grosse-faeden" aria-hidden="true" focusable="false"></svg>
+  <section class="anfang">
+    <h1>{{ $p.auftakt.satz }}</h1>
+    <p class="text">{{ $p.auftakt.text }}</p>
+  </section>
+  <div class="probe" data-karte>{{ partial "rechenfaden/demo.html" $p.demo }}</div>
+  <div class="los karte" data-karte>{{ partial "produkt/knoepfe.html" . }}<p class="fakten">{{ $p.auftakt.fakten }}</p></div>
+  {{- range $i, $k := $p.wand }}
+  <section class="feature karte platz-{{ $i }}" data-karte>
+    <div class="wort">{{ partial "seite/feature.html" (dict "k" $k "i" $i) }}</div>
+    <div class="bilder">{{ range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "(min-width: 900px) 760px, 90vw") }}{{ end }}</div>
+  </section>
+  {{- end }}
+  <p class="karte notiz" data-karte>{{ $p.dazu }}</p>
+  <section class="karte summe" id="preis" data-karte>
+    <p class="formel"><i>Werbung</i> + <i>Abo</i> + <i>Konto</i></p>
+    <h2>= 0 €</h2>
+    <p>{{ $p.preis.text }}</p>
+  </section>
+</div>

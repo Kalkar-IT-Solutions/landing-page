@@ -1,0 +1,38 @@
+/* Busclear: white paper, hairlines, one green cable. */
+.seite-busclear { --grund: #ffffff; --schrift: #171a15; --knopf: #437f18; --knopf-schrift: #ffffff; --eng: -.02em; --hoch: 1.12; --knopf-rund: 6px; --blatt-rund: 6px; }
+.leiste { border-bottom: 1px solid #d5dccb; }
+.kabel { --ein: clamp(34px, 8vw, 128px); position: relative; padding: 0 var(--rand) 40px var(--ein); }
+.kabel::before { content: ""; position: absolute; left: calc(var(--ein) * .42); top: 0; bottom: 0; width: 8px; background: #437f18; }
+.knoten { position: relative; padding: clamp(40px, 5.4vw, 84px) 0; border-bottom: 1px solid #d5dccb; }
+.knoten::before { content: ""; position: absolute; left: calc(var(--ein) * -.58 + 8px); width: calc(var(--ein) * .58 - 22px); top: clamp(58px, 7vw, 108px); height: 4px; background: #437f18; }
+.knoten::after { content: ""; position: absolute; left: -22px; top: calc(clamp(58px, 7vw, 108px) - 5px); width: 14px; height: 14px; border: 4px solid #437f18; background: #fff; }
+@media (max-width: 700px) { .knoten::after { left: -16px; width: 10px; height: 14px; border-width: 3px; } .knoten::before { width: calc(var(--ein) * .58 - 20px); } }
+.anfang { display: grid; gap: 24px 64px; align-items: end; }
+.anfang h1 { font-size: clamp(2.5rem, 5.6vw, 5rem); }
+.anfang .text { font-size: 1.1875rem; margin-bottom: 20px; max-width: 48ch; }
+@media (min-width: 900px) { .anfang { grid-template-columns: 1.3fr 1fr; } .bus { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; } .bus .telegramme { margin-top: 0; } .feature { display: grid; gap: 24px 56px; grid-template-columns: 300px 1fr; } }
+.feature h2, .preis h2 { font-size: clamp(1.6rem, 2.5vw, 2.25rem); margin-bottom: 14px; }
+.mehr { color: #3e7516; }
+.bilder { display: flex; gap: 24px; } .bilder .bild { border: 1px solid #d5dccb; } .zeile-1 .bild, .zeile-2 .bild { max-width: 320px; }
+@media (max-width: 899px) { .feature .bilder { margin-top: 24px; } }
+.dazu { font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.4; max-width: 46ch; }
+.preis table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 8px 0 20px; }
+.preis th, .preis td { text-align: left; vertical-align: top; padding: 16px 24px 16px 0; border-top: 1px solid #d5dccb; } .preis th { font-weight: 600; font-size: 1.25rem; } .preis td:nth-child(2) { font-weight: 600; }
+@media (max-width: 700px) { .preis tr { display: grid; padding: 14px 0; border-top: 1px solid #d5dccb; } .preis th, .preis td { padding: 0; border: 0; } }
+.preis .fakten { font-size: .9375rem; }
+.hilfe { padding-left: clamp(34px, 8vw, 128px); }
+.geraete { display: flex; justify-content: center; align-items: center; gap: clamp(20px, 3vw, 48px); }
+.glas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: min(290px, 56vw); aspect-ratio: 1; padding: 10px; border-radius: 12px; background: #fff; border: 1px solid #c6d2b6; }
+.glas button { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 12px; border: 1px solid #dbe4cf; border-radius: 6px; background: #fbfdf8; text-align: left; line-height: 1.2; color: #18260c; }
+.glas button:hover { background: #eef5e2; } .glas button:active { background: #dcebc4; }
+.glas i { width: 10px; height: 10px; border-radius: 50%; background: #c3ccb8; }
+.glas [aria-pressed="true"] i { background: #437f18; }
+.aktor { width: min(200px, 34vw); height: auto; }
+.huelle { fill: #e9ece4; stroke: #aab29f; } .fuge { fill: none; stroke: #aab29f; } .schraube { fill: #a7b0b5; stroke: #7e878c; } .handtaste { fill: #d3d8cd; stroke: #aab29f; }
+.led { fill: #b9c1ae; } .an .led-0 { fill: #35b312; }
+.aktor text { font: 600 13px "Mona", system-ui, sans-serif; fill: #18260c; }
+.telegramme { list-style: none; margin-top: clamp(20px, 2.4vw, 32px); padding: 4px clamp(16px, 2vw, 28px); min-height: 292px; background: #171a15; color: #e8f2dc; border-radius: 0; }
+.telegramme li { display: grid; gap: 2px; padding: 11px 0; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+.telegramme li:first-child { border-top: 0; font-weight: 600; }
+.telegramme code { font: 400 .875rem/1.4 "Argon", ui-monospace, monospace; opacity: .8; white-space: pre; }
+

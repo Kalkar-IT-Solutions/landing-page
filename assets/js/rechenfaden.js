@@ -81,3 +81,31 @@
   if ('ResizeObserver' in window) new ResizeObserver(draw).observe(demo);
   if (document.fonts) document.fonts.ready.then(draw);
 })();
+
+// The threads of the page itself: from every card to the next one.
+(function () {
+  var svg = document.querySelector('.grosse-faeden');
+  if (!svg) return;
+  var ns = 'http://www.w3.org/2000/svg';
+  function draw() {
+    var box = svg.getBoundingClientRect(), before = null;
+    svg.textContent = '';
+    document.querySelectorAll('[data-karte]').forEach(function (card) {
+      var b = card.getBoundingClientRect(), x = b.left - box.left + b.width / 2;
+      if (before) {
+        var y = b.top - box.top, bend = (y - before.y) * 0.6, path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', 'M' + before.x + ' ' + before.y + 'C' + before.x + ' ' + (before.y + bend) + ' ' + x + ' ' + (y - bend) + ' ' + x + ' ' + y);
+        svg.appendChild(path);
+        [[before.x, before.y], [x, y]].forEach(function (p) {
+          var knot = document.createElementNS(ns, 'circle');
+          knot.setAttribute('cx', p[0]); knot.setAttribute('cy', p[1]); knot.setAttribute('r', 6);
+          svg.appendChild(knot);
+        });
+      }
+      before = { x: x, y: b.bottom - box.top };
+    });
+  }
+  // The pictures load late and the cards grow with them.
+  new ResizeObserver(draw).observe(svg.parentNode);
+  draw();
+})();

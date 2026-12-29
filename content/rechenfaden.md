@@ -13,28 +13,19 @@ vorschau: haus
 knopf: { text: Beta in TestFlight testen, kurz: Beta testen, link: "https://testflight.apple.com/join/2UbP2w3q" }
 zweiter: { text: Quelltext auf GitHub, link: "https://github.com/regetskcob/rechenfaden" }
 
-farben:
-  { grund: "#e4ebff", schrift: "#101f4d", knopf: "#2456d6", knopf_schrift: "#ffffff",
-    a: "#ffffff", a_schrift: "#101f4d", b: "#2456d6", b_schrift: "#ffffff", c: "#c4f0d3", c_schrift: "#0d3a22" }
+farbe: "#e6f0fb"
 
 auftakt:
-  lage: neben
-  motiv: faeden
   satz: Ändert sich eine Zahl, rechnet alles mit.
   text: Wie viele Eimer Farbe braucht das Zimmer? Zieh an einer Zahl und sieh den Fäden zu.
   fakten: Für iPhone, iPad und Mac. Alles frei, ohne Konto.
 
 wand:
-  - form: fenster
-    breit: true
-    ton: a
-    satz: Vom Fundament bis zum Dach.
+  - satz: Vom Fundament bis zum Dach.
     text: Leg Karten auf eine Fläche und verbinde sie. Beim Gartenhaus siehst du, welche Zahl in welche andere fließt.
     mehr: Das Beispiel hat 44 Werte. Länge, Breite und Wandhöhe führen über Fäden zu Fundament, Wänden und Dach, und was gerade nicht zählt, klappst du zu. Tippst du auf eine Zahl, siehst du, woher sie kommt.
     bilder: [{ name: gartenhaus, lage: "100% 0", alt: "Die Rechnung für ein Gartenhaus als Karten, verbunden durch Fäden: Länge, Breite und Wandhöhe führen zu Grundfläche, Wandfläche und Fundament" }]
   - form: handy
-    gross: true
-    ton: b
     satz: Als Zettel oder als Fläche.
     text: Dieselbe Rechnung steht untereinander wie auf Papier oder als Karten mit Fäden. Du wechselst mit einem Tipp.
     mehr: Auf iPad und Mac siehst du beides nebeneinander. Einheiten rechnen mit, aus Metern werden Quadratmeter und mit dem Preis Euro. Einen halben Eimer gibt es nicht, darum lässt sich auch aufrunden.
@@ -42,7 +33,6 @@ wand:
       - { name: h-zettel, alt: "Eine Badsanierung als Liste mit Material, Handwerk, Puffer und Mehrwertsteuer" }
       - { name: h-flaeche, alt: "Die Rechnung für Wandfarbe als verbundene Karten" }
   - form: handy
-    ton: c
     satz: Was kostet mich mehr Verbrauch?
     text: Zieh am Regler, und die Kurve zeigt, wie der Abschlag mitgeht.
     mehr: So probierst du aus, was sich lohnt, bevor du es bezahlst. Das Blatt lässt sich als Vorlage sichern und im nächsten Jahr mit neuen Zahlen wieder benutzen.

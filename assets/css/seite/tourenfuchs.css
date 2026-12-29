@@ -1,0 +1,37 @@
+/* Tourenfuchs: the map, the white sheet and the system font of the app; forest
+   green, the green of the route and the orange of the fox. */
+.seite-tourenfuchs { --grund: #f2f7f0; --schrift: #12211c; --knopf: #216138; --knopf-schrift: #fff; --titel: system-ui, -apple-system, "Mona", sans-serif; --text: system-ui, -apple-system, "Mona", sans-serif; --dick: 700; --eng: -.022em; --hoch: 1.08; --route: #0d8c40; }
+.leiste { position: absolute; left: 0; right: 0; top: 0; }
+.leiste .marke, .hilfe-link { background: #fffffff2; border-radius: 99px; padding: 4px 18px; min-height: 44px; align-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .14); }
+.hilfe-link { padding: 10px 18px; }
+.karte { position: relative; }
+.karte .bild img { height: min(86vh, 860px); object-fit: cover; object-position: 60% 30%; }
+.karte figcaption { background: #ffffffe6; }
+.karte .tafel { background: #fff; border-radius: 26px; padding: clamp(24px, 2.6vw, 38px); box-shadow: 0 10px 40px rgba(10, 40, 20, .22); }
+.karte h1 { font-size: clamp(2.1rem, 3.6vw, 3.25rem); }
+.karte .text { margin: 14px 0 20px; font-size: 1.125rem; } .karte .fakten { margin-top: 14px; font-size: .9375rem; color: #44544b; }
+@media (min-width: 900px) { .karte .tafel { position: absolute; left: var(--rand); bottom: 56px; width: 450px; } }
+@media (max-width: 899px) { .karte .bild img { height: 62vh; } .karte .tafel { position: relative; margin: -76px 12px 0; } .karte figcaption { bottom: 76px; } }
+.hoehe { position: relative; max-width: 1180px; margin: clamp(40px, 5vw, 72px) auto 0; padding: 0 var(--rand); }
+.hoehe .sagt { min-height: 2.9em; font-size: clamp(1.1875rem, 1.9vw, 1.625rem); } .hoehe .sagt strong { font-weight: 600; }
+.hoehe .bogen { position: relative; }
+.hoehe .bogen > svg { display: block; width: 100%; height: clamp(130px, 15vw, 200px); }
+.flaeche { fill: var(--route); fill-opacity: .14; } .gegangen { fill: var(--route); fill-opacity: .2; }
+.linie { fill: none; stroke-width: 3.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.stufe-0 { stroke: #0d8c40; } .stufe-1 { stroke: #edb821; } .stufe-2 { stroke: #ed7321; } .stufe-3 { stroke: #d12e29; }
+.ich { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #216138; border: 3px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); pointer-events: none; }
+.hoehe label { display: block; margin-top: 8px; font-size: .9375rem; } .hoehe input { display: block; width: 100%; height: 32px; margin: 0; accent-color: #216138; }
+.werte { display: flex; flex-wrap: wrap; gap: 4px 28px; } .werte b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.weg { max-width: 1240px; margin: 0 auto; padding: 0 var(--rand); }
+.pfad { display: block; width: 100%; height: clamp(90px, 13vw, 190px); }
+.pfad path { fill: none; stroke: var(--route); stroke-width: 5; stroke-dasharray: 2 13; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pfad-1 { transform: scaleX(-1); }
+.feature { padding: 28px 0; display: grid; gap: 28px 64px; align-items: center; }
+.feature h2, .ziel h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); margin-bottom: 12px; } .feature .wort { max-width: 440px; } .feature .wort > p { font-size: 1.125rem; }
+.mehr { color: #216138; }
+.bilder { display: flex; justify-content: center; gap: 20px; } .bilder .bild { overflow: hidden; border-radius: 22px; box-shadow: 0 8px 30px rgba(10, 40, 20, .16); }
+.rast-0 .wort { max-width: 620px; }
+.rast-1 .bild { max-width: 230px; border-radius: 26%; border: 8px solid #12211c; } .rast-2 .bild { max-width: 290px; border-radius: 40px; }
+@media (min-width: 900px) { .rast-0 .wort { margin-left: 8%; } .rast-1, .rast-3 { grid-template-columns: 1fr 1fr; } .rast-1 .wort { justify-self: end; grid-area: 1 / 2; } .rast-1 .bilder { grid-area: 1 / 1; } .rast-2 { grid-template-columns: 1fr 1.4fr; } .rast-3 { grid-template-columns: 1.9fr 1fr; } .rast-3 .wort { grid-area: 1 / 2; } .rast-3 .bilder { grid-area: 1 / 1; margin-left: calc(var(--rand) * -1); } }
+.ziel { margin-bottom: 24px; padding: clamp(28px, 4vw, 60px); border-radius: 26px; background: #216138; color: #f2f7f0; }
+.ziel p { max-width: 56ch; margin-bottom: 20px; font-size: 1.125rem; } .ziel .wege { margin: 0; } .ziel .knopf { background: #d96b3b; color: #200a02; }

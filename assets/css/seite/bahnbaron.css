@@ -1,0 +1,52 @@
+/* Bahnbaron: grass, tracks, signs. Night blue and brass from the app, the
+   green and the hard shadows from the game. */
+@font-face { font-family: "Playfair"; src: url("../fonts/PlayfairDisplay.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+.seite-bahnbaron {
+  --grund: #fbf6ea; --schrift: #1c2541; --knopf: #1c2541; --knopf-schrift: #f4e7c5; --titel: "Playfair", Georgia, serif; --dick: 700; --eng: 0; --hoch: 1.08; --blatt-rund: 0px;
+  background: #8fc474 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' shape-rendering='crispEdges'%3E%3Cpath fill='%2380b566' d='M20 28h4v4h-4zM24 24h4v4h-4zM28 28h4v4h-4zM116 64h4v4h-4zM120 60h4v4h-4zM124 64h4v4h-4zM60 132h4v4h-4zM64 128h4v4h-4zM68 132h4v4h-4zM160 164h4v4h-4zM164 160h4v4h-4zM168 164h4v4h-4z'/%3E%3Cpath fill='%239fd184' d='M88 20h8v4h-8zM8 92h8v4H8zM140 112h8v4h-8zM100 172h8v4h-8z'/%3E%3C/svg%3E");
+}
+.leiste { background: #1c2541; color: #f4e7c5; }
+.marke b { font-family: var(--titel); font-size: 1.25rem; }
+.anfang { padding: clamp(36px, 6vw, 88px) var(--rand) 0; display: grid; justify-items: center; text-align: center; }
+.anfang h1 { font-size: clamp(2.7rem, 7.4vw, 6.4rem); font-weight: 800; max-width: 14ch; }
+.anfang .text { margin: 18px 0 14px; max-width: 46ch; font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
+.anfang .fakten { margin-top: 6px; }
+.bald { font-weight: 600; }
+.reihe { padding-top: clamp(28px, 4vw, 56px); overflow: hidden; }
+.figuren { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 20px clamp(12px, 3vw, 56px); padding: 0 16px; }
+.figuren button { display: grid; justify-items: center; gap: 8px; padding: 6px; }
+.figuren img { width: calc(var(--b) * var(--punkt)); height: auto; image-rendering: pixelated; --punkt: .625px; transition: transform .2s; }
+.figuren button:hover img { transform: translateY(-6px); }
+.figuren span { padding: 4px 12px; font-weight: 600; }
+.figuren [aria-pressed="true"] span { background: #1c2541; color: #f4e7c5; }
+@media (max-width: 900px) { .figuren img { --punkt: .3125px; } .figuren { gap: 14px 8px; } }
+.strecke { height: 60px; background-repeat: repeat-x; background-size: 384px 60px; image-rendering: pixelated; overflow-x: clip; }
+.strecke img { position: relative; top: -28px; max-width: none; height: 86px; }
+.reihe .strecke { margin-top: 24px; }
+.reihe .strecke img { transition: transform .75s cubic-bezier(.4, 0, .6, 1); }
+.reihe .sagt { min-height: 4.6em; padding: 20px 24px 0; text-align: center; font-size: clamp(1.125rem, 1.6vw, 1.375rem); text-wrap: balance; }
+
+.feature { max-width: 1320px; margin: 0 auto; padding: clamp(48px, 7vw, 110px) var(--rand) clamp(64px, 8vw, 128px); display: grid; gap: 40px clamp(32px, 5vw, 88px); align-items: center; }
+.schild { justify-self: start; max-width: 460px; padding: clamp(22px, 2.6vw, 38px); background: #fffcf4; border: 4px solid #1c2541; box-shadow: 10px 10px 0 rgba(20, 50, 10, .3); }
+.schild h2 { font-size: clamp(1.8rem, 3vw, 2.75rem); margin-bottom: 12px; }
+.fenster { display: flex; justify-content: center; gap: 24px; }
+.fenster .bild { border: 4px solid #1c2541; box-shadow: 10px 10px 0 rgba(20, 50, 10, .3); }
+.haus { display: none; image-rendering: pixelated; }
+@media (min-width: 900px) {
+  .grund-0 { grid-template-columns: 1fr 340px; } .grund-0 .schild { justify-self: center; }
+  .grund-1 { grid-template-columns: 660px 1fr; } .grund-1 .schild { grid-area: 1 / 2; }
+  .grund-2, .grund-3 { max-width: none; display: block; padding-inline: 0; }
+  .grund-2 .fenster .bild, .grund-3 .fenster .bild { border-inline: 0; box-shadow: none; width: 100%; }
+  .grund-2 .bild img { height: 82vh; object-fit: cover; }
+  .grund-2 .schild { position: relative; z-index: 1; margin: 0 0 -90px clamp(24px, 7vw, 120px); width: 460px; }
+  .grund-3 .fenster { padding: 0 clamp(24px, 12vw, 220px); }
+  .grund-3 .fenster .bild { border: 16px solid #1c2541; }
+  .grund-3 .schild { position: relative; z-index: 1; margin: -80px clamp(24px, 7vw, 120px) 0 auto; width: 460px; }
+  .grund-0 .haus { display: block; position: absolute; width: 235px; height: auto; left: 5%; bottom: 40px; }
+}
+.kasse { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 32px 56px; padding: 40px var(--rand) clamp(56px, 7vw, 104px); }
+.kasse > img { width: 200px; height: auto; image-rendering: pixelated; }
+.kasse .schild { max-width: 620px; }
+.kasse .wege { margin-top: 14px; }
+.hilfe { max-width: none; background: #1c2541; color: #f4e7c5; padding-bottom: 24px; }
+.fuss { background: #1c2541; color: #f4e7c5; }

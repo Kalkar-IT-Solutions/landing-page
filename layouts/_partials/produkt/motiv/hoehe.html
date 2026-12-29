@@ -1,9 +1,11 @@
-{{- /* A walk along the elevation profile, coloured by how steep it is
-       (js/motive.js draws it from the points). */ -}}
+{{- /* A walk along the elevation profile, drawn as in the app: a green
+       line, coloured only where it gets steep (js/motive.js, from the points). */ -}}
 <div class="motiv hoehe" data-hoehe="{{ .m.punkte | jsonify }}" data-stellen="{{ .m.stellen | jsonify }}">
   <p class="sagt"><strong data-was>{{ (index .m.stellen 0).text }}</strong></p>
-  <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
-  <span class="ich" aria-hidden="true"><svg viewBox="-15 -17 30 32"><circle cx="1" cy="-11" r="3"/><path d="M1 -6 L-1 3 L-6 12 M-1 3 L5 12 M-6 -1 L1 -6 L7 0 M7 0 L9 12"/></svg></span>
+  <div class="bogen">
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+    <span class="ich" aria-hidden="true"></span>
+  </div>
   <label>Zieh dich über die Tour <input type="range" min="0" max="1000" value="180" aria-label="Stelle auf der Tour"></label>
   <p class="werte" aria-hidden="true"><span><b data-km>1,4</b> km</span><span><b data-hm>240</b> m</span><span><b data-grad>8</b> % Steigung</span></p>
 </div>

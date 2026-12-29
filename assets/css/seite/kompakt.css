@@ -1,0 +1,31 @@
+/* Kalkar Kompakt: the brick red of the app, a street and a week. */
+.seite-kompakt { --grund: #fff; --schrift: #24120c; --knopf: #a2452c; --knopf-schrift: #fff; --titel: "Mona Breit", "Mona", sans-serif; --dick: 900; --eng: -.02em; --hoch: 1.04; --blatt-rund: 18px; background: #f6e7e1; }
+.strasse { position: relative; display: grid; justify-items: center; padding: clamp(20px, 3vw, 44px) var(--rand) 0; text-align: center; }
+.worte { display: grid; justify-items: center; }
+.strasse h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); max-width: 18ch; } .strasse .text { margin: 16px 0 18px; font-size: 1.1875rem; max-width: 46ch; } .wege { justify-content: center; }
+.kk-townhall { width: auto; max-width: 84vw; height: clamp(200px, 34vh, 340px); margin-top: 20px; }
+.reihe { position: relative; padding: 0 var(--rand) 30px; background: linear-gradient(#24120c 0 0) 0 0 / 100% 6px no-repeat, linear-gradient(#d9c4ba 0 0) 0 0 / 100% 96px no-repeat, #24120c; color: #f6e7e1; }
+.reihe .figuren { display: flex; justify-content: center; gap: clamp(2px, 4vw, 64px); margin-top: 0; position: relative; top: -76px; margin-bottom: -56px; }
+.figuren button { flex: 1 1 0; min-width: 0; max-width: 130px; padding: 0; display: grid; justify-items: center; gap: 12px; }
+.figuren svg { width: min(82px + 2.4vw, 100%); height: auto; overflow: visible; transition: transform .2s; }
+.figuren button:hover svg, .figuren [aria-pressed="true"] svg { transform: translateY(-14px) rotate(-3deg); }
+.figuren span { font-size: clamp(.8125rem, 1.3vw, 1rem); padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
+.figuren [aria-pressed="true"] span { background: #e8906f; color: #24120c; font-weight: 600; }
+.reihe .sagt { min-height: 3.2em; text-align: center; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); text-wrap: balance; }
+.woche { background: #fff; padding: 0 var(--rand); }
+.tag { padding: 32px 0 0; overflow: hidden; }
+.wann { display: inline-block; background: #a2452c; color: #fff; font-weight: 600; padding: 6px 14px; border-radius: 6px 6px 0 0; margin-bottom: 0; }
+.wort { border-top: 4px solid #a2452c; padding: 18px 0 6px; }
+.tag h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); margin-bottom: 10px; } .mehr { color: #9a4129; }
+.tag .bild { width: min(300px, 82%); margin: 14px auto 0; height: 430px; overflow: hidden; border: 7px solid #24120c; border-bottom: 0; border-radius: 44px 44px 0 0; }
+.tag .bild figcaption { bottom: 0; }
+@media (min-width: 900px) { .woche { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr auto; } .tag { display: grid; grid-row: 1 / 4; grid-template-rows: subgrid; padding-top: 64px; } .tag .wort { padding-right: 32px; } .wann { justify-self: start; } .tag:nth-child(2) .wann { background: #24120c; } }
+.preis { background: #a2452c; color: #fff; padding: clamp(44px, 6vw, 84px) var(--rand); display: grid; justify-items: center; text-align: center; gap: 16px; } .preis h2 { font-size: clamp(2rem, 4.6vw, 4rem); } .preis > p { max-width: 56ch; }
+.preis .knopf { background: #fff; color: #a2452c; } .preis .fakten { font-size: .9375rem; }
+.hilfe { max-width: 900px; margin: 0 auto; }
+.tonne { fill: var(--farbe); }
+.rand, .deckel { fill: color-mix(in srgb, var(--farbe) 86%, #000); }
+.rad { fill: #26211f; }
+.figuren .licht { fill: none; stroke: #000; stroke-opacity: .14; stroke-width: 3; }
+
+@media (max-width: 700px) { .reihe { background-size: 100% 6px, 100% 34px, auto; } }
