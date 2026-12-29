@@ -14,7 +14,7 @@ leistungen:
   - id: software
     titel: Software, die zu Ihnen passt.
     text: Wenn die Excel-Liste nicht mehr reicht oder kein fertiges Programm passt, entwickle ich eins für Ihren Betrieb oder Verein. Für Computer, Tablet und Handy.
-    link: { text: Was ich schon gebaut habe, ziel: portfolio/ }
+    link: { text: Alle meine Projekte im Portfolio, ziel: portfolio/ }
   - id: webseiten
     titel: Webseiten, um die Sie sich nicht kümmern müssen.
     text: Ich gestalte und baue Ihre Seite, bringe sie ins Netz und halte sie aktuell. Hosting, Adresse und E-Mail kommen aus einer Hand.

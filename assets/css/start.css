@@ -20,11 +20,13 @@ figure, .wort { position: relative; }
 .sprung { position: absolute; left: -999px; }
 .sprung:focus { left: 12px; top: 12px; z-index: 9; background: var(--tinte); color: #fff; padding: 12px 16px; }
 
-.leiste { display: flex; justify-content: space-between; align-items: center; padding: 20px var(--rand); }
-.marke { font-weight: 600; font-size: 1.25rem; }
+.leiste { display: flex; align-items: center; gap: clamp(22px, 3vw, 44px); padding: 20px var(--rand); }
+.marke { margin-right: auto; font-weight: 600; font-size: 1.25rem; }
 .marke span { color: var(--weide); }
-.tel { font-weight: 600; text-decoration: none; padding: 10px 0; }
-.tel:hover { text-decoration: underline; }
+.leiste a { font-weight: 600; text-decoration: none; padding: 10px 0; }
+.kurz { display: none; }
+@media (max-width: 480px) { .kurz { display: inline; } .nummer { display: none; } }
+.leiste a:hover { text-decoration: underline; }
 
 .knopf, .hz-button { display: inline-flex; align-items: center; min-height: 54px; padding: 12px 26px; border: 0; border-radius: 10px; background: var(--weide); color: #fff; font: 600 1.0625rem/1.2 "Mona", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 .knopf:hover, .hz-button:hover { background: #2f5327; }
