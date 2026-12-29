@@ -128,9 +128,10 @@ Servern Dritter, setzt keine Cookies und enthält keine Analyse.
 ## Morgenausgabe {#morgenausgabe}
 
 Morgenausgabe ist ein RSS-Reader für iPhone, iPad und Mac mit einer
-Erweiterung für Safari. Die App braucht kein Konto und schickt uns keine
-Daten: Wir betreiben dafür keinen Server, und es gibt keine Analyse-,
-Werbe- oder Tracking-Dienste.
+Erweiterung für Safari. Die App braucht kein Konto, und es gibt keine
+Analyse-, Werbe- oder Tracking-Dienste. Daten erhalten wir nur, wenn Sie uns
+eine Quelle vorschlagen oder melden, und technisch notwendig, wenn die App
+den Themenkatalog für „Entdecken“ lädt.
 
 **Feeds und Beiträge.** Die App ruft die Feeds und, wenn Sie den Volltext
 wünschen, die Beitragsseiten direkt bei den Seiten ab, die Sie abonniert
@@ -138,6 +139,28 @@ haben. Diese Seiten erhalten dabei technisch notwendig Ihre IP-Adresse und die
 Kennung der App, wie bei jedem Aufruf im Browser. Was sie damit tun, regeln
 ihre eigenen Datenschutzhinweise. Quellen, Beiträge und Einstellungen liegen
 auf Ihrem Gerät.
+
+**Entdecken.** Den Katalog mit Themen und Quellen lädt die App von unserem
+Dienst bei Supabase (Supabase, Inc.; Rechenzentrum in Frankfurt am Main, EU),
+wenn Sie „Entdecken“ öffnen, höchstens einmal am Tag. Supabase verarbeitet
+dabei technisch notwendig Ihre IP-Adresse. Öffnen Sie ein Thema, holt die App
+die neuesten Schlagzeilen direkt bei den gezeigten Quellen; diese erhalten
+dabei Ihre IP-Adresse und die Kennung der App, auch wenn Sie sie nicht
+abonniert haben. Welche Themen zu Ihnen passen, ermittelt die App auf Ihrem
+Gerät. Rechtsgrundlage ist unser berechtigtes Interesse, einen aktuellen
+Katalog bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO).
+
+**Quellen vorschlagen und melden.** Schlagen Sie eine Quelle vor oder melden
+Sie eine, schickt die App die Adresse der Quelle, das Thema, Ihren
+freiwilligen Text und die App-Version mit Betriebssystem (iOS oder macOS) an
+denselben Dienst bei Supabase, ohne Konto und ohne Gerätekennung. Wir speichern
+diese Angaben mit dem Zeitpunkt und nutzen sie nur, um den Katalog zu pflegen.
+Bitte schreiben Sie nichts Persönliches in den Text. Um Missbrauch zu
+begrenzen (höchstens 10 Meldungen pro Anschluss am Tag), speichern wir Ihre
+IP-Adresse nur als Hash, der sich täglich ändert, getrennt von der Meldung. Die
+Hashes werden nach zwei Tagen gelöscht, sobald die nächste Meldung eingeht.
+Rechtsgrundlage ist unser berechtigtes Interesse an einem gepflegten Katalog und
+am Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).
 
 **Abgleich.** Schalten Sie den iCloud-Abgleich ein, speichert die App Ihre
 Quellen und den Lesestand in Ihrer privaten iCloud-Datenbank bei Apple; wir
