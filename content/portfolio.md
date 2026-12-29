@@ -34,7 +34,7 @@ produkte:
   - { id: busclear, gross: true, name: Busclear, form: fenster, bild: busclear.webp, alt: "Die Übersicht einer KNX-Anlage mit Helligkeit, Wetter und einem Hinweis auf eine Auffälligkeit", grund: "#dcebc4", schrift: "#18260c", knopf: "#33600f", knopf_schrift: "#ffffff",
       satz: "Sehen, was im Smart Home wirklich passiert.", text: "Zeigt jedes Telegramm auf dem KNX-Bus im Klartext, ordnet es dem ETS-Projekt zu und findet Fehler in der Anlage.", geraete: "Home Assistant, Linux, iPhone, iPad, Mac, Android", preis: "Kostenlos, Plus ab 24,99 € im Jahr", stand: Läuft, link: "https://busclear.de/", linktext: Busclear ansehen }
   - { id: rechenfaden, name: Rechenfaden, form: fenster, bild: rechenfaden.webp, alt: "Ein Fundament als verbundene Rechnung: Länge, Breite und Preise hängen mit Fäden zusammen", grund: "#cfdcff", schrift: "#101f4d", knopf: "#2456d6", knopf_schrift: "#ffffff",
-      satz: "Ändert sich eine Zahl, rechnet alles mit.", text: "Für Wandfarbe, Terrasse, Bad und Stromkosten, also für alles, was mehr als eine Zeile braucht.", geraete: "iPhone, iPad, Mac", preis: "Kostenlos, Trinkgeld freiwillig", stand: Erscheint bald, link: /rechenfaden/, linktext: Rechenfaden ausprobieren }
+      satz: "Ändert sich eine Zahl, rechnet alles mit.", text: "Für Wandfarbe, Terrasse, Bad und Stromkosten, also für alles, was mehr als eine Zeile braucht.", geraete: "iPhone, iPad, Mac", preis: "Kostenlos, Trinkgeld freiwillig", stand: Beta, link: /rechenfaden/, linktext: Rechenfaden ausprobieren }
 
 auftrag:
   titel: Und was fehlt bei Ihnen?
