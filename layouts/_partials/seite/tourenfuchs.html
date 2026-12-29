@@ -1,25 +1,49 @@
-{{- /* Tourenfuchs: a map with the sheet of the app on it, then the walk itself:
-       a marked trail leads from one feature to the next. */ -}}
-{{- $p := .Params -}}{{- $o := $p.ordner -}}{{- $karte := index $p.wand 0 -}}
+{{- /* Tourenfuchs: one walk. The round above Hohnstein (a sample tour of the
+       app) lies on a plain map, its profile below it; the line of the profile
+       runs on as the trail through the page, turns off at the watch, goes round
+       a closed stretch and ends at the price (js/tourenfuchs.js). The tour, its
+       colours and the profile are ready in runde.json. */ -}}
+{{- $p := .Params -}}{{- $o := $p.ordner -}}
+{{- $r := resources.Get "produkt/tourenfuchs/runde.json" | transform.Unmarshal -}}
+{{- $karte := resources.Get "produkt/tourenfuchs/runde.webp" -}}{{- $klein := $karte.Resize "1200x webp q66" -}}
+{{- $linien := resources.Get "produkt/tourenfuchs/hoehenlinien.svg" | fingerprint -}}
 <section class="karte">
-  {{ partial "produkt/bild.html" (dict "ordner" $o "bild" (index $karte.bilder 0) "sizes" "100vw" "zuerst" true) }}
-  <div class="tafel">
+  <div class="land">
+    <img src="{{ $karte.RelPermalink }}" srcset="{{ $klein.RelPermalink }} 1200w, {{ $karte.RelPermalink }} 2304w" sizes="(min-width: 900px) 1843px, 1050px" width="{{ $karte.Width }}" height="{{ $karte.Height }}" alt="Wanderkarte der Gegend um Hohnstein mit einer Rundtour, steile Stücke orange und rot" fetchpriority="high" decoding="async">
+    <svg viewBox="0 0 {{ $r.breit }} {{ $r.hoch }}" aria-hidden="true" focusable="false">
+      <path class="saum" d="{{ $r.ganz }}"/>
+      {{- range $r.teile }}<path class="linie stufe-{{ .stufe }}" d="{{ .d }}"/>{{ end }}
+      {{- with index $r.punkte 0 }}<g class="start" transform="translate({{ index . 0 }} {{ index . 1 }})"><circle r="17"/><text y="6">S</text></g>{{ end }}
+      <circle class="ich" r="12" data-ich/>
+    </svg>
+  </div>
+  <div class="auftakt">
     <h1>{{ $p.auftakt.satz }}</h1>
     <p class="text">{{ $p.auftakt.text }}</p>
     {{ partial "produkt/knoepfe.html" . }}
     <p class="fakten">{{ $p.auftakt.fakten }}</p>
   </div>
 </section>
-{{ partial "produkt/motiv/hoehe.html" (dict "m" $p.motiv) }}
-<div class="weg">
+<p class="quelle">Karten: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, SRTM, <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de">CC-BY-SA</a>)</p>
+<div class="tour" data-tour="{{ $r.punkte | jsonify }}" data-lang="{{ $r.km }}" style="--linien: url({{ $linien.RelPermalink }})">
+  <svg class="weg" aria-hidden="true" focusable="false"></svg>
   {{- range $i, $k := $p.wand }}
-  <section class="feature rast-{{ $i }}">
-    <div class="wort">{{ partial "seite/feature.html" (dict "k" $k "i" $i) }}</div>
+  <section class="{{ if $i }}feature {{ end }}rast rast-{{ $i }}">
     {{- if $i }}
+    <div class="wort">{{ partial "seite/feature.html" (dict "k" $k "i" $i) }}</div>
     <div class="bilder">{{ range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "(min-width: 900px) 60vw, 94vw") }}{{ end }}</div>
+    {{- else }}
+    <div class="wort feature">{{ partial "seite/feature.html" (dict "k" $k "i" $i) }}</div>
+    <div class="profil">
+      <p class="werte" aria-hidden="true"><span><b data-km>0,0</b> km</span><span><b data-hm>289</b> m</span><span><b data-grad>0</b> % <span data-wohin>bergauf</span></span></p>
+      <div class="bogen">
+        <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="flaeche" d="{{ $r.flaeche }}"/>{{ range $r.profil }}<path class="linie stufe-{{ .stufe }}" d="{{ .d }}"/>{{ end }}</svg>
+        <span class="lot" aria-hidden="true"></span>
+        <input type="range" min="0" max="240" value="52" aria-label="Stelle auf der Tour">
+      </div>
+    </div>
     {{- end }}
   </section>
-  <svg class="pfad pfad-{{ mod $i 2 }}" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M250 0C250 130 750 70 750 200"/></svg>
   {{- end }}
   <section class="ziel" id="preis"><h2>{{ $p.preis.titel }}</h2><p>{{ $p.preis.text }}</p>{{ partial "produkt/knoepfe.html" . }}</section>
 </div>

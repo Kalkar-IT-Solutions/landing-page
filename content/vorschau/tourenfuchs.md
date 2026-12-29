@@ -18,22 +18,11 @@ auftakt:
   text: Tipp auf einen markierten Wanderweg, lad die Karte und geh los. Ab da braucht Tourenfuchs keinen Empfang mehr.
   fakten: Für iPhone, iPad, Mac und Apple Watch. Ohne Konto.
 
-motiv:
-  punkte: [[0, 130], [0.7, 141], [1.4, 178], [2.1, 236], [2.8, 312], [3.4, 384], [4.1, 436], [4.9, 478], [5.4, 486], [6.1, 455], [6.9, 382], [7.6, 292], [8.2, 206], [8.8, 134]]
-  stellen:
-    - { ab: 0, text: "Am Parkplatz lädst du die Karte, danach darf das Netz weg." }
-    - { ab: 0.9, text: "In 90 Metern rechts. Die Uhr tippt dich an, das Handy bleibt in der Tasche." }
-    - { ab: 2.35, text: "Jetzt wird es steil. Das wusstest du schon, bevor du los bist." }
-    - { ab: 4.0, text: "Regen in 40 Minuten. Bis zur Hütte schaffst du es trocken." }
-    - { ab: 5.1, text: "Oben. Der Rückblick sammelt Strecke, Fotos und Höhenmeter." }
-    - { ab: 6.1, text: "Der Weg ist gesperrt. Tourenfuchs führt dich drumherum." }
-    - { ab: 8.0, text: "Zurück am Start, und ein Stück mehr von deiner Karte ist aufgedeckt." }
-
 wand:
   - satz: Vorher wissen, wie steil es wird.
-    text: Orange und Rot zeigen auf der Karte die steilen Stücke. Der Grad von T1 bis T6 sagt dir, ob du feste Schuhe brauchst.
-    mehr: Acht Kilometer klingen kurz, bis man das Höhenprofil sieht. Wie lange du brauchst, rechnet Tourenfuchs nach deinem eigenen Tempo aus früheren Touren.
-    bilder: [{ name: karte, alt: "Eine Rundwanderung bei Hohnstein auf der Karte, steile Stücke orange und rot", quelle: "Karte: © OpenStreetMap-Mitwirkende, SRTM, OpenTopoMap (CC-BY-SA)" }]
+    text: Orange und Rot zeigen auf der Karte und im Höhenprofil die steilen Stücke. Zieh dich einmal um die Runde.
+    mehr: Acht Kilometer klingen kurz, bis man das Höhenprofil sieht. Der Grad von T1 bis T6 sagt dir, ob du feste Schuhe brauchst. Wie lange du brauchst, rechnet Tourenfuchs nach deinem eigenen Tempo aus früheren Touren.
+    bilder: [{ name: karte, alt: "Eine Rundwanderung bei Hohnstein auf der Karte, steile Stücke orange und rot" }]
   - form: uhr
     satz: Die Uhr tippt dich an.
     text: Eine Vibration vor jedem Abzweig, auch beim Joggen. Karte und Höhenprofil hast du am Handgelenk.
@@ -51,7 +40,7 @@ wand:
   - satz: Radtour planen, wo du noch nie warst.
     text: Setz am Mac ein paar Punkte auf die Karte, die Strecke folgt ruhigen Wegen. Losfahren kannst du mit dem Handy.
     mehr: Rund um den Ferienort schlägt dir Tourenfuchs auch fertige Runden vor. Weitergeben lässt sich eine Tour als GPX oder FIT, etwa an Garmin oder Komoot.
-    bilder: [{ name: rad, alt: "Eine Radrunde an der Lübecker Bucht auf dem Mac, mit Höhenprofil", quelle: "Karte: © OpenStreetMap-Mitwirkende, SRTM, OpenTopoMap (CC-BY-SA)" }]
+    bilder: [{ name: rad, alt: "Eine Radrunde an der Lübecker Bucht auf dem Mac, mit Höhenprofil" }]
 
 preis:
   titel: Navigieren bleibt frei.

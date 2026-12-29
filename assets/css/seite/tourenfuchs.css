@@ -1,37 +1,73 @@
-/* Tourenfuchs: the map, the white sheet and the system font of the app; forest
-   green, the green of the route and the orange of the fox. */
-.seite-tourenfuchs { --grund: #f2f7f0; --schrift: #12211c; --knopf: #216138; --knopf-schrift: #fff; --titel: system-ui, -apple-system, "Mona", sans-serif; --text: system-ui, -apple-system, "Mona", sans-serif; --dick: 700; --eng: -.022em; --hoch: 1.08; --route: #0d8c40; }
+/* Tourenfuchs: a walking map as the page. System font, forest green, the green
+   of the route and the orange of the fox, as in the app. */
+.seite-tourenfuchs { --grund: #fbfaf4; --schrift: #12211c; --knopf: #216138; --knopf-schrift: #fff; --titel: system-ui, -apple-system, "Mona", sans-serif; --text: system-ui, -apple-system, "Mona", sans-serif; --dick: 700; --eng: -.025em; --hoch: 1.06; --route: #0d8c40; }
 .leiste { position: absolute; left: 0; right: 0; top: 0; }
-.leiste .marke, .hilfe-link { background: #fffffff2; border-radius: 99px; padding: 4px 18px; min-height: 44px; align-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .14); }
-.hilfe-link { padding: 10px 18px; }
-.karte { position: relative; }
-.karte .bild img { height: min(86vh, 860px); object-fit: cover; object-position: 60% 30%; }
-.karte figcaption { background: #ffffffe6; }
-.karte .tafel { background: #fff; border-radius: 26px; padding: clamp(24px, 2.6vw, 38px); box-shadow: 0 10px 40px rgba(10, 40, 20, .22); }
-.karte h1 { font-size: clamp(2.1rem, 3.6vw, 3.25rem); }
-.karte .text { margin: 14px 0 20px; font-size: 1.125rem; } .karte .fakten { margin-top: 14px; font-size: .9375rem; color: #44544b; }
-@media (min-width: 900px) { .karte .tafel { position: absolute; left: var(--rand); bottom: 56px; width: 450px; } }
-@media (max-width: 899px) { .karte .bild img { height: 62vh; } .karte .tafel { position: relative; margin: -76px 12px 0; } .karte figcaption { bottom: 76px; } }
-.hoehe { position: relative; max-width: 1180px; margin: clamp(40px, 5vw, 72px) auto 0; padding: 0 var(--rand); }
-.hoehe .sagt { min-height: 2.9em; font-size: clamp(1.1875rem, 1.9vw, 1.625rem); } .hoehe .sagt strong { font-weight: 600; }
-.hoehe .bogen { position: relative; }
-.hoehe .bogen > svg { display: block; width: 100%; height: clamp(130px, 15vw, 200px); }
-.flaeche { fill: var(--route); fill-opacity: .14; } .gegangen { fill: var(--route); fill-opacity: .2; }
-.linie { fill: none; stroke-width: 3.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.stufe-0 { stroke: #0d8c40; } .stufe-1 { stroke: #edb821; } .stufe-2 { stroke: #ed7321; } .stufe-3 { stroke: #d12e29; }
-.ich { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #216138; border: 3px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); pointer-events: none; }
-.hoehe label { display: block; margin-top: 8px; font-size: .9375rem; } .hoehe input { display: block; width: 100%; height: 32px; margin: 0; accent-color: #216138; }
-.werte { display: flex; flex-wrap: wrap; gap: 4px 28px; } .werte b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
-.weg { max-width: 1240px; margin: 0 auto; padding: 0 var(--rand); }
-.pfad { display: block; width: 100%; height: clamp(90px, 13vw, 190px); }
-.pfad path { fill: none; stroke: var(--route); stroke-width: 5; stroke-dasharray: 2 13; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.pfad-1 { transform: scaleX(-1); }
-.feature { padding: 28px 0; display: grid; gap: 28px 64px; align-items: center; }
-.feature h2, .ziel h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); margin-bottom: 12px; } .feature .wort { max-width: 440px; } .feature .wort > p { font-size: 1.125rem; }
+.hilfe-link { background: var(--grund); border-radius: 99px; padding: 10px 18px; }
+
+/* The map fades into the paper; nothing lies on it but the tour. */
+.karte { position: relative; overflow: clip; }
+.land { position: absolute; width: var(--b); aspect-ratio: 2304 / 1536; }
+.land img, .land svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.linie, .saum { fill: none; stroke-width: 5.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.saum { stroke: #fff; stroke-width: 10; }
+.stufe-0 { stroke: var(--route); } .stufe-1 { stroke: #edb821; } .stufe-2 { stroke: #ed7321; } .stufe-3 { stroke: #d12e29; }
+.start circle { fill: #34a853; stroke: #fff; stroke-width: 4; } .start text { fill: #fff; font: 700 18px system-ui, sans-serif; text-anchor: middle; }
+.land .ich { fill: #216138; stroke: #fff; stroke-width: 5; }
+.auftakt { position: relative; }
+.auftakt h1 { font-size: clamp(2.75rem, 5.4vw, 5.25rem); }
+.auftakt .text { margin: 20px 0 26px; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); max-width: 31ch; } .auftakt .fakten { margin-top: 18px; font-size: .9375rem; color: #44544b; }
+.quelle { padding: 8px var(--rand) 0; text-align: right; font-size: .8125rem; color: #55635b; } .quelle a { text-underline-offset: 3px; }
+
+.tour { position: relative; isolation: isolate; padding: 0 var(--rand); }
+.tour::before { content: ""; position: absolute; z-index: -2; inset: 0; background: var(--linien) 50% 0 / 1200px; -webkit-mask: linear-gradient(transparent, #000 420px, #000 calc(100% - 300px), transparent); mask: linear-gradient(transparent, #000 420px, #000 calc(100% - 300px), transparent); }
+
+/* The profile, and the finger on it. */
+.bogen { position: relative; } .bogen svg { display: block; width: 100%; height: clamp(150px, 17vw, 240px); }
+.flaeche { fill: var(--route); fill-opacity: .15; }
+.lot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #216138; border: 4px solid #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .4); pointer-events: none; }
+.bogen input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.bogen:has(:focus-visible) { outline: 3px solid #216138; outline-offset: 6px; border-radius: 6px; }
+.werte { display: flex; gap: 4px 28px; margin-bottom: 10px; } .werte > span { white-space: nowrap; min-width: 5.2em; } .werte b { font-size: 1.625rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+
+/* The trail: dotted ahead, green where the reader has been. */
+.weg { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.weg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.weg .rand { stroke: #fff; stroke-width: 11; } .weg .vor { stroke: var(--route); stroke-width: 5; stroke-dasharray: .1 13; } .weg .war { stroke: var(--route); stroke-width: 6; }
+.weg .zu { stroke: #d12e29; stroke-width: 4; stroke-dasharray: 3 11; }
+.schild { fill: #fff; stroke: #d12e29; stroke-width: 6; }
+.weg .du { fill: #216138; stroke: #fff; stroke-width: 4; } .weg .hof { fill: #216138; fill-opacity: .16; }
+
+.rast h2, .ziel h2 { font-size: clamp(2.1rem, 4vw, 3.75rem); margin-bottom: 16px; }
+.rast .wort > p, .ziel p { font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.45; max-width: 34ch; }
 .mehr { color: #216138; }
-.bilder { display: flex; justify-content: center; gap: 20px; } .bilder .bild { overflow: hidden; border-radius: 22px; box-shadow: 0 8px 30px rgba(10, 40, 20, .16); }
-.rast-0 .wort { max-width: 620px; }
-.rast-1 .bild { max-width: 230px; border-radius: 26%; border: 8px solid #12211c; } .rast-2 .bild { max-width: 290px; border-radius: 40px; }
-@media (min-width: 900px) { .rast-0 .wort { margin-left: 8%; } .rast-1, .rast-3 { grid-template-columns: 1fr 1fr; } .rast-1 .wort { justify-self: end; grid-area: 1 / 2; } .rast-1 .bilder { grid-area: 1 / 1; } .rast-2 { grid-template-columns: 1fr 1.4fr; } .rast-3 { grid-template-columns: 1.9fr 1fr; } .rast-3 .wort { grid-area: 1 / 2; } .rast-3 .bilder { grid-area: 1 / 1; margin-left: calc(var(--rand) * -1); } }
-.ziel { margin-bottom: 24px; padding: clamp(28px, 4vw, 60px); border-radius: 26px; background: #216138; color: #f2f7f0; }
-.ziel p { max-width: 56ch; margin-bottom: 20px; font-size: 1.125rem; } .ziel .wege { margin: 0; } .ziel .knopf { background: #d96b3b; color: #200a02; }
+.bilder { display: flex; gap: 24px; } .bild { flex: 1; } .bild img { box-shadow: 0 2px 4px rgba(10, 40, 20, .16), 0 24px 50px rgba(10, 40, 20, .2); }
+.rast-1 .bilder { max-width: 520px; } .rast-1 .bild img { border-radius: 27%; border: 9px solid #12211c; }
+.rast-2 .bilder { max-width: 640px; } .rast-2 .bild img { border-radius: 42px; border: 7px solid #12211c; }
+.rast-3 .bild img { border-radius: 14px; }
+.ganz .bild img { box-shadow: none; }
+.ziel { position: relative; padding: clamp(32px, 5vw, 72px); border-radius: 28px; background: #216138; color: #f2f7f0; }
+.ziel p { max-width: 56ch; margin-bottom: 24px; } .ziel .wege { margin: 0; } .ziel .knopf { background: #d96b3b; color: #200a02; }
+
+@media (min-width: 900px) {
+  .karte { --b: max(1843px, 88vw); height: 820px; }
+  .land { left: calc(70vw - var(--b) * .6207); top: calc(424px - var(--b) * .3585); }
+  .karte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--grund) 26%, transparent 54%), linear-gradient(transparent 88%, var(--grund)); }
+  .auftakt { z-index: 1; height: 100%; width: min(40vw, 620px); margin-left: var(--rand); display: grid; align-content: center; justify-items: start; }
+  .rast { display: grid; align-items: center; gap: 0 clamp(48px, 6vw, 96px); }
+  .rast-0 { grid-template-columns: minmax(300px, 420px) 1fr; padding-top: 56px; align-items: end; }
+  .rast-1 { grid-template-columns: 1fr 1fr; padding: 300px 0 0 6vw; } .rast-1 .bilder { order: -1; }
+  .rast-2 { grid-template-columns: 1fr minmax(0, 640px); padding: 380px 5vw 0 0; } .rast-2 .wort { justify-self: end; max-width: 460px; }
+  .rast-3 { grid-template-columns: 1.9fr 1fr; padding-top: 320px; } .rast-3 .bilder { order: -1; }
+  .ziel { margin: 250px auto 24px; max-width: 1100px; }
+}
+@media (max-width: 899px) {
+  .karte { --b: 1050px; padding: 92px var(--rand) 0; }
+  .land { position: relative; order: 2; left: calc(50vw - var(--rand) - 652px); margin-top: -122px; margin-bottom: -110px; }
+  .karte { display: flex; flex-direction: column; } .auftakt { z-index: 1; }
+  .land { -webkit-mask: linear-gradient(transparent 145px, #000 200px, #000 560px, transparent 590px); mask: linear-gradient(transparent 145px, #000 200px, #000 560px, transparent 590px); flex: none; }
+  .quelle { text-align: left; }
+  .rast { display: grid; gap: 30px; } .rast-0 { padding-top: 48px; } .rast-1 { padding-top: 170px; } .rast-2 { padding-top: 270px; } .rast-3 { padding-top: 170px; }
+  .rast-1 .wort, .rast-3 .wort { padding-left: 40px; } .rast-2 .wort { padding-right: 40px; }
+  .bilder { gap: 12px; } .rast-1 .bild img { border-width: 6px; } .rast-2 .bild img { border-radius: 26px; border-width: 5px; }
+  .ziel { margin: 160px 0 12px; }
+}

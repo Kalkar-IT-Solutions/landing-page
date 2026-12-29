@@ -70,7 +70,7 @@
   <p><a href="{{ "portfolio/" | relURL }}">Alle Produkte von {{ site.Title }}</a></p>
   <p>{{ range $links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</p>
 </footer>
-{{- $datei := cond (in (slice "rechenfaden" "bahnbaron") $ordner) (printf "js/%s.js" $ordner) "js/motive.js" }}
+{{- $datei := cond (in (slice "rechenfaden" "bahnbaron" "tourenfuchs") $ordner) (printf "js/%s.js" $ordner) "js/motive.js" }}
 {{- $js := resources.Get $datei | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </body>

@@ -290,55 +290,6 @@
     show();
   }
 
-  // The walk: the profile from its points [km, m], drawn as in the app: a calm
-  // green line that takes a colour only where it gets steep (on foot from 8, 12
-  // and 18 percent, ProfileView.gradeLevel).
-  var walk = find('[data-hoehe]');
-  if (walk) {
-    var points = JSON.parse(walk.dataset.hoehe), places = JSON.parse(walk.dataset.stellen);
-    var length = points[points.length - 1][0], svg = find('svg', walk), input = find('input', walk), me = find('.ich', walk);
-    var heights = points.map(function (p) { return p[1]; }), low = Math.min.apply(null, heights), high = Math.max.apply(null, heights);
-    var rise = points.slice(1).map(function (p, i) { return (p[1] - points[i][1]) / (p[0] - points[i][0]); });
-    // A round line through the points that never overshoots one of them.
-    var lean = points.map(function (p, i) {
-      if (!i || i === points.length - 1) return rise[i ? i - 1 : 0];
-      return rise[i - 1] * rise[i] <= 0 ? 0 : 2 * rise[i - 1] * rise[i] / (rise[i - 1] + rise[i]);
-    });
-    var height = function (km) {
-      var i = 1;
-      while (i < points.length - 1 && points[i][0] < km) i++;
-      var a = points[i - 1], b = points[i], h = b[0] - a[0], t = Math.max(0, Math.min(1, (km - a[0]) / h));
-      return a[1] * (1 + 2 * t) * (1 - t) * (1 - t) + h * lean[i - 1] * t * (1 - t) * (1 - t) + b[1] * t * t * (3 - 2 * t) + h * lean[i] * t * t * (t - 1);
-    };
-    var slope = function (km) { var a = Math.max(0, km - 0.05), b = Math.min(length, km + 0.05); return (height(b) - height(a)) / (b - a) / 10; };
-    var y = function (m) { return 270 - (m - low) / (high - low) * 230; };
-    var level = function (s) { s = Math.abs(s); return s >= 18 ? 3 : s >= 12 ? 2 : s >= 8 ? 1 : 0; };
-    var draw = function (cls, d) { var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('class', cls); p.setAttribute('d', d); svg.appendChild(p); return p; };
-    var n = 220, at = function (i) { return (i / n * 1200).toFixed(1) + ' ' + y(height(i / n * length)).toFixed(1); };
-    var line = function (from, to) { for (var d = 'M' + at(from), i = from + 1; i <= to; i++) d += 'L' + at(i); return d; };
-    draw('flaeche', line(0, n) + 'V300H0z');
-    var gone = draw('gegangen', '');
-    for (var from = 0, i = 1; i <= n; i++) {
-      var now = level(slope((from + 0.5) / n * length));
-      if (i === n || level(slope((i + 0.5) / n * length)) !== now) { draw('linie stufe-' + now, line(from, i)); from = i; }
-    }
-    var number = function (v, d) { return v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }); };
-    var go = function () {
-      var part = input.value / 1000, km = part * length, m = height(km);
-      me.style.left = part * 100 + '%';
-      me.style.top = y(m) / 3 + '%';
-      gone.setAttribute('d', part ? line(0, Math.max(1, Math.round(part * n))) + 'V300H0z' : '');
-      find('[data-km]', walk).textContent = number(km, 1);
-      find('[data-hm]', walk).textContent = number(m, 0);
-      find('[data-grad]', walk).textContent = number(slope(km), 0);
-      var here = places.filter(function (s) { return s.ab <= km; }).pop();
-      find('[data-was]', walk).textContent = here.text;
-      input.setAttribute('aria-valuetext', number(km, 1) + ' Kilometer, ' + number(m, 0) + ' Meter hoch. ' + here.text);
-    };
-    input.addEventListener('input', go);
-    go();
-  }
-
   // The photo: pick, rate, adjust. Every photo keeps its own settings.
   var photo = find('[data-foto]');
   if (photo) {
