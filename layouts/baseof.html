@@ -32,7 +32,14 @@
 {{ block "main" . }}{{ end }}
 </main>
 {{ if not .Params.aufbau }}{{ partial "land.html" . }}{{ end }}
-{{ partial "horizont/feld/foot.html" (dict "links" $links) }}
+{{- /* Kalkar IT is the sender of every page here, so not Horizont's foot,
+       which names regetskcob; its classes stay. */}}
+<footer class="hz-feld-foot">
+  <a href="{{ "portfolio/" | relURL }}">Alle Produkte von {{ site.Title }}</a>
+  {{- with $links }}
+  <span class="hz-feld-links">{{ range . }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</span>
+  {{- end }}
+</footer>
 </div>
 {{ partial "horizont/nav/script.html" . }}
 </body>

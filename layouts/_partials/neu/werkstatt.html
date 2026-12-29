@@ -58,7 +58,7 @@
   <div class="kn-tafel__inhalt">
     <p class="kn-kennung">{{ $t.kennung }}</p>
     {{ partial "neu/titel.html" (dict "titel" $t.titel "id" "kn-werkstatt-titel") }}
-    <p class="kn-text">{{ $t.text }}</p>
+    <p class="kn-text">{{ .seite.RenderString (dict "display" "inline") $t.text }}</p>
   </div>
 </div>
 

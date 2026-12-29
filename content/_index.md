@@ -267,7 +267,7 @@ texte:
     text: >-
       Für manche Aufgaben gibt es kein fertiges Programm, und manches Ersatzteil
       gibt es nicht mehr zu kaufen. Dann entwickle ich die Software dafür oder
-      drucke das Teil.
+      drucke das Teil. Was ich schon gebaut habe, zeigt das [Portfolio](/portfolio/).
     leistungen:
       - { name: Software und Apps nach Maß, text: "Für Betriebe und Vereine. Vom kleinen Helfer für die Verwaltung bis zur App fürs Handy." }
       - { name: 3D-Druck, text: "Gehäuse und Ersatzteile, die es nicht mehr zu kaufen gibt. Bringen Sie das kaputte Teil oder eine Skizze mit." }
