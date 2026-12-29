@@ -29,11 +29,7 @@
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header class="leiste">
   <a class="marke" href="{{ "/" | relURL }}"><span aria-hidden="true">&gt;</span> Kalkar IT</a>
-  <nav aria-label="Bereiche des Portfolios">
-    {{- range $p.gruppen }}
-    <a href="#{{ .id }}">{{ .name }}</a>
-    {{- end }}
-  </nav>
+  <a class="leistungen" href="{{ "/" | relURL }}">{{ $p.auftrag.zurueck }}</a>
   <a class="knopf knopf-klein" href="{{ $anfrage | safeURL }}">{{ $p.auftrag.knopf }}</a>
 </header>
 <main id="inhalt">
@@ -42,15 +38,12 @@
     <p>{{ $p.kopf.text }}</p>
   </div>
   {{- $erstes := true }}
-  {{- range $p.gruppen }}
-  <section class="gruppe" id="{{ .id }}" aria-labelledby="{{ .id }}-titel">
-    <h2 id="{{ .id }}-titel">{{ .name }}</h2>
-    <div class="wand">
-      {{- range .produkte }}
-      <article class="kachel form-{{ .form }}{{ if .breit }} breit{{ end }}" id="{{ .id }}" style="{{ printf "--grund:%s;--schrift:%s;--knopf:%s;--knopf-schrift:%s" .grund .schrift .knopf .knopf_schrift | safeCSS }}">
+  <div class="wand">
+      {{- range $p.produkte }}
+      <article class="kachel form-{{ .form }}{{ if .breit }} breit{{ end }}{{ if .gross }} gross{{ end }}{{ if .gespiegelt }} gespiegelt{{ end }}" id="{{ .id }}" style="{{ printf "--grund:%s;--schrift:%s;--knopf:%s;--knopf-schrift:%s" .grund .schrift .knopf .knopf_schrift | safeCSS }}">
         <div class="wort">
           <p class="zeile"><strong>{{ .name }}</strong> <span class="stand">{{ .stand }}</span></p>
-          <h3>{{ .satz }}</h3>
+          <h2>{{ .satz }}</h2>
           <p class="text">{{ .text }}</p>
           <p class="fakten">{{ .geraete }}{{ with .preis }}<br>{{ . }}{{ end }}</p>
           <a class="knopf" href="{{ .link }}">{{ .linktext }}</a>
@@ -63,9 +56,7 @@
         {{- end }}
       </article>
       {{- end }}
-    </div>
-  </section>
-  {{- end }}
+  </div>
   <section class="auftrag" id="auftrag" aria-labelledby="auftrag-titel">
     <h2 id="auftrag-titel">{{ $p.auftrag.titel }}</h2>
     <p class="auftrag-text">{{ $p.auftrag.text }}</p>

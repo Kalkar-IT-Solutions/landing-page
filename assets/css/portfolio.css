@@ -9,7 +9,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adju
 body { background: var(--papier); color: var(--tinte); font: 400 1.0625rem/1.55 "Mona", system-ui, sans-serif; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-h1, h2, h3 { font-family: "Mona Breit", "Mona", system-ui, sans-serif; font-weight: 900; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+h1, h2 { font-family: "Mona Breit", "Mona", system-ui, sans-serif; font-weight: 900; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
 
 .sprung { position: absolute; left: -999px; }
 .sprung:focus { left: 12px; top: 12px; z-index: 9; background: var(--tinte); color: #fff; padding: 12px 16px; border-radius: 10px; }
@@ -17,10 +17,9 @@ h1, h2, h3 { font-family: "Mona Breit", "Mona", system-ui, sans-serif; font-weig
 .leiste { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 28px; padding: calc(10px + env(safe-area-inset-top)) var(--rand) 10px; background: var(--papier); }
 .marke { font-weight: 600; font-size: 1.125rem; text-decoration: none; margin-right: auto; padding: 8px 0; white-space: nowrap; }
 .marke span { color: var(--weide); }
-.leiste nav { display: none; gap: 24px; }
-.leiste nav a { text-decoration: none; padding: 8px 0; }
-.leiste nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
-@media (min-width: 960px) { .leiste nav { display: flex; } }
+.leistungen { display: none; padding: 8px 0; text-decoration: none; }
+.leistungen:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+@media (min-width: 640px) { .leistungen { display: block; } }
 
 .knopf { display: inline-flex; align-items: center; min-height: 50px; padding: 12px 22px; border-radius: 999px; background: var(--knopf, var(--tinte)); color: var(--knopf-schrift, #fff); font-weight: 600; line-height: 1.2; text-decoration: none; transition: transform .18s ease; }
 .knopf:hover { transform: translateY(-2px); }
@@ -30,16 +29,14 @@ h1, h2, h3 { font-family: "Mona Breit", "Mona", system-ui, sans-serif; font-weig
 .auftakt h1 { font-size: clamp(2.6rem, 9.2vw, 9rem); max-width: 11ch; }
 .auftakt p { margin-top: clamp(18px, 2vw, 28px); max-width: 38ch; font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.4; }
 
-.gruppe { padding: 0 var(--luft) clamp(48px, 7vw, 104px); }
-.gruppe > h2 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); padding: 0 calc(var(--rand) - var(--luft)) 20px; }
-.wand { display: grid; gap: var(--luft); }
+.wand { display: grid; gap: var(--luft); padding: 0 var(--luft) clamp(48px, 7vw, 104px); }
 
 .kachel { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; background: var(--grund); color: var(--schrift); border-radius: clamp(22px, 2.4vw, 36px); }
 .wort { padding: clamp(24px, 3.2vw, 52px); display: flex; flex-direction: column; align-items: flex-start; }
 .zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .zeile strong { font-weight: 600; font-size: 1.1875rem; }
 .stand { font-size: .875rem; line-height: 1; padding: 6px 11px; border: 1.5px solid currentColor; border-radius: 999px; }
-.kachel h3 { margin-top: 20px; font-size: clamp(1.9rem, 3.1vw, 3.1rem); max-width: 13ch; }
+.kachel h2 { margin-top: 20px; font-size: clamp(1.9rem, 3.1vw, 3.1rem); max-width: 13ch; }
 .text { margin-top: 16px; max-width: 42ch; }
 .fakten { margin: 16px 0 24px; font-size: .9375rem; font-weight: 600; }
 .bild { margin-top: auto; }
@@ -59,18 +56,26 @@ h1, h2, h3 { font-family: "Mona Breit", "Mona", system-ui, sans-serif; font-weig
 .form-geraete .bild img { mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
 
 @media (min-width: 900px) {
-  .wand { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wand { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .kachel { grid-column: span 5; }
+  .gross { grid-column: span 7; }
+  .gross h2 { font-size: clamp(2.1rem, 3.6vw, 3.9rem); }
+  /* Without a picture the words carry the tile: the line grows, the rest sits at the foot. */
+  .form-wort .wort { height: 100%; }
+  .form-wort h2 { font-size: clamp(2.2rem, 4vw, 4.5rem); margin-bottom: auto; }
+  .breit.gespiegelt { flex-direction: row-reverse; }
+  .gespiegelt figcaption { right: auto; left: 0; border-radius: 0 10px 0 0; }
   .breit { grid-column: 1 / -1; flex-direction: row; min-height: min(78vh, 760px); }
   .breit .wort { flex: 0 0 38%; justify-content: center; }
   .breit .bild { flex: 1; margin: 0; min-width: 0; }
-  .breit h3 { font-size: clamp(2.2rem, 3.9vw, 4.25rem); }
+  .breit h2 { font-size: clamp(2.2rem, 3.9vw, 4.25rem); }
   .breit.form-voll .bild { position: relative; aspect-ratio: auto; }
   .breit.form-voll .bild img { position: absolute; inset: 0; }
   .breit.form-fenster .bild { position: relative; padding: 0; align-self: stretch; }
   .breit.form-fenster .bild img { position: absolute; left: 0; top: clamp(40px, 5vw, 80px); width: 100%; height: 100%; aspect-ratio: auto; }
   .breit.form-geraete { flex-direction: column; }
   .breit.form-geraete .wort { width: 100%; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
-  .breit.form-geraete :is(.zeile, h3) { grid-column: 1; }
+  .breit.form-geraete :is(.zeile, h2) { grid-column: 1; }
   .breit.form-geraete .text { grid-column: 2; grid-row: 1 / 3; align-self: end; margin: 0; }
   .breit.form-geraete .fakten { grid-column: 2; margin: 16px 0 0; }
   .breit.form-geraete .knopf { grid-column: 1; grid-row: 3; justify-self: start; margin-top: 24px; }
