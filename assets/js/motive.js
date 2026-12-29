@@ -50,23 +50,6 @@
     }
   }
 
-  // Trains that cross the page as it scrolls by (Bahnbaron).
-  var rides = all('[data-fahrt]');
-  if (rides.length) {
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches, asked = false;
-    var roll = function () {
-      asked = false;
-      rides.forEach(function (r) {
-        var t = r.firstElementChild, w = r.clientWidth, part = still ? 0.5 : 1 - r.getBoundingClientRect().top / innerHeight;
-        if (part < -0.2 || part > 1.3) return;
-        t.style.transform = 'translateX(' + (part * (w + t.offsetWidth) - t.offsetWidth).toFixed(1) + 'px)';
-      });
-    };
-    addEventListener('scroll', function () { if (!asked) { asked = true; requestAnimationFrame(roll); } }, { passive: true });
-    addEventListener('resize', roll);
-    roll();
-  }
-
   // The battlefield (Panzergefecht): the tank drives to the pointer and leaves
   // its tracks, a click fires. Nothing runs while it stands still.
   var field = find('[data-feld]');

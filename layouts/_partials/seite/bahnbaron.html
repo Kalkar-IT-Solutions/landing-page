@@ -1,28 +1,48 @@
-{{- /* Bahnbaron: one landscape from top to bottom. Tracks cross it, and the
-       trains on them get younger: horse, steam, electric, express. They run as
-       you scroll (js/motive.js, data-fahrt). */ -}}
+{{- /* Bahnbaron: the page is a map of the game. A track lays itself around the
+       words and pictures, the train follows whoever reads, and a town grows
+       along the line (js/bahnbaron.js). All graphics come out of the game in
+       its 16-bit look: kacheln.webp with the places in kacheln.json. Without the
+       script the words and pictures stand on grass. */ -}}
 {{- $p := .Params -}}{{- $o := $p.ordner -}}
-{{- $gleis := resources.Get "produkt/bahnbaron/gleis.webp" -}}
+{{- $json := resources.Get "produkt/bahnbaron/kacheln.json" -}}{{- $k := $json | transform.Unmarshal -}}
+{{- $bild := resources.Get "produkt/bahnbaron/kacheln.webp" -}}{{- $gras := resources.Get "produkt/bahnbaron/gras.webp" -}}
+{{- define "_partials/kachel.html" -}}
+  {{- $s := index .k.s .n -}}<i class="kachel" style="--x:{{ index $s 0 }};--y:{{ index $s 1 }};--w:{{ index $s 2 }};--h:{{ index $s 3 }}"></i>
+{{- end -}}
+<div class="welt" data-welt data-kacheln="{{ $bild.RelPermalink }}" style="--kacheln:url({{ $bild.RelPermalink }});--gras:url({{ $gras.RelPermalink }});--breit:{{ $k.w }}">
+<canvas class="karte" aria-hidden="true"></canvas>
+<div class="zug" aria-hidden="true"></div>
+<p class="anzeige" aria-hidden="true"><span data-epoche>Pferdebahn</span><b data-leute>0</b> Einwohner</p>
 <section class="anfang">
-  <h1>{{ $p.auftakt.satz }}</h1>
-  <p class="text">{{ $p.auftakt.text }}</p>
-  {{ partial "produkt/knoepfe.html" . }}
-  <p class="fakten">{{ $p.auftakt.fakten }}</p>
+  <div data-frei>
+    <h1>{{ $p.auftakt.satz }}</h1>
+    <p class="text">{{ $p.auftakt.text }}</p>
+    {{ partial "produkt/knoepfe.html" . }}
+    <p class="fakten">{{ $p.auftakt.fakten }}</p>
+  </div>
 </section>
-{{ partial "produkt/motiv/reihe.html" (dict "m" $p.motiv "ordner" $o) }}
-{{- $zuege := slice "z-mill" "z-house" "z-station" }}
-{{- $bauten := slice "g-farm" "g-cowfarm" "g-dairy" "g-house" }}
-{{- range $i, $k := $p.wand }}
-<section class="feature grund-{{ $i }}">
-  <div class="schild">{{ partial "seite/feature.html" (dict "k" $k "i" $i) }}</div>
-  <div class="fenster">{{ range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "(min-width: 900px) 1100px, 94vw") }}{{ end }}</div>
-  {{- with resources.Get (printf "produkt/bahnbaron/%s.webp" (index $bauten $i)) }}<img class="haus" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}
+<section class="kette">
+  <div class="bauten" role="group" aria-label="{{ $p.motiv.name }}" data-frei>
+    {{- range $i, $f := $p.motiv.figuren }}
+    <button type="button" aria-pressed="{{ eq $i 0 }}" data-text="{{ $f.text }}">{{ partial "kachel.html" (dict "k" $k "n" $f.bild) }}<span>{{ $f.name }}</span></button>
+    {{- end }}
+  </div>
+  <div class="spur" data-spur></div>
+  <p class="sprech" aria-live="polite" data-frei>{{ (index $p.motiv.figuren 0).text }}</p>
 </section>
-{{- with index $zuege $i }}{{ with resources.Get (printf "produkt/bahnbaron/%s.webp" .) }}
-<div class="strecke" data-fahrt style="background-image:url({{ $gleis.RelPermalink }})"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" style="width:{{ div .Width 2 }}px" alt=""></div>
-{{- end }}{{ end }}
+{{- range $i, $w := $p.wand }}
+<section class="feature ort ort-{{ $i }}">
+  <div class="wort" data-frei>{{ partial "seite/feature.html" (dict "k" $w "i" $i) }}</div>
+  {{- if .karte }}{{ with index .bilder 0 }}
+  <div class="stadt" data-stadt="{{ (resources.Get (printf "produkt/bahnbaron/%s.webp" .name)).RelPermalink }}" role="img" aria-label="{{ .alt }}"></div>
+  {{- end }}{{ else }}
+  <div class="fenster" data-bild>{{ range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "(min-width: 1200px) 700px, 94vw") }}{{ end }}</div>
+  {{- end }}
+</section>
 {{- end }}
-<section class="kasse" id="preis">
-  {{- with resources.Get "produkt/bahnbaron/g-station.webp" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}
-  <div class="schild"><h2>{{ $p.preis.titel }}</h2><p>{{ $p.preis.text }}</p>{{ partial "produkt/knoepfe.html" . }}</div>
+<section class="ziel" id="preis">
+  <div data-frei><h2>{{ $p.preis.titel }}</h2><p>{{ $p.preis.text }}</p>{{ partial "produkt/knoepfe.html" . }}</div>
+  <div class="spur" data-spur="ende"></div>
 </section>
+</div>
+<script id="kacheln" type="application/json">{{ $json.Content | safeJS }}</script>

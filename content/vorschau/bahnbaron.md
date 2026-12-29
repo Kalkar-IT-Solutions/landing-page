@@ -18,17 +18,15 @@ auftakt:
   text: Leg Schienen, bau Häuser daneben und sieh zu, wie die Leute einziehen. Die Züge fahren von allein.
   fakten: Ohne Werbung, ohne Abo, ohne Konto. Mac und Apple TV sind in Arbeit.
 
+# The chain of the game, by the sprites in kacheln.json.
 motiv:
-  name: Gebäude und ihre Züge
-  trenner: ": "
+  name: Vom Korn zum Käse
   figuren:
-    - { name: Hof, bild: g-farm, zug: z-farm, text: "Hier wächst das Korn. Am Anfang holt es noch die Pferdebahn." }
-    - { name: Mühle, bild: g-mill, zug: z-mill, text: "Die Dampflok bringt das Korn, die Mühle macht Mehl daraus." }
-    - { name: Bäckerei, bild: g-bakery, zug: z-bakery, text: "Aus Mehl wird Brot. Die Post fährt gleich mit." }
-    - { name: Kuhweide, bild: g-cowfarm, zug: z-cowfarm, text: "Milch ist flüssig, dafür brauchst du Kesselwagen." }
-    - { name: Molkerei, bild: g-dairy, zug: z-dairy, text: "Aus Milch wird Käse, und der fährt gekühlt weiter." }
-    - { name: Haus, bild: g-house, zug: z-house, text: "Die Leute steigen ein. Sie wollen zur Arbeit, einkaufen oder ins Grüne." }
-    - { name: Bahnhof, bild: g-station, zug: z-station, text: "Später hält hier der Schnellzug und bringt Besuch aus den Nachbarorten." }
+    - { name: Hof, bild: farm, text: "Hier wächst das Korn. Am Anfang holt es noch die Pferdebahn." }
+    - { name: Mühle, bild: mill, text: "Die Dampflok bringt das Korn, die Mühle macht Mehl daraus." }
+    - { name: Bäckerei, bild: bakery, text: "Aus Mehl wird Brot. Die Post fährt gleich mit." }
+    - { name: Kuhweide, bild: cowFarm, text: "Milch ist flüssig, dafür brauchst du Kesselwagen." }
+    - { name: Molkerei, bild: dairy, text: "Aus Milch wird Käse, und der fährt gekühlt weiter." }
 
 wand:
   - form: handy
@@ -46,7 +44,9 @@ wand:
   - satz: So sieht es nach ein paar Abenden aus.
     text: Über 3.500 Einwohner, viele Bahnhöfe und immer noch ein Platz für das nächste Gleis. Drängen tut dich niemand.
     mehr: Du kannst in fünf Kapiteln vom Dorf zur Großstadt spielen, jeden Tag eine neue Aufgabe lösen oder im Kreativmodus ohne Kosten bauen. Alles läuft auch ohne Netz.
-    bilder: [{ name: stadt, lage: "60% 0", alt: "Eine Stadt mit über 3.500 Einwohnern von oben: Häuserreihen, Bäume, Bahnhöfe und ein Zug mit bunten Wagen" }]
+    # Drawn into the map, without the bars of the game (js/bahnbaron.js).
+    karte: true
+    bilder: [{ name: stadt-karte, alt: "Eine Stadt mit über 3.500 Einwohnern von oben: Häuserreihen, Bäume, Bahnhöfe und viele Leute an den Gleisen" }]
   - satz: Zusammen auf dem Sofa.
     text: Auf dem Fernseher liegen zwei Städte nebeneinander, gebaut wird mit den Handys. Durch den Tunnel fährt dein Zug beim anderen vorbei.
     mehr: Auch zwei Handys oder Tablets in der Nähe können ihre Städte verbinden. Die Fassung für Apple TV ist noch in Arbeit.
