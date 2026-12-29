@@ -60,6 +60,8 @@
   function goal() {
     var y = -main.getBoundingClientRect().top + innerHeight * 0.78, i = 0;
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) return points.length - 1;
+    /* the last stretch at once, so that the thread is there when the head shows */
+    if (points[points.length - 1][1] < y + innerHeight * 0.24) return points.length - 1;
     while (i < points.length - 1 && points[i][2] < y) i++;
     return i;
   }
