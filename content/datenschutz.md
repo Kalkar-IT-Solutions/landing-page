@@ -158,7 +158,7 @@ diese Angaben mit dem Zeitpunkt und nutzen sie nur, um den Katalog zu pflegen.
 Bitte schreiben Sie nichts Persönliches in den Text. Um Missbrauch zu
 begrenzen (höchstens 10 Meldungen pro Anschluss am Tag), speichern wir Ihre
 IP-Adresse nur als Hash, der sich täglich ändert, getrennt von der Meldung. Die
-Hashes werden nach zwei Tagen gelöscht, sobald die nächste Meldung eingeht.
+Hashes löschen wir automatisch, spätestens am folgenden Tag.
 Rechtsgrundlage ist unser berechtigtes Interesse an einem gepflegten Katalog und
 am Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).
 

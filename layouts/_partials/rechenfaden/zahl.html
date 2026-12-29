@@ -1,0 +1,11 @@
+{{- /*
+  A number of the example on /rechenfaden/ that can be dragged: an entry of
+  demo.inputs in content/rechenfaden.md.
+*/ -}}
+{{- $money := eq .unit "€" -}}
+<label class="rf-card rf-card--in" data-card="{{ .id }}">
+  <span class="rf-label">{{ .name }}</span>
+  <span class="rf-value"><output data-out="{{ .id }}">{{ if $money }}{{ lang.FormatNumberCustom 2 .value "- , ." }}{{ else }}{{ replace (string .value) "." "," }}{{ end }}</output> <small>{{ .unit }}</small></span>
+  <input type="range" data-in="{{ .id }}" min="{{ .min }}" max="{{ .max }}" step="{{ .step }}" value="{{ .value }}" aria-label="{{ .name }} in {{ if $money }}Euro{{ else }}Metern{{ end }}">
+</label>
+{{- /**/ -}}

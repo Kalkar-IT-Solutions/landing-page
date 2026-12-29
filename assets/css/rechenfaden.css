@@ -1,0 +1,109 @@
+/* Rechenfaden (/rechenfaden/): words on the left, the example with its
+   threads on the right, on top of Horizont. The blue is the app's own
+   (icon and threads); everything else comes from the tokens. */
+
+.rf { --rf: light-dark(#0A5FD0, #6FB2FF); }
+
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body.hz { overflow-x: clip; }
+body { margin: 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.rf-skip {
+  position: absolute; left: var(--s-16); top: var(--s-8); z-index: 10;
+  padding: var(--s-8) var(--s-12);
+  background: var(--surface); color: var(--text);
+  border: var(--line-hairline) solid var(--line-strong); border-radius: var(--r-6);
+  transform: translateY(-200%);
+}
+.rf-skip:focus { transform: none; }
+
+.rf-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s-48);
+  align-items: center; box-sizing: border-box;
+  min-height: min(calc(100svh - 94px), 860px);
+  padding: var(--s-24) var(--s-32) var(--s-32);
+}
+.rf-brand { display: flex; align-items: center; gap: var(--s-12); margin-bottom: var(--s-24); }
+.rf-brand img { display: block; border-radius: 22.5%; }
+.rf-name { font: 600 1.125rem/1 var(--font-sans); }
+.rf-hero h1 { margin: var(--s-12) 0 var(--s-16); font-size: clamp(2.125rem, 4.6cqw, 3.5rem); line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+.rf-text { margin: 0 0 var(--s-24); max-width: 44ch; color: var(--text-muted); font-size: 1.0625rem; }
+.rf-actions { align-items: center; margin-bottom: var(--s-24); }
+.rf-soon { display: inline-flex; align-items: center; gap: var(--s-8); padding: var(--s-8) 0; color: var(--text-muted); font: 500 0.9375rem/1.2 var(--font-sans); }
+.rf-facts { padding-top: var(--s-16); border-top: var(--line-hairline) solid var(--line); }
+.rf-facts .hz-facts { margin: 0; font-size: 0.875rem; }
+.rf-facts a { color: inherit; }
+
+/* ---- The example ------------------------------------------------------- */
+
+.rf-demo { position: relative; display: grid; gap: 52px; font-family: var(--font-sans); }
+.rf-threads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rf-threads path { fill: none; stroke: var(--rf); stroke-width: 1.75; opacity: 0.55; transition: opacity var(--motion-base) var(--ease-standard), stroke-width var(--motion-base) var(--ease-standard); }
+.rf-threads path.is-on { opacity: 1; stroke-width: 3; }
+.rf-threads circle { fill: var(--surface); stroke: var(--rf); stroke-width: 1.75; }
+
+.rf-threads--knots { z-index: 2; }
+
+.rf-row { position: relative; z-index: 1; display: grid; gap: var(--s-16); }
+.rf-row--in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rf-row--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-48); }
+
+.rf-card {
+  display: grid; gap: var(--s-4); align-content: start; box-sizing: border-box; min-width: 0;
+  padding: var(--s-12) var(--s-16);
+  background: var(--surface); border: var(--line-hairline) solid var(--line-strong); border-radius: 12px; /* the app's cards */
+}
+.rf-card--sum { border: 2px solid var(--rf); }
+.rf-label { color: var(--text-muted); font-size: 0.8125rem; line-height: 1.3; }
+.rf-value { font-size: 1.25rem; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.rf-value small { color: var(--text-muted); font-size: 0.8em; font-weight: 400; }
+.rf-card--sum .rf-value { font-size: 1.625rem; }
+.rf-formula { color: var(--text-muted); font-size: 0.8125rem; line-height: 1.7; }
+.rf-formula > * { white-space: nowrap; }
+.rf-formula i { padding: 1px 6px; border-radius: 99px; background: color-mix(in srgb, var(--rf) 14%, transparent); color: var(--text); font-style: normal; white-space: nowrap; }
+
+.rf-card--in { cursor: ew-resize; }
+.rf-card--in input { width: 100%; height: 24px; margin: 0; accent-color: var(--rf); cursor: inherit; touch-action: pan-y; }
+.rf-card--in input:focus-visible { outline: var(--line-focus) solid var(--rf); outline-offset: 2px; border-radius: var(--r-6); }
+.rf-hint { margin: -28px 0 0; color: var(--text-muted); font-size: 0.875rem; text-align: center; }
+.rf-hint strong { color: var(--text); font-weight: 600; }
+
+/* ---- Screens and what it can do ---------------------------------------- */
+
+.rf-more { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s-48); align-items: center; padding: var(--s-64) var(--s-32); }
+.rf-shots { position: relative; display: flex; align-items: flex-end; justify-content: center; }
+.rf-shots .hz-device { margin: 0; max-width: 100%; }
+.rf-shots .hz-device--laptop { --w: min(560px, 44cqw) !important; }
+.rf-shots .hz-device--iphone { --w: min(130px, 11cqw) !important; margin-left: calc(var(--w) * -0.75); }
+.rf-points { max-width: 56ch; }
+.rf-points h2 { margin: var(--s-32) 0 var(--s-8); }
+.rf-points h2:first-child { margin-top: 0; }
+.rf-points p { margin: 0; color: var(--text-muted); }
+
+.rf-help { grid-template-columns: 180px minmax(0, 1fr); }
+.rf-content { max-width: 68ch; }
+.rf-content h2 { margin: var(--s-32) 0 var(--s-12); }
+.rf-content h2:first-child { margin-top: 0; }
+.rf-content ul { margin: 0; padding-left: 1.1em; color: var(--text-muted); }
+.rf-content li { margin-bottom: var(--s-8); }
+.rf-content li strong { color: var(--text); font-weight: 600; }
+.rf-content a { color: var(--accent-text); }
+
+@media (max-width: 1000px) {
+  .rf-hero { grid-template-columns: 1fr; gap: var(--s-32); min-height: 0; }
+  .rf-more { grid-template-columns: 1fr; }
+  .rf-shots .hz-device--laptop { --w: min(560px, 82cqw) !important; }
+  .rf-shots .hz-device--iphone { --w: min(130px, 22cqw) !important; }
+}
+@media (max-width: 640px) {
+  .rf-hero { padding: var(--s-16) var(--s-16) var(--s-32); }
+  .rf-more { padding: var(--s-48) var(--s-16); }
+  .rf-facts { display: none; }
+  .rf-row { gap: var(--s-8); }
+  .rf-row--two { gap: var(--s-24); }
+  .rf-demo { gap: 44px; }
+  .rf-hint { margin-top: -20px; }
+  .rf-card { padding: var(--s-12); }
+  .rf-help { grid-template-columns: 1fr; }
+}
