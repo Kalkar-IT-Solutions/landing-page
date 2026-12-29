@@ -1,0 +1,84 @@
+/* The start page of Kalkar IT (layouts/start.html). White, one green, one brick:
+   brick is what comes off the printer. */
+@font-face { font-family: "Mona"; src: url("../fonts/MonaSans/MonaSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Mona"; src: url("../fonts/MonaSans/MonaSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+:root { --tinte: #161a14; --leise: #596054; --weide: #3f6b35; --ziegel: #b5492c; --rand: clamp(20px, 5vw, 80px); color-scheme: light; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: #fff; color: var(--tinte); font: 400 1.1875rem/1.55 "Mona", system-ui, sans-serif; overflow-x: clip; }
+a { color: inherit; text-underline-offset: 5px; }
+img, canvas { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--weide); outline-offset: 3px; }
+h1, h2 { font-weight: 600; letter-spacing: -.03em; line-height: 1.06; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 5.25rem); }
+h1 span { white-space: nowrap; }
+h2 { font-size: clamp(1.9rem, 3.4vw, 3.25rem); }
+.sprung { position: absolute; left: -999px; }
+.sprung:focus { left: 12px; top: 12px; z-index: 9; background: var(--tinte); color: #fff; padding: 12px 16px; }
+
+.leiste { display: flex; justify-content: space-between; align-items: center; padding: 20px var(--rand); }
+.marke { font-weight: 600; font-size: 1.25rem; }
+.marke span { color: var(--weide); }
+.tel { font-weight: 600; text-decoration: none; padding: 10px 0; }
+.tel:hover { text-decoration: underline; }
+
+.knopf, .hz-button { display: inline-flex; align-items: center; min-height: 54px; padding: 12px 26px; border: 0; border-radius: 10px; background: var(--weide); color: #fff; font: 600 1.0625rem/1.2 "Mona", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.knopf:hover, .hz-button:hover { background: #2f5327; }
+.link { display: inline-block; margin-top: 20px; font-weight: 600; }
+
+/* One horizon: the beech is the land, the two at the desk the technology. */
+.auftakt { position: relative; display: flow-root; padding: clamp(16px, 4svh, 48px) var(--rand) min(82vw, 400px); overflow: hidden; border-bottom: 6px solid var(--weide); }
+.auftakt .wort { position: relative; z-index: 1; }
+.auftakt p { margin: 20px 0 28px; font-size: clamp(1.25rem, 1.8vw, 1.625rem); color: var(--leise); }
+.auftakt svg { display: block; width: 100%; height: auto; }
+.buche { position: absolute; bottom: 0; right: -9%; width: min(82vw, 400px); color: var(--weide); }
+.leute { position: absolute; bottom: 0; left: var(--rand); width: min(34vw, 170px); color: var(--tinte); }
+.druck { width: 100%; aspect-ratio: 1.12; cursor: grab; touch-action: pan-y; }
+.druck:active { cursor: grabbing; }
+
+.leistung { display: grid; gap: 40px; align-items: center; padding: clamp(56px, 8vw, 120px) var(--rand); }
+.leistung .wort p { margin-top: 20px; max-width: 36ch; color: var(--leise); }
+figure { min-width: 0; }
+figcaption { margin-top: 18px; font-size: .9375rem; color: var(--leise); }
+.handys { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(14px, 2vw, 28px); max-width: 560px; }
+.handys img { width: 100%; height: auto; border-radius: 13% / 6%; border: 6px solid var(--tinte); }
+.handys figcaption { grid-column: 1 / -1; }
+.fenster div { border: 1px solid #cfd3cb; border-top: 26px solid #e6e9e3; border-radius: 12px; overflow: hidden; }
+.fenster img { width: 100%; height: auto; }
+
+.nebenbei { padding: clamp(24px, 4vw, 56px) var(--rand); font-size: clamp(1.25rem, 1.8vw, 1.625rem); color: var(--leise); }
+
+.kontakt { display: grid; gap: 48px; padding: clamp(56px, 8vw, 112px) var(--rand); background: #eef2ea; }
+.kontakt .wort p { margin-top: 20px; max-width: 34ch; }
+.kontakt .wege { font-weight: 600; font-size: clamp(1.375rem, 2.2vw, 2rem); line-height: 1.6; }
+.wege a { text-decoration: none; }
+.wege a:hover { text-decoration: underline; }
+.kit-form { display: grid; gap: 18px; max-width: 620px; width: 100%; }
+.hz-field { display: grid; gap: 6px; }
+.hz-field label { font-weight: 600; font-size: 1rem; }
+.hz-input { width: 100%; padding: 13px 14px; border: 1.5px solid #8b9385; border-radius: 8px; background: #fff; color: inherit; font: inherit; font-size: 1.0625rem; }
+.hz-input::placeholder { color: #6b7265; }
+.kit-form-hp { position: absolute; left: -9999px; }
+.kit-form-consent { display: flex; gap: 12px; align-items: start; font-size: .9375rem; line-height: 1.45; }
+.kit-form-consent input { width: 22px; height: 22px; flex: none; accent-color: var(--weide); }
+.kit-form-note { display: none; }
+.kit-form-note:target { display: block; font-weight: 600; }
+.kit-form-status { font-weight: 600; }
+.hz-button > :not(:only-child), .hz-button svg, .hz-button span { display: none; }
+
+.fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; padding: 32px var(--rand); font-size: .9375rem; color: var(--leise); }
+.fuss a { padding: 10px 0; }
+.fuss a + a { margin-left: 24px; }
+
+@media (min-width: 860px) {
+  .auftakt { height: calc(100svh - 92px); min-height: 600px; max-height: 860px; padding-bottom: 0; }
+  .auftakt .wort { max-width: 56vw; }
+  .auftakt h1 { font-size: min(5.2vw, 9.4svh, 5.25rem); }
+  .buche { right: -3vw; width: auto; height: 88%; }
+  .leute { left: 36vw; width: auto; height: 32%; }
+  .buche svg, .leute svg { width: auto; height: 100%; }
+  .leistung { grid-template-columns: 1fr 1.2fr; gap: clamp(48px, 8vw, 140px); }
+  .leistung:nth-of-type(odd) { grid-template-columns: 1.2fr 1fr; }
+  .leistung:nth-of-type(odd) .wort { order: 2; }
+  .kontakt { grid-template-columns: 1fr 1.1fr; }
+}

@@ -1,0 +1,73 @@
+{{- /*
+  The start page of Kalkar IT: who, what, how to reach. Three services, each
+  with one picture, IT help as one sentence. The beech and the two at the desk
+  open the page; the town hall of Kalkar is printed on a canvas beside the third
+  service (assets/js/druck.js). The words are in the front matter.
+*/ -}}
+{{- $p := .Params -}}
+{{- $mail := site.Params.contactMail -}}
+{{- $tel := "+4915781286921" -}}
+{{- $css := resources.Get "css/start.css" | minify | fingerprint -}}
+{{- $js := resources.Get "js/druck.js" | minify | fingerprint -}}
+{{- $icon := partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) | resources.FromString "portfolio/favicon.svg" | minify | fingerprint -}}
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ .Title }} · Kalkar IT</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
+  <link rel="preload" as="font" type="font/woff2" href="{{ "fonts/MonaSans/MonaSans-SemiBold.woff2" | relURL }}" crossorigin>
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="leiste">
+  <p class="marke"><span aria-hidden="true">&gt;</span> Kalkar IT</p>
+  <a class="tel" href="tel:{{ $tel }}">0157 81286921</a>
+</header>
+<main id="inhalt">
+  <section class="auftakt">
+    <div class="wort">
+      <h1>{{ replace $p.kopf.titel "3D-Druck" "<span>3D-Druck</span>" | safeHTML }}</h1>
+      <p>{{ $p.kopf.text }}</p>
+      <a class="knopf" href="#kontakt">Nachricht schreiben</a>
+    </div>
+    <div class="buche" aria-hidden="true">{{ partial "beech.html" (dict "crown" "currentColor") | safeHTML }}</div>
+    <div class="leute" aria-hidden="true">{{ partial "people.html" (dict "body" "currentColor" "device" "#e9a13b") | safeHTML }}</div>
+  </section>
+  {{- range $p.leistungen }}
+  <section class="leistung" id="{{ .id }}">
+    <div class="wort">
+      <h2>{{ .titel }}</h2>
+      <p>{{ .text }}</p>
+      {{- with .link }}
+      <a class="link" href="{{ .ziel | relURL }}">{{ .text }}</a>
+      {{- end }}
+    </div>
+    {{ partial (printf "start/%s.html" .id) $ }}
+  </section>
+  {{- end }}
+  <p class="nebenbei">{{ $p.nebenbei }}</p>
+  <section class="kontakt" id="kontakt">
+    <div class="wort">
+      <h2>{{ $p.kontakt.titel }}</h2>
+      <p>{{ $p.kontakt.text }}</p>
+      <p class="wege"><a href="tel:{{ $tel }}">0157 81286921</a><br><a href="mailto:{{ $mail }}">{{ $mail }}</a></p>
+    </div>
+    {{ partial "kontakt-form.html" (dict "form" site.Home.Params.form "id" "start" "page" "/" "notes" true) }}
+  </section>
+</main>
+<footer class="fuss">
+  <p>Kalkar IT Solutions, Kalkar am Niederrhein</p>
+  <p><a href="{{ "portfolio/" | relURL }}">Portfolio</a>{{ range slice "impressum" "datenschutz" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}</p>
+</footer>
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

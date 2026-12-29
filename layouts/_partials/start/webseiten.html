@@ -1,0 +1,5 @@
+{{- $a := (resources.Get "start/webseite.jpg").Process "webp q82" -}}
+<figure class="fenster">
+  <div><img src="{{ $a.RelPermalink }}" width="{{ $a.Width }}" height="{{ $a.Height }}" loading="lazy" alt="Die Startseite von tourenfuchs.de mit großer Wanderkarte"></div>
+  <figcaption>Von mir gebaut: <a href="https://tourenfuchs.de/">tourenfuchs.de</a>. Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, SRTM, OpenTopoMap (CC-BY-SA)</figcaption>
+</figure>
