@@ -1,4 +1,4 @@
-{{- /* What the start page and the portfolio share: head and top bar. page, js. */ -}}
+{{- /* What the start page and the portfolio share: head and top bar. page. */ -}}
 {{- $page := .page -}}
 {{- $css := slice (resources.Get "css/start.css") (resources.Get "css/werke.css") (resources.Get "css/geraete.css") | resources.Concat "css/start-alles.css" | minify | fingerprint -}}
 {{- $icon := partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) | resources.FromString "portfolio/favicon.svg" | minify | fingerprint -}}
