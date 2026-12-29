@@ -8,12 +8,9 @@
 */ -}}
 {{- /* Legal pages appear in the foot once they are written and no longer
        drafts (content/impressum.md, content/datenschutz.md). */}}
-{{- $links := slice -}}
-{{- range slice "impressum" "datenschutz" }}
-  {{- with site.GetPage . }}{{ $links = $links | append (dict "name" .Title "url" .RelPermalink) }}{{ end }}
-{{- end -}}
+{{- $links := partial "rechtslinks.html" . -}}
 <!doctype html>
-<html lang="{{ site.LanguageCode }}" data-product="regetskcob">
+<html lang="{{ .Params.sprache | default site.LanguageCode }}" data-product="regetskcob">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,12 +18,15 @@
 </head>
 <body class="hz{{ if .Params.aufbau }} kit-aufbau{{ end }}">
 <a class="kit-skip" href="#main">Zum Inhalt</a>
-{{ partial "horizont/nav/horizon.html" (dict
+{{- $nav := dict
     "product" "regetskcob"
     "mark" "kalkar-it"
     "marks" "auto"
-    "link" (dict "url" ("" | relURL) "hint" site.Title)
-    "action" (dict "url" "/kundenportal/" "label" "Zum Kundenportal" "icon" "login")) }}
+    "link" (dict "url" (.Params.seite | default "" | relURL) "hint" (.Params.produkt | default site.Title)) -}}
+{{- /* The customer portal belongs to Kalkar IT, not to the pages of an app. */ -}}
+{{- with .Params.produkt }}{{ $nav = merge $nav (dict "place" (printf "%s / %s" site.Title .)) }}{{ end }}
+{{- if not .Params.produkt }}{{ $nav = merge $nav (dict "action" (dict "url" "/kundenportal/" "label" "Zum Kundenportal" "icon" "login")) }}{{ end }}
+{{ partial "horizont/nav/horizon.html" $nav }}
 <div class="hz-feld">
 <main id="main">
 {{ block "main" . }}{{ end }}

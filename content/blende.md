@@ -16,4 +16,4 @@ Blende arbeitet auf Mac, iPad und iPhone direkt mit Ihrer Fotomediathek: Sterne,
 
 ## Kontakt
 
-Fragen, Fehler, Wünsche: [hi@kalkar-it.de](mailto:hi@kalkar-it.de). Wie die App mit Daten umgeht, steht unter [Datenschutz](/datenschutz/#blende).
+Fragen, Fehler, Wünsche: [hi@kalkar-it.de](mailto:hi@kalkar-it.de). Wie die App mit Daten umgeht, steht unter [Datenschutz](/blende/datenschutz/).

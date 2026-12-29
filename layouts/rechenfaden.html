@@ -9,10 +9,7 @@
   the script the cards show the example with its right results.
 */ -}}
 {{- $p := .Params -}}
-{{- $links := slice -}}
-{{- range slice "impressum" "datenschutz" }}
-  {{- with site.GetPage . }}{{ $links = $links | append (dict "name" .Title "url" .RelPermalink) }}{{ end }}
-{{- end -}}
+{{- $links := partial "rechtslinks.html" . -}}
 {{- $icon := resources.Get "rechenfaden/icon.png" -}}
 <!doctype html>
 <html lang="de" data-product="regetskcob">

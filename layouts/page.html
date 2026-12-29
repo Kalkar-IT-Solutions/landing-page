@@ -6,7 +6,7 @@
   {{- errorf "%s: placeholders [AUSFÜLLEN …] left, fill them in before release" .File.Path }}
 {{- end }}
 <article class="kit-page">
-  {{ partial "horizont/kennung.html" site.Title }}
+  {{ partial "horizont/kennung.html" (.Params.produkt | default site.Title) }}
   <h1 class="t-headline">{{ .Title }}</h1>
   <div class="t-reading">{{ .Content }}</div>
 </article>

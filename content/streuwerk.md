@@ -15,4 +15,4 @@ Streuwerk für das iPhone ist die Begleit-App zu Ihrem eigenen Streuwerk auf dem
 
 ## Kontakt
 
-Fragen, Fehler, Wünsche: [hi@kalkar-it.de](mailto:hi@kalkar-it.de). Wie die App mit Daten umgeht, steht unter [Datenschutz](/datenschutz/#streuwerk).
+Fragen, Fehler, Wünsche: [hi@kalkar-it.de](mailto:hi@kalkar-it.de). Wie die App mit Daten umgeht, steht unter [Datenschutz](/streuwerk/datenschutz/).

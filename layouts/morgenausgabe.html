@@ -9,10 +9,7 @@
   or with reduced motion the stage stands in its final picture.
 */ -}}
 {{- $p := .Params -}}
-{{- $links := slice -}}
-{{- range slice "impressum" "datenschutz" }}
-  {{- with site.GetPage . }}{{ $links = $links | append (dict "name" .Title "url" .RelPermalink) }}{{ end }}
-{{- end -}}
+{{- $links := partial "rechtslinks.html" . -}}
 {{- /* The icon's colours, so mailbox and papers match the app icon. */ -}}
 {{- /* The paper colours came with Horizont 0.28; until the module is
        bumped they stand here, the module's values win once it has them. */ -}}
