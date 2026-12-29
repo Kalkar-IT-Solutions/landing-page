@@ -1,0 +1,11 @@
+{{- /* The edition as cut-out slips: read one and it is gone, and at some point
+       the pile is empty (js/motive.js). */ -}}
+<div class="motiv stapel" data-stapel>
+  <div class="zettel">
+    <p class="leer"><strong>{{ .m.ende }}</strong><button type="button" data-neu>{{ .m.neu }}</button></p>
+    {{- range .m.meldungen }}
+    <button type="button" class="ausschnitt"><small>{{ .quelle }}</small><b>{{ .titel }}</b><span>{{ .text }}</span></button>
+    {{- end }}
+  </div>
+  <p class="sagt" aria-live="polite">{{ .m.hinweis }}</p>
+</div>

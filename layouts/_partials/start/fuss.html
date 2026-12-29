@@ -1,0 +1,10 @@
+{{- /* The foot of the start page and the portfolio. page, js: names in assets/js. */ -}}
+{{- $teile := slice }}{{ range .js }}{{ $teile = $teile | append (resources.Get (printf "js/%s.js" .)) }}{{ end -}}
+{{- $js := $teile | resources.Concat (printf "js/%s.js" (delimit .js "-")) | minify | fingerprint -}}
+<footer class="fuss">
+  <p>Kalkar IT Solutions, Kalkar am Niederrhein</p>
+  <p><a href="{{ "portfolio/" | relURL }}">Portfolio</a>{{ range slice "impressum" "datenschutz" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}</p>
+</footer>
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

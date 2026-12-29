@@ -1,0 +1,87 @@
+/* Bahnbaron: the page is a map of the game. --t is a cell of the map in page
+   pixels, a multiple of the 48 pixels a cell has in the 16-bit graphics. */
+@font-face { font-family: "Playfair"; src: url("../fonts/PlayfairDisplay.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+.seite-bahnbaron {
+  --grund: #fffaf0; --schrift: #141b38; --knopf: #141b38; --knopf-schrift: #ffe9b0; --titel: "Playfair", Georgia, serif; --dick: 800; --eng: 0; --hoch: 1.1; --blatt-rund: 0px; --knopf-rund: 0px;
+  --t: 48px; background: #1f5a33;
+}
+@media (min-width: 1200px) { .seite-bahnbaron { --t: 72px; } }
+.leiste { background: #141b38; color: #ffe9b0; }
+.marke b { font-family: var(--titel); font-size: 1.25rem; }
+
+.welt { --k: calc(var(--t) / 48px); position: relative; isolation: isolate; overflow: clip; background: linear-gradient(rgba(10, 34, 44, .56) 0 0), var(--gras) var(--links, 0) 0 / calc(var(--t) * 8); image-rendering: pixelated; }
+.karte { position: absolute; z-index: -2; top: 0; left: 0; image-rendering: pixelated; pointer-events: none; }
+.zug { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.zug i { position: absolute; left: 0; top: 0; background-image: var(--kacheln); background-repeat: no-repeat; image-rendering: pixelated; }
+/* Light words on grass that is darker than in the game, so that words, houses
+   and trains stand out from it. */
+.welt { color: #fffaf0; }
+.welt h1, .welt h2 { color: #ffe9b0; }
+.welt p { font-weight: 500; }
+.blatt { color: #141b38; } .blatt .bild { background: #1f5a33; }
+.welt h1, .welt h2 { position: relative; }
+
+/* Corners in steps, as the windows of the time had them. */
+.anzeige, .sprech, .blatt, .knopf, .welt .mehr { box-shadow: 0 -4px 0 #141b38, 0 4px 0 #141b38, -4px 0 0 #141b38, 4px 0 0 #141b38; }
+.welt .mehr { margin: 10px 4px 4px; padding: 8px 18px; background: #ffe9b0; color: #141b38; text-decoration: none; }
+.welt .feature:hover .mehr { background: #fff; }
+.anzeige { position: sticky; z-index: 4; top: calc(100vh - 64px); top: calc(100svh - 64px); width: max-content; height: 40px; margin: 0 24px -40px auto; padding: 6px 14px; background: #fffaf0; color: #141b38; font-size: 1rem; line-height: 28px; font-variant-numeric: tabular-nums; }
+.anzeige span { margin-right: 12px; padding-right: 12px; border-right: 4px solid #e0d3b4; }
+.anzeige b { font-weight: 600; }
+
+.anfang { display: grid; justify-items: center; padding: clamp(96px, 9vw, 140px) var(--rand) 0; text-align: center; }
+.anfang h1 { max-width: 12ch; margin: 0 auto; font-size: clamp(2.9rem, 8vw, 7rem); }
+.anfang .text { max-width: 34ch; margin: 22px auto 14px; font-size: clamp(1.1875rem, 1.7vw, 1.5rem); line-height: 1.4; }
+.anfang .wege, .ziel .wege { justify-content: center; } .anfang .fakten { margin: 6px auto 0; max-width: 40ch; }
+.bald { font-weight: 600; }
+
+.spur { height: calc(var(--t) * 2.3); }
+.kette { padding-top: calc(var(--t) * .6); }
+.bauten { display: flex; justify-content: center; align-items: flex-end; gap: 12px clamp(8px, 3vw, 56px); width: max-content; max-width: 100%; margin: 0 auto; }
+.bauten button { display: grid; justify-items: center; gap: 6px; padding: 4px; border: 0; background: none; font-weight: 600; }
+.bauten span { padding: 3px 10px; }
+.bauten [aria-pressed="true"] span { background: #141b38; color: #ffe9b0; }
+.bauten button:hover .kachel { transform: translateY(-6px); }
+.kachel { --g: calc(var(--k) * 1.3333); display: block; width: calc(var(--w) * var(--g) * 1px); height: calc(var(--h) * var(--g) * 1px); background: var(--kacheln) calc(var(--x) * var(--g) * -1px) calc(var(--y) * var(--g) * -1px) / calc(var(--breit) * var(--g) * 1px); image-rendering: pixelated; transition: transform .15s steps(3); }
+.sprech { width: min(560px, 100% - 48px); min-height: 5.2em; margin: 14px auto 0; padding: 18px 22px; background: #141b38; color: #fffaf0; font-size: 1.125rem; line-height: 1.4; }
+
+.ort { display: grid; gap: calc(var(--t) * .5) var(--t); padding: calc(var(--t) * 2.5) var(--rand) 0; }
+.welt h2 { margin-bottom: 16px; font-size: clamp(1.6rem, 8.2vw, 2.75rem); }
+.ort .wort p, .ziel p { max-width: 34ch; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.42; }
+.fenster { display: flex; justify-content: center; gap: calc(var(--t) * .5); } .fenster .bild { flex: 1; min-width: 0; }
+/* The town is drawn into the map; this only holds its place. */
+.stadt { height: calc(var(--t) * 14); margin: calc(var(--t) * 1.4) calc(var(--rand) * -1) 0; }
+/* Evening around the television: the map goes dark, the train stays lit. */
+.ort-3::before { content: ""; position: absolute; z-index: -2; left: 50%; top: calc(var(--t) * -.5); bottom: calc(var(--t) * -1.5); width: 100vw; transform: translateX(-50%); background: linear-gradient(transparent, rgba(8, 11, 27, .82) 24% 78%, transparent); pointer-events: none; }
+/* The television: a frame, a foot and the board it stands on. */
+.ort-3 .fenster { display: grid; justify-items: center; gap: 0; }
+.ort-3 .bild { width: 100%; border: clamp(8px, 1vw, 14px) solid #0b0f22; border-bottom-width: clamp(14px, 1.7vw, 24px); box-shadow: 0 -4px 0 #aab2d0, 0 4px 0 #6d7599, -4px 0 0 #aab2d0, 4px 0 0 #6d7599, 0 -8px 0 #0b0f22, 0 8px 0 #0b0f22, -8px 0 0 #0b0f22, 8px 0 0 #0b0f22, 0 0 120px 10px rgba(170, 220, 150, .4); }
+.ort-3 .fenster::before { content: ""; order: 1; width: 34%; height: 30px; margin-top: 8px; background: linear-gradient(#4a5278 0 0) center / 36% 100% no-repeat, linear-gradient(#6d7599 0 0) bottom / 100% 10px no-repeat; }
+.ort-3 .fenster::after { content: ""; order: 2; width: 92%; height: 44px; border: 4px solid #0b0f22; background: linear-gradient(#0b0f22 0 0) 50% 100% / 4px 24px no-repeat, linear-gradient(#c98a4b 0 8px, #0b0f22 8px 12px, #9a6236 12px); }
+.bild { background: #141b38; } .bild img { image-rendering: auto; }
+.ziel { padding: calc(var(--t) * 2.5) 0 var(--t); }
+.ziel > div:first-child { width: max-content; max-width: 100%; margin: 0 auto; padding: 0 var(--rand); text-align: center; } .ziel p { max-width: 48ch; margin-inline: auto; } .ziel .wege { margin-top: 12px; }
+.ziel .spur { margin-top: var(--t); }
+
+@media (min-width: 1200px) {
+  /* The words begin at the height of their picture; both sides leave a lane. */
+  .ort { align-items: start; max-width: calc(100% - var(--t) * 5); margin: 0 auto; padding-inline: 0; }
+  .ort h2 { margin-top: -.1em; }
+  .ort-0 { grid-template-columns: minmax(0, 460px) 320px; justify-content: center; }
+  .ort-1 { grid-template-columns: minmax(0, 616px) minmax(350px, 420px); justify-content: center; } .ort-1 .wort { order: 2; }
+  .ort-2 { max-width: none; justify-items: center; } .ort-2 .wort { width: min(620px, 100%); text-align: center; } .ort-2 .wort p { margin-inline: auto; }
+  .ort-2 .stadt { width: 100%; margin-inline: 0; }
+  .welt h2 { font-size: clamp(2.6rem, 4vw, 3.75rem); }
+  .ort-3 { grid-template-columns: minmax(0, 700px) minmax(0, 360px); justify-content: center; } .ort-3 .wort { order: 2; }
+}
+/* On a phone the line runs beside the words, once left, once right. */
+@media (max-width: 1199px) {
+  .ort .wort { padding: 0; } .ort:nth-of-type(odd) .wort { margin-left: calc(var(--t) * 1.1); } .ort:nth-of-type(even) .wort { margin-right: calc(var(--t) * 1.1); }
+  .ort-0 .fenster { width: min(290px, 76%); justify-self: center; }
+  .bauten { flex-wrap: wrap; } .bauten button { gap: 2px; } .kachel { --g: var(--k); }
+  .ziel > div:first-child { padding-inline: calc(var(--t) * 1.2); }
+  .sprech { width: calc(100% - var(--t) * 2.5); padding: 14px 16px; }
+}
+.hilfe { max-width: none; background: #141b38; color: #ffe9b0; padding-bottom: 24px; }
+.fuss { background: #141b38; color: #ffe9b0; }
+@media (prefers-reduced-motion: reduce) { .kachel { transition: none; } }

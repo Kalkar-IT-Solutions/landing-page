@@ -1,0 +1,49 @@
+{{- /*
+  The portfolio (content/portfolio.md), cut from the same cloth as the start page
+  (layouts/start.html): its bar, its type, its horizon, its devices. The thread
+  leaves the desk again and runs from product to product, building each one up
+  (assets/js/faden.js), down to the question what is missing at yours.
+*/ -}}
+{{- $p := .Params -}}
+{{- $mail := site.Params.contactMail -}}
+{{ partial "start/kopf.html" (dict "page" .) }}
+<main id="inhalt">
+  <svg class="faden" aria-hidden="true"></svg>
+  <section class="auftakt">
+    <div class="wort">
+      <h1>{{ $p.kopf.titel }}</h1>
+      <p>{{ $p.kopf.text }}</p>
+    </div>
+    <div class="buche" aria-hidden="true">{{ partial "beech.html" (dict "crown" "currentColor") | safeHTML }}</div>
+    <div class="leute" aria-hidden="true">{{ partial "people.html" (dict "body" "currentColor" "device" "#ba5236") | safeHTML }}</div>
+  </section>
+  {{- range $p.produkte }}
+  <section class="werk" id="{{ .id }}">
+    <div class="wort">
+      <p class="zeile"><b>{{ .name }}</b> {{ .stand }}</p>
+      <h2>{{ .satz }}</h2>
+      <p>{{ .text }}</p>
+      <p class="fakten">{{ .geraete }}<br>{{ .preis }}</p>
+      <a class="link" href="{{ .link }}">{{ .linktext }}</a>
+      {{- with .quelle }}<p class="quelle">{{ . }}</p>{{ end }}
+    </div>
+    <div class="schau schau-{{ len .bilder }}">
+      {{- range .bilder }}
+      {{- $b := resources.Get .bild }}{{ if not $b }}{{ errorf "portfolio: %s fehlt" .bild }}{{ end }}
+      <div class="platz {{ .geraet }}-platz">{{ partial "geraet.html" (dict "art" .geraet "bild" $b "alt" .alt "bau" true) }}</div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+  <section class="kontakt" id="kontakt">
+    <div class="wort">
+      <h2>{{ $p.auftrag.titel }}</h2>
+      <p>{{ $p.auftrag.text }}</p>
+    </div>
+    <div class="wort">
+      <p class="wege"><a href="tel:+4915781286921">0157 81286921</a><br><a href="mailto:{{ $mail }}">{{ $mail }}</a></p>
+      <a class="knopf" href="{{ "/#kontakt" | relURL }}">Nachricht schreiben</a>
+    </div>
+  </section>
+</main>
+{{ partial "start/fuss.html" (dict "page" . "js" (slice "faden")) }}

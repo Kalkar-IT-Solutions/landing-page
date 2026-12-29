@@ -1,0 +1,47 @@
+{{- /*
+  The start page of Kalkar IT: who, what, how to reach. Three services, each
+  with one picture, IT help as one sentence. The beech and the two at the desk
+  open the page; the town hall of Kalkar is printed on a canvas beside the third
+  service (assets/js/druck.js), fed by the thread that runs down the page
+  (assets/js/faden.js). The words are in the front matter.
+*/ -}}
+{{- $p := .Params -}}
+{{- $mail := site.Params.contactMail -}}
+{{- $tel := "+4915781286921" -}}
+{{ partial "start/kopf.html" (dict "page" .) }}
+<main id="inhalt">
+  <svg class="faden" aria-hidden="true"></svg>
+  <section class="auftakt">
+    <div class="wort">
+      <h1>{{ replace $p.kopf.titel "3D-Druck" "<span>3D-Druck</span>" | safeHTML }}</h1>
+      <p>{{ $p.kopf.text }}</p>
+      <a class="knopf" href="#kontakt">Nachricht schreiben</a>
+    </div>
+    <div class="buche" aria-hidden="true">{{ partial "beech.html" (dict "crown" "currentColor") | safeHTML }}</div>
+    <div class="leute" aria-hidden="true">{{ partial "people.html" (dict "body" "currentColor" "device" "#ba5236") | safeHTML }}</div>
+  </section>
+  {{- range $p.leistungen }}
+  <section class="leistung" id="{{ .id }}">
+    <div class="halt">
+    <div class="wort">
+      <h2>{{ .titel }}</h2>
+      <p>{{ .text }}</p>
+      {{- with .link }}
+      <a class="link" href="{{ .ziel | relURL }}">{{ .text }}</a>
+      {{- end }}
+    </div>
+    {{ partial (printf "start/%s.html" .id) $ }}
+    </div>
+  </section>
+  {{- end }}
+  <p class="nebenbei">{{ $p.nebenbei }}</p>
+  <section class="kontakt" id="kontakt">
+    <div class="wort">
+      <h2>{{ $p.kontakt.titel }}</h2>
+      <p>{{ $p.kontakt.text }}</p>
+      <p class="wege"><a href="tel:{{ $tel }}">0157 81286921</a><br><a href="mailto:{{ $mail }}">{{ $mail }}</a></p>
+    </div>
+    {{ partial "kontakt-form.html" (dict "form" site.Home.Params.form "id" "start" "page" "/" "notes" true) }}
+  </section>
+</main>
+{{ partial "start/fuss.html" (dict "page" . "js" (slice "faden" "druck")) }}

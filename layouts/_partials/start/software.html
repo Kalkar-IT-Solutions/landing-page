@@ -1,0 +1,6 @@
+{{- $a := resources.Get "produkt/kompakt/h-start.webp" }}{{ $b := resources.Get "produkt/kompakt/h-abfall.webp" -}}
+<figure class="handys">
+  {{ partial "geraet.html" (dict "art" "iphone" "bild" $a "alt" "Kalkar Kompakt auf dem Handy: Wetter, Termine und Abfuhr auf einen Blick" "bau" true) }}
+  {{ partial "geraet.html" (dict "art" "iphone" "bild" $b "alt" "Die Abfuhrtermine der eigenen Straße" "bau" true) }}
+  <figcaption>Von mir für Kalkar: die App <a href="{{ "kompakt/" | relURL }}">Kalkar Kompakt</a></figcaption>
+</figure>

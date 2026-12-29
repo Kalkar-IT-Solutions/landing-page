@@ -1,0 +1,4 @@
+{{- /* The words of a feature with the way to its sheet: k (from wand), i. */ -}}
+<h2>{{ .k.satz }}</h2>
+<p>{{ .k.text }}</p>
+<button type="button" class="mehr" popovertarget="blatt-{{ add .i 1 }}">{{ .wort | default "Mehr dazu" }}<span class="nur-vorlesen">: {{ .k.satz }}</span></button>

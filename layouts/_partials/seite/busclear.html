@@ -1,0 +1,53 @@
+{{- /* Busclear: one evening, told along the bus cable. The light goes on and the
+       page answers its own headline; from the switch the cable leads from one
+       question to the next, changes sides, passes behind the devices and ends in
+       the way to the beta (js/motive.js, data-raum). With the light off, the
+       whole page is dark. */ -}}
+{{- $p := .Params -}}{{- $o := $p.ordner -}}{{- $m := $p.motiv -}}
+<div class="faden" data-raum>
+<svg class="leitung" aria-hidden="true" focusable="false"></svg>
+<section class="raum">
+  <svg class="lampe" viewBox="0 0 300 560" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="schirm" x1="0" x2="1"><stop offset="0" stop-color="#1d3313"/><stop offset=".3" stop-color="#4d8a2c"/><stop offset=".45" stop-color="#5d9d38"/><stop offset="1" stop-color="#1a2f11"/></linearGradient>
+      <radialGradient id="birne"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffd980"/></radialGradient>
+    </defs>
+    <path class="schnur" d="M150 0V404"/>
+    <path fill="#20251d" d="M138 398h24v26h-24z"/>
+    <circle class="birne" cx="150" cy="522" r="30"/>
+    <path fill="url(#schirm)" d="M132 420h36c8 0 14 4 18 10 46 14 92 44 104 92H10c12-48 58-78 104-92 4-6 10-10 18-10z"/>
+    <path class="kante" d="M10 522h280"/>
+  </svg>
+  <div class="worte">
+    <h1>Warum ging das Licht <span data-an>an</span>?</h1>
+    <p class="text">{{ $p.auftakt.text }}</p>
+    {{ partial "produkt/knoepfe.html" . }}
+  </div>
+  <p class="antwort" aria-live="polite"><code>{{ $m.start.roh }}</code><strong>{{ $m.start.text }}</strong></p>
+  <button type="button" class="taster" aria-pressed="false" data-roh="{{ $m.taster.roh }}" data-text="{{ $m.taster.text }}"><i></i><span>Licht</span></button>
+</section>
+{{- range $i, $k := $p.wand }}
+<section class="feature halt halt-{{ $i }}">
+  <div class="wort">{{ partial "seite/feature.html" (dict "k" $k "i" $i) }}{{ with .knopf }}<p class="dazu"><a class="knopf" href="{{ .link }}">{{ .text }}</a></p>{{ end }}</div>
+  {{- if $i }}
+  {{ partial "produkt/bild.html" (dict "ordner" $o "bild" (index .bilder 0) "sizes" "340px") }}
+  {{- else }}
+  {{- /* The first stop is the monitor itself, to press and to watch. */}}
+  <div class="monitor" data-monitor>
+    <ol class="telegramme">{{ range $m.telegramme }}<li><code>{{ .roh }}</code><span>{{ .text }}</span></li>{{ end }}</ol>
+    <div class="tasten" role="group" aria-label="Taster im Wohnzimmer">
+      <button type="button" data-taste="licht">Licht</button><button type="button" data-taste="zu">Rollladen zu</button><button type="button" data-taste="auf">Rollladen auf</button><button type="button" data-taste="szene">Abend</button>
+    </div>
+  </div>
+  {{- end }}
+</section>
+{{- end }}
+<section class="ende" id="preis">
+  <a class="taster" href="{{ $p.knopf.link }}"><i></i><span>{{ $p.knopf.text }}</span></a>
+  <div>
+    <h2>{{ $p.preis.titel }}</h2>
+    <p>{{ $p.preis.text }}</p>
+    <p class="fakten">{{ $p.auftakt.fakten }}</p>
+  </div>
+</section>
+</div>

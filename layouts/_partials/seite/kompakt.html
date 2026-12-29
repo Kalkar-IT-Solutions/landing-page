@@ -1,0 +1,22 @@
+{{- /* Kalkar Kompakt: the street in front of the town hall, bins at the kerb,
+       and below it a week in Kalkar with one feature per day. */ -}}
+{{- $p := .Params -}}{{- $o := $p.ordner -}}
+<section class="strasse">
+  <div class="worte">
+    <h1>{{ $p.auftakt.satz }}</h1>
+    <p class="text">{{ $p.auftakt.text }}</p>
+    {{ partial "produkt/knoepfe.html" . }}
+  </div>
+  {{ partial "kompakt/town-hall-farbig.html" . }}
+</section>
+{{ partial "produkt/motiv/reihe.html" (dict "m" $p.motiv "ordner" $o) }}
+<div class="woche">
+  {{- range $i, $k := $p.wand }}
+  <section class="feature tag">
+    <p class="wann">{{ .tag }}</p>
+    <div class="wort">{{ partial "seite/feature.html" (dict "k" $k "i" $i) }}</div>
+    {{ partial "produkt/bild.html" (dict "ordner" $o "bild" (index .bilder 0) "sizes" "320px") }}
+  </section>
+  {{- end }}
+</div>
+<section class="preis" id="preis"><h2>{{ $p.preis.titel }}</h2><p>{{ $p.preis.text }}</p>{{ partial "produkt/knoepfe.html" . }}<p class="fakten">{{ $p.auftakt.fakten }}</p></section>

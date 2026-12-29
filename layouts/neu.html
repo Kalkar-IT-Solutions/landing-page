@@ -178,6 +178,9 @@
       {{- range $szenen }}{{ if .kopf }}
       <li><a href="#{{ .id }}" data-kn-ziel="{{ .id }}">{{ .kopf }}</a></li>
       {{- end }}{{ end }}
+      {{- with site.GetPage "/portfolio" }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
     </ul>
   </nav>
   <span class="kn-bogen" aria-hidden="true"><i></i></span>
@@ -221,6 +224,9 @@
     <p class="kn-fuss__absender"><span class="kn-zeichen" aria-hidden="true">&gt;</span> {{ site.Title }} · {{ $g.fuss_absender }}</p>
     <ul class="kn-fuss__links">
       <li><a href="mailto:{{ $mail }}">{{ $mail }}</a></li>
+      {{- with site.GetPage "/portfolio" }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
       <li><a href="{{ "heimnetz/" | relURL }}">{{ $g.fuss_heimnetz }}</a></li>
       {{- range $links }}
       <li><a href="{{ .url }}">{{ .name }}</a></li>

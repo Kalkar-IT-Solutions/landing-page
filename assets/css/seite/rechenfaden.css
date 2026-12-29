@@ -1,0 +1,23 @@
+/* Rechenfaden: dotted paper, white cards and the blue of the app and its icon. */
+.seite-rechenfaden { --grund: #eef4fb; --schrift: #0a1e38; --knopf: #0062cc; --knopf-schrift: #fff; --titel: ui-rounded, "SF Pro Rounded", system-ui, "Mona", sans-serif; --text: system-ui, -apple-system, "Mona", sans-serif; --dick: 700; --eng: -.02em; --hoch: 1.08;
+  background: #eef4fb radial-gradient(#b4cbe6 1.3px, transparent 1.6px) 0 0 / 26px 26px; }
+.flaeche { position: relative; max-width: 1240px; margin: 0 auto; padding: 0 var(--rand); display: grid; gap: 84px; }
+.grosse-faeden { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.grosse-faeden path { fill: none; stroke: #0062cc; stroke-width: 3; opacity: .75; } .grosse-faeden circle { fill: #fff; stroke: #0062cc; stroke-width: 3; }
+.anfang { text-align: center; display: grid; justify-items: center; padding-top: clamp(20px, 4vw, 56px); margin-bottom: -36px; }
+.anfang h1 { font-size: clamp(2.3rem, 5vw, 4.25rem); max-width: 18ch; } .anfang .text { margin-top: 14px; font-size: 1.1875rem; max-width: 46ch; }
+.probe { position: relative; padding-bottom: 16px; justify-self: center; width: min(760px, 100%); }
+.karte { position: relative; background: #fff; border: 1.5px solid #a9c4e4; border-radius: 26px; padding: clamp(22px, 3vw, 40px); }
+.los { justify-self: center; text-align: center; } .los .wege { justify-content: center; } .los .fakten { margin-top: 12px; font-size: .9375rem; }
+.karte h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); margin-bottom: 10px; } .mehr { color: #0062cc; }
+.bilder { display: flex; justify-content: center; gap: 20px; margin-top: 24px; } .bilder .bild { flex: 1; }
+.platz-1 .bild, .platz-2 .bild { max-width: 270px; }
+.notiz { font-size: 1.1875rem; line-height: 1.5; max-width: 620px; }
+.summe { justify-self: center; text-align: center; border: 4px solid #0062cc; max-width: 560px; } .summe h2 { font-size: clamp(4rem, 9vw, 7rem); color: #0062cc; line-height: 1; margin: 8px 0 18px; }
+.formel { font-size: 1.25rem; } .formel i { font-style: normal; font-weight: 600; background: #0062cc1f; padding: 4px 14px; border-radius: 99px; }
+@media (min-width: 900px) {
+  .platz-0 { width: 92%; } .platz-1 { justify-self: end; width: 860px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; } .platz-2 { width: 640px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; margin-left: 4%; }
+  .platz-1 .bilder, .platz-2 .bilder { margin: 0; } .platz-1 .bild { flex: none; width: 230px; } .platz-2 .bild { flex: none; width: 270px; } .notiz { justify-self: end; margin-right: 6%; }
+}
+@media (max-width: 600px) { .platz-1 .bilder .bild + .bild { display: none; } }
+.hilfe { max-width: 900px; margin: 0 auto; }

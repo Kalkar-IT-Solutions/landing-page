@@ -1,0 +1,31 @@
+{{- /* The example on /rechenfaden/ (demo in content/rechenfaden.md): four
+       numbers to drag, three that follow. js/rechenfaden.js does the sums
+       and the threads; without it the cards show the right results. */ -}}
+<div class="motiv rf-demo" role="group" aria-label="Beispielrechnung Wandfarbe">
+  <svg class="rf-threads" aria-hidden="true" focusable="false"></svg>
+  <div class="rf-row rf-row--in">
+    {{- range first 3 .inputs }}{{ partial "rechenfaden/zahl.html" . }}{{ end }}
+  </div>
+  <div class="rf-row rf-row--two">
+    <div class="rf-card" data-card="wand" data-from="laenge breite hoehe">
+      <span class="rf-label">Wandfläche</span>
+      <span class="rf-formula"><span>(<i>Länge</i> + <i>Breite</i>)</span> <span>× 2</span> <span>× <i>Höhe</i></span></span>
+      <span class="rf-value"><output data-out="wand">45</output> <small>m²</small></span>
+    </div>
+    <div class="rf-card" data-card="eimer" data-from="wand">
+      <span class="rf-label">Eimer, aufgerundet</span>
+      <span class="rf-formula"><i>Wandfläche</i> <span>× 2</span> <span>÷ 35 m²</span></span>
+      <span class="rf-value"><output data-out="eimer">3</output> <small>Stk</small></span>
+    </div>
+  </div>
+  <div class="rf-row rf-row--two">
+    {{- range after 3 .inputs }}{{ partial "rechenfaden/zahl.html" . }}{{ end }}
+    <div class="rf-card rf-card--sum" data-card="farbe" data-from="preis eimer">
+      <span class="rf-label">Farbe</span>
+      <span class="rf-formula"><i>Eimer</i> <span>× <i>Preis je Eimer</i></span></span>
+      <span class="rf-value"><output data-out="farbe" aria-live="polite">119,70</output> <small>€</small></span>
+    </div>
+  </div>
+  <svg class="rf-threads rf-threads--knots" aria-hidden="true" focusable="false"></svg>
+  <p class="rf-hint"><strong>{{ .hint }}</strong> {{ .note }}</p>
+</div>

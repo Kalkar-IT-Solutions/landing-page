@@ -1,0 +1,48 @@
+/* The devices a screenshot stands in (layouts/_partials/geraet.html): metal rim,
+   black bezel, buttons. Every size follows the width of the device, so give the
+   box around it a width. Last in each stylesheet: no page restyles a screen. */
+.geraet { position: relative; isolation: isolate; container-type: inline-size; --metall: linear-gradient(90deg, #5b615c, #c9cec9 5%, #8d948e 12%, #7a817b 50%, #8d948e 88%, #c9cec9 95%, #5b615c); --taste: #747b75; --glas: #0b0d0b; }
+.schirm { position: relative; overflow: hidden; background: var(--glas); }
+.geraet .schirm img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; aspect-ratio: auto; object-fit: cover; object-position: 0 0; }
+.geraet::before, .geraet::after { content: ""; position: absolute; }
+
+.iphone { aspect-ratio: 409 / 868; border-radius: 16.5% / 7.8%; background: var(--metall); box-shadow: 0 18px 40px -18px rgb(10 14 8 / .5); }
+.iphone > .schirm { position: absolute; inset: 1.1cqw; border: 2.4cqw solid var(--glas); border-radius: 15.6cqw; }
+.iphone > .schirm::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 2.6cqw; width: 30%; height: 8cqw; border-radius: 9cqw; background: var(--glas); transform: translateX(-50%); }
+.iphone::before { right: 99.6%; top: 16%; width: 1.8%; height: 24%; border-radius: 2px 0 0 2px; background: linear-gradient(var(--taste) 0 17%, transparent 17% 32%, var(--taste) 32% 62%, transparent 62% 70%, var(--taste) 70%); }
+.iphone::after { left: 99.6%; top: 25%; width: 1.8%; height: 12%; border-radius: 0 2px 2px 0; background: var(--taste); }
+/* A picture without the status bar of the phone gets its room above. */
+.iphone > .mit-leiste { background: var(--leiste); }
+.iphone > .mit-leiste::after { content: "09:41"; position: absolute; left: 11cqw; top: 3.6cqw; color: #161a14; font: 600 5.2cqw/1.2 system-ui, sans-serif; }
+.iphone > .mit-leiste img { margin-top: 12cqw; }
+
+.iphone-quer { aspect-ratio: 868 / 409; border-radius: 7.8% / 16.5%; background: linear-gradient(#5b615c, #c9cec9 5%, #8d948e 12%, #7a817b 50%, #8d948e 88%, #c9cec9 95%, #5b615c); box-shadow: 0 18px 40px -18px rgb(10 14 8 / .6); }
+.iphone-quer > .schirm { position: absolute; inset: .52cqw; border: 1.13cqw solid var(--glas); border-radius: 7.35cqw; }
+.iphone-quer > .schirm::before { content: ""; position: absolute; z-index: 1; top: 50%; left: 1.2cqw; height: 30%; width: 3.8cqw; border-radius: 4cqw; background: #000; transform: translateY(-50%); }
+.iphone-quer::before { bottom: 99.4%; left: 60%; height: 1.8%; width: 24%; border-radius: 2px 2px 0 0; background: linear-gradient(90deg, var(--taste) 0 30%, transparent 30% 38%, var(--taste) 38% 68%, transparent 68% 83%, var(--taste) 83%); }
+
+.tablet { aspect-ratio: 1000 / 764; border-radius: 4.6% / 6%; background: linear-gradient(100deg, #5b615c, #c9cec9 3%, #8d948e 9%, #7a817b 50%, #8d948e 91%, #c9cec9 97%, #5b615c); box-shadow: 0 24px 50px -22px rgb(10 14 8 / .5); }
+.tablet > .schirm { position: absolute; inset: .55cqw; border: 2.3cqw solid var(--glas); border-radius: 4.1cqw; }
+.tablet::before { bottom: 99.7%; right: 6%; width: 7%; height: .7%; border-radius: 2px 2px 0 0; background: var(--taste); }
+.tablet::after { z-index: 1; left: 50%; top: 1.5cqw; width: .8cqw; height: .8cqw; border-radius: 50%; background: #333a34; }
+
+.laptop { width: 88%; margin: 0 auto 9%; }
+.laptop > .schirm { aspect-ratio: 16 / 10; border: 1.5cqw solid var(--glas); border-top-width: 2.6cqw; border-radius: 2.6cqw 2.6cqw 0 0; box-shadow: 0 0 0 1.5px #8d948e; }
+.laptop::before { z-index: 1; left: 50%; top: .9cqw; width: .8cqw; height: .8cqw; border-radius: 50%; background: #3c433d; }
+.fuss-teil { position: absolute; top: 100%; left: -6%; width: 112%; height: 7.5cqw; overflow: visible; filter: drop-shadow(0 14px 12px rgb(10 14 8 / .22)); }
+.fuss-teil .top { fill: #cfd3cf; } .fuss-teil .front { fill: #8d948e; } .fuss-teil .mulde { fill: #a9afaa; } .fuss-teil .tasten { stroke: #dfe2df; fill: none; }
+
+/* The watch with the start of its band above and below. */
+.uhr { width: 84%; margin: 17% auto; aspect-ratio: 1000 / 1160; border-radius: 31% / 26.7%; background: var(--metall); box-shadow: 0 18px 40px -18px rgb(10 14 8 / .5); }
+.uhr > .schirm { position: absolute; inset: 2cqw; border: 5cqw solid var(--glas); border-radius: 29cqw; }
+.uhr > .schirm img { border-radius: 23cqw; }
+.uhr::before { inset: -17% 13%; background: linear-gradient(#2b312b 0 14.5%, transparent 14.5% 85.5%, #2b312b 85.5%); border-radius: 14% / 9%; -webkit-mask: linear-gradient(transparent, #000 12% 88%, transparent); mask: linear-gradient(transparent, #000 12% 88%, transparent); }
+.uhr::after { left: 99.4%; top: 23%; width: 4.4%; height: 46%; border-radius: 0 5px 5px 0; background: repeating-linear-gradient(#a9afaa 0 2px, #5b615c 2px 4px) 0 0 / 100% 40% no-repeat, linear-gradient(var(--taste) 0 0) 0 100% / 45% 44% no-repeat; }
+
+.fernseher { aspect-ratio: 1000 / 579; margin-bottom: 7%; border-radius: 1% / 1.7%; background: linear-gradient(#aeb4af, #5b615c); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7); }
+.fernseher > .schirm { position: absolute; inset: .3cqw; border: 1.2cqw solid var(--glas); border-radius: .8cqw; }
+.fernseher::before { top: 100%; left: 46%; width: 8%; height: 9%; background: linear-gradient(#474d48, #7a817b); }
+.fernseher::after { top: 109%; left: 34%; width: 32%; height: 1.8%; border-radius: 4px 4px 0 0; background: linear-gradient(#c9cec9, #7a817b); }
+
+.bild:has(.geraet) { background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.bild .geraet ~ figcaption { position: static; margin-top: 12px; padding: 0; background: none; color: inherit; }

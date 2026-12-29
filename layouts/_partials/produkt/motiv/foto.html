@@ -1,0 +1,19 @@
+{{- /* A strip of photos to look through and rate, and three sliders on the big
+       one (js/motive.js, CSS filters: a taste of the app, not its engine). */ -}}
+{{- $o := .ordner -}}
+<div class="motiv foto" data-foto>
+  {{- with index .m.fotos 0 }}{{ $b := resources.Get (printf "produkt/%s/%s.webp" $o .name) }}
+  <img class="gross-foto" src="{{ $b.RelPermalink }}" width="{{ $b.Width }}" height="{{ $b.Height }}" alt="{{ .alt }}" fetchpriority="high">
+  {{- end }}
+  <div class="regler">
+    <label>Licht <input type="range" data-r="licht" min="60" max="150" value="100"></label>
+    <label>Farbe <input type="range" data-r="farbe" min="0" max="200" value="100"></label>
+    <label>Wärme <input type="range" data-r="waerme" min="0" max="60" value="0"></label>
+    <p class="sterne" role="group" aria-label="Bewertung">{{ range seq 5 }}<button type="button" data-stern="{{ . }}" aria-label="{{ . }} {{ cond (eq . 1) "Stern" "Sterne" }}" aria-pressed="false">★</button>{{ end }}</p>
+  </div>
+  <div class="streifen" role="group" aria-label="Fotos">
+    {{- range $i, $f := .m.fotos }}{{ $k := resources.Get (printf "produkt/%s/%s-k.webp" $o .name) }}{{ $b := resources.Get (printf "produkt/%s/%s.webp" $o .name) }}
+    <button type="button" aria-pressed="{{ eq $i 0 }}" data-src="{{ $b.RelPermalink }}" data-alt="{{ .alt }}"><img src="{{ $k.RelPermalink }}" width="360" height="240" alt="{{ .alt }}"><i aria-hidden="true"></i></button>
+    {{- end }}
+  </div>
+</div>

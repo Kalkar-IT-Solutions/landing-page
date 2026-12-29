@@ -1,0 +1,27 @@
+{{- /* What the start page and the portfolio share: head and top bar. page. */ -}}
+{{- $page := .page -}}
+{{- $css := slice (resources.Get "css/start.css") (resources.Get "css/werke.css") (resources.Get "css/geraete.css") | resources.Concat "css/start-alles.css" | minify | fingerprint -}}
+{{- $icon := partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) | resources.FromString "portfolio/favicon.svg" | minify | fingerprint -}}
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ $page.Title }} · Kalkar IT</title>
+  <meta name="description" content="{{ $page.Description }}">
+  <link rel="canonical" href="{{ $page.Permalink }}">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="{{ $page.Title }} · Kalkar IT">
+  <meta property="og:description" content="{{ $page.Description }}">
+  <meta property="og:url" content="{{ $page.Permalink }}">
+  <link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
+  <link rel="preload" as="font" type="font/woff2" href="{{ "fonts/MonaSans/MonaSans-SemiBold.woff2" | relURL }}" crossorigin>
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="leiste">
+  <p class="marke">{{ if eq $page.Layout "portfolio" }}<a href="{{ "/" | relURL }}"><span aria-hidden="true">&gt;</span> Kalkar IT</a>{{ else }}<span aria-hidden="true">&gt;</span> Kalkar IT{{ end }}</p>
+  <a href="{{ "portfolio/" | relURL }}"{{ if eq $page.Layout "portfolio" }} aria-current="page"{{ end }}>Portfolio</a>
+  <a class="tel" href="tel:+4915781286921"><span class="nummer">0157 81286921</span><span class="kurz">Anrufen</span></a>
+</header>

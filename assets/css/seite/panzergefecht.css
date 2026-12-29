@@ -1,0 +1,49 @@
+/* Panzergefecht: the desert of the game, its dark olive and its amber. */
+.seite-panzergefecht { --grund: #141a0e; --schrift: #e6e2d3; --knopf: #ffb300; --knopf-schrift: #1a1405; --titel: "Mona Breit", "Mona", sans-serif; --dick: 900; --eng: -.02em; --hoch: .98; --knopf-rund: 10px; --blatt-rund: 14px; color-scheme: dark; }
+.feld { position: relative; min-height: max(600px, calc(100svh - 64px)); overflow: hidden; background-color: #cda664; background-image: radial-gradient(circle at 84% 24%, #bd9455 0 5%, transparent 5.2%), radial-gradient(circle at 12% 82%, #c29a5c 0 9%, transparent 9.2%), radial-gradient(circle at 66% 88%, #c29a5c 0 6%, transparent 6.2%); color: #231804; cursor: crosshair; touch-action: pan-y; }
+.feld canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.boden { position: relative; padding: clamp(28px, 5vw, 76px) var(--rand); }
+.boden h1 { font-size: clamp(3.3rem, min(13.2vw, 18.5svh), 13rem); text-transform: none; color: #8f6832; max-width: 8ch; text-wrap: initial; }
+.boden .text { margin: 22px 0 18px; max-width: 34ch; font-size: clamp(1.125rem, 1.5vw, 1.375rem); font-weight: 600; }
+.boden .wege { position: relative; z-index: 3; width: fit-content; }
+.boden .fakten { margin-top: 10px; }
+.panzer { position: absolute; left: 0; top: 0; width: 190px; height: auto; pointer-events: none; z-index: 2; transform: translate(62vw, 52vh) rotate(-24deg); }
+@media (max-width: 700px) { .panzer { width: 120px; transform: translate(48vw, 68svh) rotate(-24deg); } .feld { min-height: 640px; } }
+.garage { padding: 14px var(--rand) 34px; border-top: 4px solid #ffb300; }
+.figuren { display: grid; grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 900px) { .figuren { grid-template-columns: repeat(6, 1fr); } }
+.figuren button { padding: 14px 10px; border-radius: 10px; }
+.figuren img { width: 100%; max-width: 170px; margin: 0 auto 6px; height: auto; }
+.figuren button:hover, .figuren [aria-pressed="true"] { background: #2f3a24; }
+.figuren [aria-pressed="true"] { color: #ffb300; font-weight: 600; }
+.garage .sagt { padding-top: 16px; min-height: 3.6em; text-align: center; font-size: 1.125rem; }
+.feature .bild img { width: 100%; }
+.tafel { position: relative; padding: clamp(20px, 2.4vw, 34px); max-width: 470px; }
+.tafel h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); margin-bottom: 14px; }
+.tafel p { font-size: 1.1875rem; line-height: 1.45; }
+.tafel .mehr { color: #ffc233; }
+.szene-feld .tafel, .szene-halten .tafel { background: #141a0ef2; border: 2px solid #667154; border-radius: 14px; } :is(.szene-feld, .szene-halten) .tafel h2 { font-size: clamp(1.6rem, 2.7vw, 2.5rem); }
+.szene-raum { background: linear-gradient(112deg, #8c3222 0 50%, #1d4a72 50%); color: #fff; } .szene-raum .mehr { color: inherit; }
+.szene-bahn { background: #ffb300; color: #1a1405; } .szene-bahn .mehr, .szene-uhr .mehr { color: inherit; }
+.szene-uhr { background: #cda664; color: #231804; } .szene-uhr .geraete { display: flex; justify-content: center; gap: 4%; } .szene-uhr .bild { flex: 0 1 260px; } .szene-uhr .bild + .bild { margin-top: 12%; }
+.szene-sofa { background: radial-gradient(ellipse 60% 55% at 66% 34%, #39452b, #141a0e); }
+/* The television, and in front of it what two people hold in their hands. */
+.szene-sofa .geraete { position: relative; } .szene-sofa .bild + .bild { width: 42%; margin: 3% 0 0 53%; } .pad { position: absolute; left: 6%; bottom: -3%; width: 33%; filter: drop-shadow(0 22px 22px rgb(0 0 0 / .55)); }
+@media (max-width: 899px) {
+  .szene-raum { background: linear-gradient(170deg, #8c3222 0 46%, #1d4a72 46%); }
+  :is(.szene-feld, .szene-halten) .tafel { margin: -40px 16px 56px; }
+  :is(.szene-raum, .szene-sofa, .szene-bahn, .szene-uhr) { padding: 40px 20px 56px; } :is(.szene-raum, .szene-sofa, .szene-bahn, .szene-uhr) .tafel { padding: 32px 0 0; }
+  .szene-bahn .bild { width: min(280px, 78%); margin: 0 auto; } .szene-sofa .geraete { padding-bottom: 20px; }
+}
+@media (min-width: 900px) {
+  :is(.szene-feld, .szene-halten) .bild img { height: 100vh; object-fit: cover; }
+  .szene-feld .tafel, .szene-halten .tafel { position: absolute; bottom: var(--rand); } .szene-feld .tafel { left: var(--rand); } .szene-halten .tafel { right: var(--rand); }
+  :is(.szene-raum, .szene-sofa, .szene-bahn, .szene-uhr) { display: grid; align-items: center; min-height: 88vh; gap: clamp(32px, 5vw, 80px); padding: clamp(56px, 7vw, 110px) var(--rand); }
+  .szene-raum, .szene-uhr { grid-template-columns: 1fr minmax(0, 700px); } .szene-raum .tafel, .szene-uhr .tafel, .szene-bahn .tafel { order: -1; justify-self: end; }
+  .szene-sofa { grid-template-columns: minmax(0, 1.9fr) 1fr; }
+  .szene-bahn { grid-template-columns: 1fr 1fr; overflow: hidden; height: 88vh; } .szene-bahn .tafel h2 { font-size: clamp(2.4rem, 4.6vw, 4.4rem); }
+  .szene-bahn .bild { width: 380px; transform: rotate(7deg) translateY(14%); margin-left: 60px; }
+}
+.preis { padding: clamp(56px, 8vw, 120px) var(--rand) 40px; display: grid; justify-items: center; text-align: center; gap: 20px; }
+.preis h2 { font-size: clamp(2.2rem, 6vw, 5.4rem); }
+.preis p { max-width: 58ch; } .preis .wege { justify-content: center; }

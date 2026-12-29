@@ -1,0 +1,77 @@
+{{- /*
+  The landing page of a product. This file is only the frame: head, a slim bar,
+  help, footer, and the sheets with more about a feature (native popovers).
+  What is between, and how it looks, belongs to the product alone:
+
+    layouts/_partials/seite/<ordner>.html    the page
+    assets/css/seite/<ordner>.css            its look, in the colours of the app
+    assets/css/seite.css                     what all share: fonts, button, sheet
+
+  No page may borrow the build of another one; each comes from the world of its
+  product (a landscape with tracks, a battlefield, a bus cable, a newspaper …).
+  The words come from the front matter: auftakt (satz, text, fakten), motiv (what
+  there is to play with), wand (the features: satz, text, mehr, bilder), preis.
+  Pictures lie in assets/produkt/<ordner>/.
+*/ -}}
+{{- $p := .Params -}}
+{{- $a := $p.auftakt -}}
+{{- $ordner := $p.ordner -}}
+{{- $links := partial "rechtslinks.html" . -}}
+{{- $css := slice (resources.Get "css/seite.css") (resources.Get (printf "css/seite/%s.css" $ordner)) -}}
+{{- if eq $ordner "rechenfaden" }}{{ $css = $css | append (resources.Get "css/rechenfaden-demo.css") }}{{ end -}}
+{{- $css = $css | append (resources.Get "css/geraete.css") | resources.Concat (printf "css/seite-%s.css" $ordner) | minify | fingerprint -}}
+{{- $icon := partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) | resources.FromString "portfolio/favicon.svg" | minify | fingerprint -}}
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ .Title }} – {{ $a.satz }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="theme-color" content="{{ $p.farbe }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ .Title }} – {{ $a.satz }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- with $p.vorschau }}{{ with resources.Get (printf "produkt/%s/%s.webp" $ordner .) }}{{ with .Fill "1200x630 top jpg q85" }}
+  <meta property="og:image" content="{{ .Permalink }}">
+  {{- end }}{{ end }}{{ end }}
+  <link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body class="seite-{{ $ordner }}">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="leiste">
+  <p class="marke"><a href="{{ "portfolio/" | relURL }}"><span aria-hidden="true">&gt;</span> Kalkar IT</a> <b>{{ $p.name | default .Title }}</b></p>
+  <a class="hilfe-link" href="#hilfe">Hilfe</a>
+  {{- with $p.knopf }}
+  <a class="knopf knopf-klein" href="{{ .link }}">{{ .kurz | default .text }}</a>
+  {{- end }}
+</header>
+<main id="inhalt">
+  {{ partial (printf "seite/%s.html" $ordner) . }}
+  <section class="hilfe" id="hilfe">
+    {{ .Content }}
+  </section>
+</main>
+{{- range $i, $k := $p.wand }}
+{{- $id := printf "blatt-%d" (add $i 1) }}
+<div class="blatt{{ with .form }} form-{{ . }}{{ end }}" id="{{ $id }}" popover role="dialog" aria-labelledby="{{ $id }}-titel">
+  <button type="button" class="zu" popovertarget="{{ $id }}" popovertargetaction="hide">Schließen</button>
+  <h2 id="{{ $id }}-titel">{{ .satz }}</h2>
+  <p>{{ .mehr | default .text }}</p>
+  <div class="ganz">
+    {{- range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $ordner "bild" (dict "name" .name "alt" .alt "quelle" .quelle "geraet" .geraet "leiste" .leiste) "sizes" "(min-width: 900px) 1000px, 94vw" "class" "") }}{{ end }}
+  </div>
+</div>
+{{- end }}
+<footer class="fuss">
+  <p><a href="{{ "portfolio/" | relURL }}">Alle Produkte von {{ site.Title }}</a></p>
+  <p>{{ range $links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</p>
+</footer>
+{{- $datei := cond (in (slice "rechenfaden" "bahnbaron" "tourenfuchs") $ordner) (printf "js/%s.js" $ordner) "js/motive.js" }}
+{{- $js := resources.Get $datei | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

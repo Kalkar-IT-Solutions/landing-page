@@ -1,0 +1,29 @@
+{{- /* Morgenausgabe: a front page. Masthead, rules, columns, photos with
+       captions, and at the end it is over, as the app promises. */ -}}
+{{- $p := .Params -}}{{- $o := $p.ordner -}}{{- $eins := index $p.wand 0 -}}
+<div class="zeitung">
+  <div class="kopf"><p class="titel" aria-hidden="true">Morgenausgabe</p></div>
+  <p class="zeile"><span data-heute>Ausgabe von heute</span><span>{{ $p.auftakt.fakten }}</span></p>
+  <section class="aufmacher">
+    <div class="leit">
+      <h1>{{ $p.auftakt.satz }}</h1>
+      <p class="text">{{ $p.auftakt.text }}</p>
+      {{ partial "produkt/knoepfe.html" . }}
+    </div>
+    {{ partial "produkt/motiv/stapel.html" (dict "m" $p.motiv) }}
+  </section>
+  <section class="feature gross">
+    {{ partial "produkt/bild.html" (dict "ordner" $o "bild" (index $eins.bilder 0) "sizes" "(min-width: 1200px) 1160px, 94vw") }}
+    <div class="wort">{{ partial "seite/feature.html" (dict "k" $eins "i" 0 "wort" "Weiterlesen") }}</div>
+  </section>
+  <div class="spalten">
+    {{- range $i, $k := after 1 $p.wand }}
+    <section class="feature">
+      <div class="wort">{{ partial "seite/feature.html" (dict "k" $k "i" (add $i 1) "wort" "Weiterlesen") }}</div>
+      {{ partial "produkt/bild.html" (dict "ordner" $o "bild" (index .bilder 0) "sizes" "300px") }}
+    </section>
+    {{- end }}
+    <section class="anzeige" id="preis"><small>In eigener Sache</small><h2>{{ $p.preis.titel }}</h2><p>{{ $p.preis.text }}</p>{{ partial "produkt/knoepfe.html" . }}</section>
+  </div>
+  <p class="schluss">{{ $p.motiv.ende }}</p>
+</div>

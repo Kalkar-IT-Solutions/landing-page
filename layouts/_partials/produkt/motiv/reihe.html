@@ -1,0 +1,24 @@
+{{- /* Things cut out of the product, in a row. A click says what one does; with
+       zug, the train of Bahnbaron drives there (js/motive.js). */ -}}
+{{- $o := .ordner -}}
+{{- $erste := index .m.figuren 0 -}}
+<div class="motiv reihe reihe-{{ $o }}" data-reihe>
+  <div class="figuren" role="group" aria-label="{{ .m.name }}">
+    {{- range $i, $f := .m.figuren }}
+    <button type="button" aria-pressed="{{ eq $i 0 }}" data-name="{{ .name }}" data-text="{{ .text }}"{{ with .zug }}{{ $z := resources.Get (printf "produkt/%s/%s.webp" $o .) }} data-zug="{{ $z.RelPermalink }}" data-breite="{{ $z.Width }}"{{ end }}>
+      {{- if .farbe }}
+      <svg viewBox="0 0 100 132" aria-hidden="true" focusable="false" style="--farbe:{{ .farbe | safeCSS }}"><path class="tonne" d="M14 30h72l-7 86a7 7 0 0 1-7 6H28a7 7 0 0 1-7-6z"/><path class="rand" d="M10 24h80v11H10z"/><path class="deckel" d="M14 24c1-9 8-13 16-13h40c8 0 15 4 16 13zM40 11c0-5 3-7 6-7h8c3 0 6 2 6 7z"/><circle class="rad" cx="74" cy="121" r="10"/><path class="licht" d="M28 44l4 66M50 44v66M72 44l-4 60"/></svg>
+      {{- else }}
+      {{- $b := resources.Get (printf "produkt/%s/%s.webp" $o .bild) }}
+      <img src="{{ $b.RelPermalink }}" width="{{ $b.Width }}" height="{{ $b.Height }}" style="--b:{{ $b.Width }}" alt="">
+      {{- end }}
+      <span>{{ .name }}</span>
+    </button>
+    {{- end }}
+  </div>
+  {{- if $erste.zug }}
+  {{- $g := resources.Get (printf "produkt/%s/gleis.webp" $o) }}{{ $z := resources.Get (printf "produkt/%s/%s.webp" $o $erste.zug) }}
+  <div class="strecke" style="background-image:url({{ $g.RelPermalink }})"><img src="{{ $z.RelPermalink }}" width="{{ $z.Width }}" height="{{ $z.Height }}" style="width:{{ div $z.Width 2 }}px" alt=""></div>
+  {{- end }}
+  <p class="sagt" aria-live="polite"><strong>{{ $erste.name }}</strong>{{ .m.trenner | default " " }}<span>{{ $erste.text }}</span></p>
+</div>
