@@ -16,43 +16,44 @@ farbe: "#f6f8f2"
 
 auftakt:
   satz: Warum ging das Licht an?
-  text: Auf dem KNX-Bus steht die Antwort, nur nicht lesbar. Busclear übersetzt jedes Telegramm in einen Satz. Drück mal auf den Taster.
+  text: Dein KNX-Bus weiß es, nur schreibt er in Zahlen. Busclear macht daraus einen Satz.
   fakten: iPhone, iPad, Mac, Android, Home Assistant und Linux. Alles bleibt in deinem Netz.
 
+# The light goes on by itself once, then it is the switch of the visitor.
 motiv:
+  start: { roh: "1.1.20 → 1/0/0  01", text: "Weil der Bewegungsmelder im Wohnzimmer jemanden gesehen hat." }
   telegramme:
     - { roh: "1.1.32 → 2/0/2  0C 58", text: "Im Bad sind es 22,24 °C." }
     - { roh: "1.2.20 → 4/0/0  04 7E", text: "Die Wetterstation meldet 11,5 °C draußen." }
     - { roh: "1.1.30 → 3/2/0  B3", text: "Jemand hat den Rollladen auf 70 Prozent gestellt." }
     - { roh: "1.1.12 → 3/0/0  B3", text: "Der Rollladen meldet: 70 Prozent unten." }
+    - { roh: "1.2.20 → 4/0/3  00", text: "Es regnet nicht." }
+  taster: { roh: "1.1.30 → 1/0/0", text: "Weil du gerade auf den Taster gedrückt hast." }
 
 wand:
-  - satz: Mitlesen, was im Haus passiert.
-    text: Jede Zeile sagt, wer was geschaltet hat. Tippst du eine an, siehst du den Auslöser und was danach geschah.
-    mehr: Busclear liest dein ETS-Projekt und kennt dann alle Namen. Ohne Projekt lernst du die Anlage an, indem du Taster drückst und benennst. Ausprobieren kannst du alles im Demo-Haus, ganz ohne eigene Anlage.
+  - satz: Und was war sonst noch los?
+    text: Busclear hört mit und übersetzt jedes Telegramm. Drück auf die Tasten und schau, was der Bus dazu sagt.
+    mehr: In der App tippst du eine Zeile an und siehst, was sie ausgelöst hat und was danach geschah. Busclear liest dein ETS-Projekt und kennt dann alle Namen. Ohne Projekt lernst du die Anlage an, indem du Taster drückst und benennst. Ausprobieren kannst du alles im Demo-Haus, ganz ohne eigene Anlage.
     bilder: [{ name: live-ipad, alt: "Live-Telegramme des Demo-Hauses mit Absender, Name und Wert" }]
   - form: handy
-    satz: Abhaken statt ablaufen.
-    text: Zur Inbetriebnahme fragt Busclear alle Adressen ab und hakt ab, was antwortet. Das Protokoll für den Kunden kommt als PDF.
-    mehr: Für Elektriker ist das der schnelle Weg zur Übergabe, mit Unterschriftsfeld. Später findet dieselbe Prüfung den Fühler, der seit Dienstag schweigt, und den Taster, der das falsche Format schickt.
+    satz: Antworten eigentlich alle?
+    text: Im Demo-Haus haben von 32 Adressen 31 geantwortet. Welche schweigt, zeigt ein Tipp auf „Stumm“.
+    mehr: Für Elektriker ist das der schnelle Weg zur Übergabe, das Protokoll kommt als PDF mit Unterschriftsfeld. Später findet dieselbe Prüfung den Fühler, der seit Dienstag schweigt, und den Taster, der das falsche Format schickt. Baust du gerade erst, führt „Haus planen“ vom Wunsch über jeden Raum zu Unterlagen, mit denen dein Elektriker etwas anfangen kann.
     bilder:
       - { name: commissioning-phone, alt: "Die Checkliste zur Inbetriebnahme, 32 von 32 beantwortet" }
       - { name: health-phone, alt: "Die Gesundheitsprüfung: 31 von 32 Adressen haben geantwortet" }
   - form: handy
-    satz: Auch in Home Assistant.
-    text: Als Add-on läuft Busclear neben deiner Automation und liest ab Werk nur mit.
-    mehr: So siehst du, was auf deinem Bus passiert, bevor du darauf etwas aufbaust. Add-on und Linux-Version kosten nichts, der Quelltext ist offen.
-    bilder: [{ name: overview-phone, alt: "Die Übersicht auf dem Handy mit Rauchmelder, Helligkeit und Wetter" }]
-
-dazu: Baust du gerade? „Haus planen“ führt vom Wunsch über jeden Raum zu Unterlagen, mit denen dein Elektriker etwas anfangen kann.
+    satz: Und mit Home Assistant?
+    text: Busclear macht aus deinem ETS-Projekt die Einträge für Licht, Rollladen und Heizung. Du wählst aus, was du übernehmen willst.
+    mehr: Busclear läuft auch selbst als Add-on in Home Assistant und liest ab Werk nur mit. So siehst du, was auf deinem Bus passiert, bevor du darauf etwas aufbaust. Add-on und Linux-Version kosten nichts, der Quelltext ist offen.
+    # A plain button on purpose: the official badge carries the Home Assistant
+    # logo, which needs a written permission on the page of a paid product.
+    knopf: { text: Add-on hinzufügen, link: "https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fregetskcob%2FBusclear" }
+    bilder: [{ name: homeassistant-phone, alt: "64 Entitäten für Home Assistant aus dem ETS-Projekt, nach Typ und Raum auswählbar" }]
 
 preis:
-  titel: Bezahlen, wenn es Arbeit spart.
-  text: Ausprobieren kannst du beides, und in der Beta ist noch alles frei.
-  stufen:
-    - { name: Free, preis: 0 €, text: "Der Blick auf die eigene Anlage." }
-    - { name: Plus, preis: "24,99 € im Jahr oder einmal 69 €", text: "Mehr Werkzeuge für dein Haus und der Abgleich zwischen deinen Geräten." }
-    - { name: Pro, preis: "149 € im Jahr oder 14,99 € im Monat", text: "Für die Inbetriebnahme, also vor allem für Elektriker." }
+  titel: Und was kostet das?
+  text: In der Beta nichts. Danach bleibt der Blick auf die eigene Anlage frei. Plus für dein Haus kostet 24,99 € im Jahr oder einmal 69 €, Pro für die Inbetriebnahme 149 € im Jahr oder 14,99 € im Monat.
 ---
 
 ## Kontakt

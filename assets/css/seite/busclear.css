@@ -1,44 +1,99 @@
-/* Busclear: white paper, hairlines, one green cable. */
-.seite-busclear { --grund: #ffffff; --schrift: #171a15; --knopf: #437f18; --knopf-schrift: #ffffff; --eng: -.02em; --hoch: 1.12; --knopf-rund: 6px; --blatt-rund: 6px; }
-.leiste { background: #fff; border-bottom: 1px solid #d5dccb; }
-.kabel { --ein: clamp(58px, 13vw, 200px); position: relative; padding: 0 var(--rand) 40px var(--ein); }
-.kabel:not(.verlegt)::before { content: ""; position: absolute; left: calc(var(--ein) * .3); top: 0; bottom: 0; width: 8px; background: #4f9a3c; }
-.knoten { position: relative; padding: clamp(40px, 5.4vw, 84px) 0; border-bottom: 1px solid #d5dccb; }
-/* The cable: strokes on top of each other make it round, light from the upper
-   left. Sheath and cores as in the app (Palette.busSheath, busPlus, busMinus). */
-.leitung { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.leitung path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.leitung .schatten { stroke: #1c2a14; stroke-opacity: .09; }
-.leitung .m1 { stroke: #2f6a22; } .leitung .m2 { stroke: #4f9a3c; } .leitung .m3 { stroke: #70b95b; } .leitung .m4 { stroke: #c4ebb2; stroke-opacity: .85; }
-.leitung .schnitt { stroke: #245219; }
-.leitung text { font: 600 7px/1 "Mona", system-ui, sans-serif; letter-spacing: .09em; fill: #12300a; fill-opacity: .62; }
-.leitung .puls { stroke: #f4ffe9; } .leitung .hof { stroke: #c9ff9f; stroke-opacity: .5; }
-.anfang { display: grid; gap: 24px 64px; align-items: end; }
-.anfang h1 { font-size: clamp(2.3rem, 5.4vw, 4.9rem); }
-.anfang .text { font-size: 1.1875rem; margin-bottom: 20px; max-width: 48ch; }
-@media (min-width: 900px) { .anfang { grid-template-columns: 1.3fr 1fr; } .bus { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; } .bus .telegramme { margin-top: 0; } .feature { display: grid; gap: 24px 56px; grid-template-columns: 300px 1fr; } }
-.feature h2, .preis h2 { font-size: clamp(1.6rem, 2.5vw, 2.25rem); margin-bottom: 14px; }
-.mehr { color: #3e7516; }
-.bilder { display: flex; gap: 24px; } .bilder .bild { border: 1px solid #d5dccb; } .zeile-1 .bild, .zeile-2 .bild { max-width: 320px; }
-@media (max-width: 899px) { .feature .bilder { margin-top: 24px; } }
-.dazu { font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.4; max-width: 46ch; }
-.preis table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 8px 0 20px; }
-.preis th, .preis td { text-align: left; vertical-align: top; padding: 16px 24px 16px 0; border-top: 1px solid #d5dccb; } .preis th { font-weight: 600; font-size: 1.25rem; } .preis td:nth-child(2) { font-weight: 600; }
-@media (max-width: 700px) { .preis tr { display: grid; padding: 14px 0; border-top: 1px solid #d5dccb; } .preis th, .preis td { padding: 0; border: 0; } }
-.preis .fakten { font-size: .9375rem; }
-.hilfe { padding-left: clamp(58px, 13vw, 200px); }
-.geraete { display: flex; justify-content: center; align-items: center; gap: clamp(20px, 3vw, 48px); }
-.glas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: min(290px, 56vw); aspect-ratio: 1; padding: 10px; border-radius: 12px; background: #fff; border: 1px solid #c6d2b6; }
-.glas button { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 12px; border: 1px solid #dbe4cf; border-radius: 6px; background: #fbfdf8; text-align: left; line-height: 1.2; color: #18260c; }
-.glas button:hover { background: #eef5e2; } .glas button:active { background: #dcebc4; }
-.glas i { width: 10px; height: 10px; border-radius: 50%; background: #c3ccb8; }
-.glas [aria-pressed="true"] i { background: #437f18; }
-.aktor { width: min(200px, 34vw); height: auto; }
-.huelle { fill: #e9ece4; stroke: #aab29f; } .fuge { fill: none; stroke: #aab29f; } .schraube { fill: #a7b0b5; stroke: #7e878c; } .handtaste { fill: #d3d8cd; stroke: #aab29f; }
-.led { fill: #b9c1ae; } .an .led-0 { fill: #35b312; }
-.aktor text { font: 600 13px "Mona", system-ui, sans-serif; fill: #18260c; }
-.telegramme { list-style: none; margin-top: clamp(20px, 2.4vw, 32px); padding: 4px clamp(16px, 2vw, 28px); min-height: 292px; background: #171a15; color: #e8f2dc; border-radius: 0; }
-.telegramme li { display: grid; gap: 2px; padding: 11px 0; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
-.telegramme li:first-child { border-top: 0; font-weight: 600; }
-.telegramme code { font: 400 .875rem/1.4 "Argon", ui-monospace, monospace; opacity: .8; white-space: pre; }
+/* Busclear: a house in the evening. Dark until the light is on, then warm, and
+   the whole page with it. The state is the class "an" on .faden. */
+.seite-busclear { --grund: #fff; --schrift: #171a15; --knopf: #437f18; --knopf-schrift: #fff; --eng: -.025em; --hoch: 1.06; --knopf-rund: 8px; --blatt-rund: 12px; }
+body.seite-busclear { background: #10150e; color: #eef3e6; transition: background-color .5s, color .5s; }
+body.seite-busclear:has(.an) { background: #fdf8ea; color: #1d1a10; }
+.blatt, .bild figcaption { color: #171a15; }
+.faden { position: relative; isolation: isolate; overflow: clip; margin-top: -66px; }
 
+.raum { position: relative; display: grid; padding: 66px var(--rand) 0; }
+/* The cable (z 0) runs over walls and lamp, and behind everything to read or press. */
+.worte, .antwort, .taster, .halt > *, .ende > div { position: relative; z-index: 1; }
+.raum::before, .raum::after { content: ""; position: absolute; z-index: -2; inset: 0; transition: opacity .5s ease; -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
+.raum::before { background: radial-gradient(90% 80% at var(--lx) 30%, #1f281b, #10150e 75%); }
+.raum::after { opacity: 0; background: radial-gradient(circle at var(--lx) var(--ly), #fffdf0 0, #fff3c9 16%, #f7e2a4 42%, #e6c97f 78%, #d8b768 100%); }
+.an .raum::after { opacity: 1; } .an .raum::before { opacity: 0; }
+.raum h1 { font-size: clamp(2.7rem, 6.6vw, 6.4rem); max-width: 9.5em; }
+.raum .text { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; max-width: 32ch; margin: 22px 0 26px; }
+
+.lampe { position: absolute; z-index: -1; top: 0; left: var(--lx); transform: translateX(-50%); height: auto; }
+.schnur { fill: none; stroke: #0a0d08; stroke-width: 4; } .kante { stroke: #16280e; stroke-width: 5; stroke-linecap: round; }
+.birne { fill: #39422f; transition: fill .3s; } .an .birne { fill: url(#birne); }
+
+.antwort { display: grid; gap: 10px; align-content: start; transition: opacity .35s, transform .35s; }
+.antwort code { font: 400 1rem/1.4 "Argon", ui-monospace, monospace; white-space: pre; opacity: .72; }
+.antwort strong { font-weight: 600; font-size: clamp(1.5rem, 2.3vw, 2.25rem); line-height: 1.18; letter-spacing: -.015em; text-wrap: balance; }
+.wartet .antwort { opacity: 0; transform: translateY(10px); }
+
+/* The switch: a pane of white glass on the wall, one rocker. */
+.taster { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: clamp(124px, 11vw, 160px); aspect-ratio: 1; padding: 16px; border: 0; border-radius: 12px; background: linear-gradient(145deg, #fff, #e9ece4 70%, #dadfd2); color: #1d2418; font-weight: 600; box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #c5ccba, 0 2px 3px rgba(0, 0, 0, .35), 0 18px 34px rgba(0, 0, 0, .28); transition: transform .12s, box-shadow .12s; }
+.taster i { width: 11px; height: 11px; border-radius: 50%; background: #aeb6a4; transition: background .2s, box-shadow .2s; }
+.an .taster i { background: #4fae1c; box-shadow: 0 0 10px #7ddc48; }
+.taster:active, .taster.gedrueckt { transform: translateY(2px) scale(.985); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .22), 0 1px 2px rgba(0, 0, 0, .35), 0 8px 16px rgba(0, 0, 0, .25); }
+
+/* The cable: strokes on top of each other make it round, light from above.
+   Green as the sheath in the app (Palette.busSheath). */
+.leitung { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.leitung path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.leitung .schatten { stroke: #000; stroke-opacity: .13; }
+.leitung .m1 { stroke: #245219; } .leitung .m2 { stroke: #438a32; } .leitung .m3 { stroke: #69b254; } .leitung .m4 { stroke: #c4ebb2; stroke-opacity: .8; }
+.leitung text { font: 600 9px/1 "Mona", system-ui, sans-serif; letter-spacing: .1em; fill: #0f2a08; fill-opacity: .6; }
+.leitung .puls { stroke: #fbfff5; } .leitung .hof { stroke: #d3ff9f; stroke-opacity: .55; }
+
+@media (min-width: 900px) {
+  .raum { --lx: 75%; --ly: 47%; grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr auto; column-gap: 5vw; min-height: min(100vh, 900px); padding-bottom: clamp(48px, 7vh, 76px); }
+  .worte { align-self: center; padding: 24px 0; }
+  .lampe { width: auto; height: 51%; }
+  .antwort { grid-column: 2; grid-row: 1 / 3; align-self: end; padding-bottom: 116px; }
+  .raum .taster { grid-column: 1; grid-row: 2; margin-left: 2px; }
+}
+@media (max-width: 899px) {
+  .raum { --lx: 76%; --ly: 150px; padding-bottom: 28px; }
+  .lampe { width: 116px; margin-top: -40px; }
+  .worte { padding-top: 142px; }
+  .antwort { margin: 22px 0; min-height: 7.2em; }
+  .raum .text { margin: 14px 0 18px; } .raum .wege { gap: 2px 20px; }
+}
+
+/* The monitor: what the bus says, and four keys to make it talk. */
+.monitor { border-radius: 16px; background: #171d14; color: #eaf4de; box-shadow: 0 0 0 1px rgba(160, 200, 130, .22), 0 30px 60px rgba(20, 14, 0, .3); overflow: hidden; }
+.telegramme { list-style: none; height: 372px; padding: 8px clamp(18px, 2.2vw, 32px); overflow: hidden; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+.telegramme li { display: grid; gap: 3px; padding: 14px 0; border-bottom: 1px solid rgba(200, 230, 180, .16); font-size: 1.0625rem; line-height: 1.3; }
+.telegramme li:first-child { font-weight: 600; font-size: 1.25rem; }
+.telegramme li.neu { animation: neu .4s ease; } @keyframes neu { from { opacity: 0; margin-top: -72px; } }
+.telegramme code { font: 400 .875rem/1.4 "Argon", ui-monospace, monospace; color: #a5d982; white-space: pre; }
+.tasten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; background: #a9b09f; }
+.tasten button { min-height: 76px; padding: 10px 12px; border: 0; background: linear-gradient(#fff, #e6eae0); color: #1d2418; font-weight: 600; font-size: 1rem; line-height: 1.2; text-align: left; }
+.tasten button:hover { background: #fff; } .tasten button:active { background: #d9dfd0; }
+@media (max-width: 520px) { .tasten { grid-template-columns: 1fr 1fr; } .tasten button { min-height: 60px; } }
+
+.dazu { position: relative; z-index: 2; margin-top: 18px; }
+
+/* The stops. The gap above each is where the cable changes sides. */
+.halt { display: grid; align-items: start; padding: 0 var(--rand); }
+.halt h2, .ende h2 { font-size: clamp(2.2rem, 4.6vw, 4.4rem); margin-bottom: 18px; }
+.halt .wort p, .ende p { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; max-width: 34ch; }
+.halt .bild img { border-radius: 14px; box-shadow: 0 2px 4px rgba(20, 14, 0, .18), 0 30px 60px rgba(40, 28, 0, .22); }
+.halt-1 .bild, .halt-2 .bild { width: min(340px, 82%); }
+.halt-1 .bild img, .halt-2 .bild img { border: 8px solid #0b0f09; border-radius: 46px; }
+.ende .taster { width: clamp(168px, 15vw, 216px); font-size: 1.25rem; line-height: 1.2; text-decoration: none; }
+.ende .taster i { background: #4fae1c; }
+.ende p { max-width: 46ch; } .ende .fakten { margin-top: 18px; font-size: 1rem; }
+.hilfe { max-width: none; }
+@media (min-width: 900px) {
+  /* The words stand right beside their picture, both begin at the same height. */
+  .halt { padding-top: clamp(170px, 17vw, 270px); gap: 0 clamp(40px, 4.5vw, 72px); }
+  .halt-0 { grid-template-columns: minmax(300px, 420px) minmax(0, 680px); justify-content: end; padding-right: 7vw; padding-top: clamp(130px, 12vw, 190px); }
+  .halt-1 { grid-template-columns: 340px minmax(0, 480px); padding-left: 9vw; } .halt-1 .bild { order: -1; }
+  .halt-2 { grid-template-columns: minmax(0, 540px) 340px; justify-content: end; padding-right: 12vw; }
+  .halt .bild { width: 100%; } .halt h2 { margin-top: -.12em; }
+  .ende { display: grid; grid-template-columns: auto 1fr; gap: clamp(48px, 7vw, 110px); align-items: center; padding: clamp(190px, 18vw, 280px) var(--rand) 60px 9vw; }
+}
+/* On a phone the cable runs beside the words, once left, once right. */
+@media (max-width: 899px) {
+  .halt { padding-top: 130px; gap: 34px; }
+  .halt-0 .wort, .halt-2 .wort { padding-right: 46px; } .halt-1 .wort { padding-left: 46px; }
+  .halt-1 .bild, .halt-2 .bild { justify-self: center; }
+  .ende { padding: 150px var(--rand) 40px; } .ende > div { margin-top: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { body.seite-busclear, .raum *, .telegramme li, .raum::before, .raum::after { transition: none; animation: none !important; } }
