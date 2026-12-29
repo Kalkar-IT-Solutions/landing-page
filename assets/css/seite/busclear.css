@@ -1,14 +1,20 @@
 /* Busclear: white paper, hairlines, one green cable. */
 .seite-busclear { --grund: #ffffff; --schrift: #171a15; --knopf: #437f18; --knopf-schrift: #ffffff; --eng: -.02em; --hoch: 1.12; --knopf-rund: 6px; --blatt-rund: 6px; }
-.leiste { border-bottom: 1px solid #d5dccb; }
-.kabel { --ein: clamp(34px, 8vw, 128px); position: relative; padding: 0 var(--rand) 40px var(--ein); }
-.kabel::before { content: ""; position: absolute; left: calc(var(--ein) * .42); top: 0; bottom: 0; width: 8px; background: #437f18; }
+.leiste { background: #fff; border-bottom: 1px solid #d5dccb; }
+.kabel { --ein: clamp(58px, 13vw, 200px); position: relative; padding: 0 var(--rand) 40px var(--ein); }
+.kabel:not(.verlegt)::before { content: ""; position: absolute; left: calc(var(--ein) * .3); top: 0; bottom: 0; width: 8px; background: #4f9a3c; }
 .knoten { position: relative; padding: clamp(40px, 5.4vw, 84px) 0; border-bottom: 1px solid #d5dccb; }
-.knoten::before { content: ""; position: absolute; left: calc(var(--ein) * -.58 + 8px); width: calc(var(--ein) * .58 - 22px); top: clamp(58px, 7vw, 108px); height: 4px; background: #437f18; }
-.knoten::after { content: ""; position: absolute; left: -22px; top: calc(clamp(58px, 7vw, 108px) - 5px); width: 14px; height: 14px; border: 4px solid #437f18; background: #fff; }
-@media (max-width: 700px) { .knoten::after { left: -16px; width: 10px; height: 14px; border-width: 3px; } .knoten::before { width: calc(var(--ein) * .58 - 20px); } }
+/* The cable: strokes on top of each other make it round, light from the upper
+   left. Sheath and cores as in the app (Palette.busSheath, busPlus, busMinus). */
+.leitung { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.leitung path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.leitung .schatten { stroke: #1c2a14; stroke-opacity: .09; }
+.leitung .m1 { stroke: #2f6a22; } .leitung .m2 { stroke: #4f9a3c; } .leitung .m3 { stroke: #70b95b; } .leitung .m4 { stroke: #c4ebb2; stroke-opacity: .85; }
+.leitung .schnitt { stroke: #245219; }
+.leitung text { font: 600 7px/1 "Mona", system-ui, sans-serif; letter-spacing: .09em; fill: #12300a; fill-opacity: .62; }
+.leitung .puls { stroke: #f4ffe9; } .leitung .hof { stroke: #c9ff9f; stroke-opacity: .5; }
 .anfang { display: grid; gap: 24px 64px; align-items: end; }
-.anfang h1 { font-size: clamp(2.5rem, 5.6vw, 5rem); }
+.anfang h1 { font-size: clamp(2.3rem, 5.4vw, 4.9rem); }
 .anfang .text { font-size: 1.1875rem; margin-bottom: 20px; max-width: 48ch; }
 @media (min-width: 900px) { .anfang { grid-template-columns: 1.3fr 1fr; } .bus { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; } .bus .telegramme { margin-top: 0; } .feature { display: grid; gap: 24px 56px; grid-template-columns: 300px 1fr; } }
 .feature h2, .preis h2 { font-size: clamp(1.6rem, 2.5vw, 2.25rem); margin-bottom: 14px; }
@@ -20,7 +26,7 @@
 .preis th, .preis td { text-align: left; vertical-align: top; padding: 16px 24px 16px 0; border-top: 1px solid #d5dccb; } .preis th { font-weight: 600; font-size: 1.25rem; } .preis td:nth-child(2) { font-weight: 600; }
 @media (max-width: 700px) { .preis tr { display: grid; padding: 14px 0; border-top: 1px solid #d5dccb; } .preis th, .preis td { padding: 0; border: 0; } }
 .preis .fakten { font-size: .9375rem; }
-.hilfe { padding-left: clamp(34px, 8vw, 128px); }
+.hilfe { padding-left: clamp(58px, 13vw, 200px); }
 .geraete { display: flex; justify-content: center; align-items: center; gap: clamp(20px, 3vw, 48px); }
 .glas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: min(290px, 56vw); aspect-ratio: 1; padding: 10px; border-radius: 12px; background: #fff; border: 1px solid #c6d2b6; }
 .glas button { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 12px; border: 1px solid #dbe4cf; border-radius: 6px; background: #fbfdf8; text-align: left; line-height: 1.2; color: #18260c; }

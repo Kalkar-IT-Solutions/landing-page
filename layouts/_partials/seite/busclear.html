@@ -1,7 +1,10 @@
 {{- /* Busclear: the green bus cable runs down the page and every part of it
-       hangs on it like a device. No tiles, hairlines and a price table. */ -}}
+       hangs on it like a device, on a bus terminal of its own. js/motive.js
+       lays the cable (data-leitung) and sends telegrams along it; without the
+       script it is a plain green line. */ -}}
 {{- $p := .Params -}}{{- $o := $p.ordner -}}
-<div class="kabel">
+<div class="kabel" data-leitung>
+  <svg class="leitung" aria-hidden="true" focusable="false"></svg>
   <section class="anfang knoten">
     <h1>{{ $p.auftakt.satz }}</h1>
     <div>

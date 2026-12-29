@@ -135,6 +135,127 @@
     addEventListener('resize', size);
   }
 
+  // The bus cable of Busclear: a green sheath down the page, at every section a
+  // branch to a bus terminal, and telegrams that run along it as light.
+  var house = find('[data-leitung]');
+  if (house) {
+    var board = find('.leitung', house), drawing = board, spots = [], trunk = null, thick = 14;
+    var el = function (name, attrs, into) {
+      var e = document.createElementNS('http://www.w3.org/2000/svg', name);
+      Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+      return (into || drawing).appendChild(e);
+    };
+    // The light runs on a layer of its own: laying the cable anew, because a
+    // picture came in or the list grew, must not stop it.
+    drawing = el('g', {});
+    var light = el('g', {}, board);
+    var cable = function (d, id) {
+      var k = thick / 14;
+      el('path', { class: 'schatten', d: d, 'stroke-width': 22 * k, transform: 'translate(' + 5 * k + ' ' + 5 * k + ')' });
+      el('path', { class: 'schatten', d: d, 'stroke-width': 16 * k, transform: 'translate(' + 3 * k + ' ' + 3 * k + ')' });
+      var body = el('path', { class: 'm1', d: d, 'stroke-width': 14 * k });
+      if (id) body.id = id;
+      el('path', { class: 'm2', d: d, 'stroke-width': 11 * k, transform: 'translate(' + -0.9 * k + ' ' + -0.9 * k + ')' });
+      el('path', { class: 'm3', d: d, 'stroke-width': 5 * k, transform: 'translate(' + -2 * k + ' ' + -2 * k + ')' });
+      el('path', { class: 'm4', d: d, 'stroke-width': 1.5 * k, transform: 'translate(' + -3 * k + ' ' + -3 * k + ')' });
+      return body;
+    };
+    var core = function (d, dark, colour, light) {
+      var k = thick / 14;
+      el('path', { d: d, stroke: dark, 'stroke-width': 4.4 * k });
+      el('path', { d: d, stroke: colour, 'stroke-width': 3 * k, transform: 'translate(-.4 -.4)' });
+      el('path', { d: d, stroke: light, 'stroke-width': 0.9 * k, transform: 'translate(' + -0.9 * k + ' ' + -1.1 * k + ')' });
+    };
+    // The terminal: red for plus, dark grey for minus, four holes each.
+    var terminal = function (x, y) {
+      var k = thick / 14, g = el('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + k + ')' });
+      el('rect', { x: 2.5, y: -16, width: 25, height: 36, rx: 3, fill: '#1c2a14', 'fill-opacity': 0.16 }, g);
+      [[-18, '#8f1d16', '#cf3a2e', '#ee7a6d'], [0, '#1d2022', '#43484c', '#7b8287']].forEach(function (c) {
+        el('rect', { x: 0, y: c[0], width: 25, height: 18, rx: 2.4, fill: c[1] }, g);
+        el('rect', { x: 0, y: c[0], width: 23.6, height: 16.4, rx: 2.2, fill: c[2] }, g);
+        el('rect', { x: 1.6, y: c[0] + 1.2, width: 20, height: 1.5, rx: 0.7, fill: c[3] }, g);
+        [6, 12, 18].forEach(function (h) { el('circle', { cx: h, cy: c[0] + 9, r: 2.1, fill: c[1] }, g); });
+      });
+    };
+    // How far along the trunk a height is.
+    var along = function (y) {
+      var a = 0, b = trunk.getTotalLength();
+      for (var i = 0; i < 18; i++) { var m = (a + b) / 2; if (trunk.getPointAtLength(m).y < y) a = m; else b = m; }
+      return a;
+    };
+    var lay = function () {
+      var box = house.getBoundingClientRect(), into = parseFloat(getComputedStyle(house).paddingLeft), small = into < 90;
+      thick = small ? 9 : 14;
+      var k = thick / 14, x = small ? 13 : into * 0.3, sway = small ? 3 : 13, gap = small ? 9 : 26, end = into - gap - 25 * k;
+      drawing.textContent = '';
+      spots = all('.knoten', house).map(function (s) {
+        var h = find('h1, h2, .dazu, .geraete', s), r = h.getBoundingClientRect(), text = !h.classList.contains('geraete');
+        var line = text ? parseFloat(getComputedStyle(h).lineHeight) || 40 : Math.min(r.height, 120);
+        return { y: r.top - box.top + line / 2 };
+      });
+      var last = spots[spots.length - 1], d = 'M' + x + ' -4', before = -4;
+      spots.forEach(function (s, i) {
+        var stop = s === last ? s.y - 60 * k : s.y, side = i % 2 ? -sway : sway, third = (stop - before) / 3;
+        d += 'C' + (x + side) + ' ' + (before + third) + ' ' + (x + side) + ' ' + (stop - third) + ' ' + x + ' ' + stop;
+        before = stop;
+      });
+      var cut = end - (small ? 9 : 25);
+      d += 'C' + x + ' ' + (last.y - 14 * k) + ' ' + (x + 8 * k) + ' ' + last.y + ' ' + cut + ' ' + last.y;
+      // Branches first, so that the trunk lies on top of them.
+      // Each leaves the trunk in its direction, its end hidden under it.
+      trunk = el('path', { d: d });
+      spots.forEach(function (s) {
+        s.from = s.y - 74 * k;
+        if (s === last) return;
+        var at = along(s.from), p = trunk.getPointAtLength(at), q = trunk.getPointAtLength(at + 10), lean = (q.x - p.x) / 10;
+        s.branch = cable('M' + p.x + ' ' + p.y + 'C' + (p.x + lean * 58 * k) + ' ' + (p.y + 58 * k) + ' ' + (x + 14 * k) + ' ' + s.y + ' ' + cut + ' ' + s.y);
+      });
+      trunk.remove();
+      trunk = cable(d, 'busleitung');
+      spots.forEach(function (s) {
+        var a = 'M' + cut + ' ', b = 'C' + (cut + 9 * k) + ' ' + s.y + ' ' + (end - 10 * k) + ' ';
+        if (!small) {
+          // The spare pair, yellow and white, bent back as an electrician leaves it.
+          core(a + (s.y - 2) + 'c9 -3 9 -13 -3 -15', '#a98a12', '#f0cf3a', '#fff0a8');
+          core(a + (s.y + 2) + 'c9 3 9 13 -3 15', '#9aa09a', '#f3f4f0', '#ffffff');
+        }
+        core(a + (s.y - 1.5 * k) + b + (s.y - 9 * k) + ' ' + (end + 3) + ' ' + (s.y - 9 * k), '#8f1d16', '#cf3a2e', '#f09a90');
+        core(a + (s.y + 1.5 * k) + b + (s.y + 9 * k) + ' ' + (end + 3) + ' ' + (s.y + 9 * k), '#15181a', '#3b4044', '#8b9297');
+        el('path', { class: 'schnitt', d: 'M' + cut + ' ' + (s.y - 5.4 * k) + 'v' + 10.8 * k, 'stroke-width': 3 * k });
+        terminal(end, s.y);
+      });
+      if (!small) {
+        var print = el('textPath', { href: '#busleitung', startOffset: 60 }, el('text', { dy: 2.6 }));
+        print.textContent = new Array(Math.ceil(trunk.getTotalLength() / 330)).join('KNX   TP1   2 × 2 × 0,8 mm' + new Array(26).join('\u00a0'));
+      }
+      house.classList.add('verlegt');
+    };
+    var run = function (path, from, to, wait) {
+      var time = Math.abs(to - from) / 0.85;
+      ['hof', 'puls'].forEach(function (c, i) {
+        var p = el('path', { class: c, d: path.getAttribute('d'), 'stroke-width': thick * (i ? 0.3 : 0.75), 'stroke-dasharray': (i ? 26 : 40) + ' 99999', 'stroke-dashoffset': 99 }, light);
+        p.animate([{ strokeDashoffset: -from, opacity: 1 }, { opacity: 1, offset: 0.7 }, { strokeDashoffset: -to, opacity: 0 }], { duration: time, delay: wait }).onfinish = function () { p.remove(); };
+      });
+      return time;
+    };
+    var quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var send = function (s) {
+      if (quiet || !trunk) return;
+      var wait = s.branch ? run(s.branch, s.branch.getTotalLength(), 0, 0) : 0, at = along(s.from), all = trunk.getTotalLength();
+      run(trunk, at, Math.min(all, at + 1500), wait);
+      run(trunk, at, Math.max(0, at - 1500), wait);
+    };
+    lay();
+    new ResizeObserver(lay).observe(house);
+    all('.probe button', house).forEach(function (b) { b.addEventListener('click', function () { send(spots[1]); }); });
+    // A bus is never silent for long: now and then something near the reader talks.
+    setInterval(function () {
+      if (document.hidden) return;
+      var top = house.getBoundingClientRect().top, near = spots.filter(function (s) { return s.y + top > -200 && s.y + top < innerHeight + 200; });
+      if (near.length) send(near[Math.floor(Math.random() * near.length)]);
+    }, 2600);
+  }
+
   // The date line of the front page (Morgenausgabe).
   var today = find('[data-heute]');
   if (today) today.textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });

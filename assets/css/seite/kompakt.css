@@ -4,14 +4,16 @@
 .worte { display: grid; justify-items: center; }
 .strasse h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); max-width: 18ch; } .strasse .text { margin: 16px 0 18px; font-size: 1.1875rem; max-width: 46ch; } .wege { justify-content: center; }
 .kk-townhall { width: auto; max-width: 84vw; height: clamp(200px, 34vh, 340px); margin-top: 20px; }
-.reihe { position: relative; padding: 0 var(--rand) 30px; background: linear-gradient(#24120c 0 0) 0 0 / 100% 6px no-repeat, linear-gradient(#d9c4ba 0 0) 0 0 / 100% 96px no-repeat, #24120c; color: #f6e7e1; }
-.reihe .figuren { display: flex; justify-content: center; gap: clamp(2px, 4vw, 64px); margin-top: 0; position: relative; top: -76px; margin-bottom: -56px; }
-.figuren button { flex: 1 1 0; min-width: 0; max-width: 130px; padding: 0; display: grid; justify-items: center; gap: 12px; }
+/* The bins stand on the pavement in front of the town hall, their names on it. */
+.reihe { display: flow-root; padding: 0 0 30px; background: #24120c; color: #f6e7e1; }
+.reihe .figuren { position: relative; isolation: isolate; display: flex; justify-content: center; gap: clamp(2px, 4vw, 64px); margin-top: -76px; padding: 0 var(--rand) 16px; color: #24120c; }
+.reihe .figuren::before { content: ""; position: absolute; z-index: -1; inset: 76px 0 0; background: #d9c4ba; border-top: 6px solid #24120c; }
+.figuren button { flex: 1 1 0; min-width: 0; max-width: 130px; padding: 0; display: grid; grid-template-columns: 100%; justify-items: center; gap: 12px; }
 .figuren svg { width: min(82px + 2.4vw, 100%); height: auto; overflow: visible; transition: transform .2s; }
 .figuren button:hover svg, .figuren [aria-pressed="true"] svg { transform: translateY(-14px) rotate(-3deg); }
 .figuren span { font-size: clamp(.8125rem, 1.3vw, 1rem); padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
 .figuren [aria-pressed="true"] span { background: #e8906f; color: #24120c; font-weight: 600; }
-.reihe .sagt { min-height: 3.2em; text-align: center; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); text-wrap: balance; }
+.reihe .sagt { padding: 20px var(--rand) 0; min-height: 4.4em; text-align: center; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); text-wrap: balance; }
 .woche { background: #fff; padding: 0 var(--rand); }
 .tag { padding: 32px 0 0; overflow: hidden; }
 .wann { display: inline-block; background: #a2452c; color: #fff; font-weight: 600; padding: 6px 14px; border-radius: 6px 6px 0 0; margin-bottom: 0; }
@@ -28,4 +30,3 @@
 .rad { fill: #26211f; }
 .figuren .licht { fill: none; stroke: #000; stroke-opacity: .14; stroke-width: 3; }
 
-@media (max-width: 700px) { .reihe { background-size: 100% 6px, 100% 34px, auto; } }
