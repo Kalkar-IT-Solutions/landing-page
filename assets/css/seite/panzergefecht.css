@@ -30,6 +30,7 @@
 /* The television, and in front of it what two people hold in their hands. */
 .szene-sofa .geraete { position: relative; } .szene-sofa .bild + .bild { width: 42%; margin: 3% 0 0 53%; } .pad { position: absolute; left: 6%; bottom: -3%; width: 33%; filter: drop-shadow(0 22px 22px rgb(0 0 0 / .55)); }
 @media (max-width: 899px) {
+  .szene-raum { background: linear-gradient(170deg, #8c3222 0 46%, #1d4a72 46%); }
   :is(.szene-feld, .szene-halten) .tafel { margin: -40px 16px 56px; }
   :is(.szene-raum, .szene-sofa, .szene-bahn, .szene-uhr) { padding: 40px 20px 56px; } :is(.szene-raum, .szene-sofa, .szene-bahn, .szene-uhr) .tafel { padding: 32px 0 0; }
   .szene-bahn .bild { width: min(280px, 78%); margin: 0 auto; } .szene-sofa .geraete { padding-bottom: 20px; }
