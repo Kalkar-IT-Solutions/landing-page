@@ -1,0 +1,9 @@
+{{- /* A screenshot: ordner, bild (name, alt, quelle), sizes, class, zuerst. */ -}}
+{{- $pfad := printf "produkt/%s/%s.webp" .ordner .bild.name -}}
+{{- $b := resources.Get $pfad -}}
+{{- if not $b }}{{ errorf "produkt: %s fehlt" $pfad }}{{ end -}}
+<figure class="bild {{ .class }}"><img src="{{ $b.RelPermalink }}"
+{{- if gt $b.Width 1100 }}{{ $k := $b.Resize "1000x webp q78" }} srcset="{{ $k.RelPermalink }} 1000w, {{ $b.RelPermalink }} {{ $b.Width }}w" sizes="{{ .sizes }}"{{ end }} width="{{ $b.Width }}" height="{{ $b.Height }}" alt="{{ .bild.alt }}"
+{{- with .bild.lage }} style="object-position: {{ . | safeCSS }}"{{ end }}
+{{- if .zuerst }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">{{ with .bild.quelle }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- /**/ -}}

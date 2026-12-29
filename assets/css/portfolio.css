@@ -60,9 +60,6 @@ h1, h2 { font-family: "Mona Breit", "Mona", system-ui, sans-serif; font-weight: 
   .kachel { grid-column: span 5; }
   .gross { grid-column: span 7; }
   .gross h2 { font-size: clamp(2.1rem, 3.6vw, 3.9rem); }
-  /* Without a picture the words carry the tile: the line grows, the rest sits at the foot. */
-  .form-wort .wort { height: 100%; }
-  .form-wort h2 { font-size: clamp(2.2rem, 4vw, 4.5rem); margin-bottom: auto; }
   .breit.gespiegelt { flex-direction: row-reverse; }
   .gespiegelt figcaption { right: auto; left: 0; border-radius: 0 10px 0 0; }
   .breit { grid-column: 1 / -1; flex-direction: row; min-height: min(78vh, 760px); }

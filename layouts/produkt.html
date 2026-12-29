@@ -1,0 +1,122 @@
+{{- /*
+  The landing page of a product: its own colours, an opening with one motif to
+  play with, a few features with a screenshot each, the price and the help.
+  Built from the portfolio (layouts/portfolio.html) and, like it, without a
+  component of Horizont, only its font files.
+
+  A feature says in a line or two what it does. A click opens its sheet (a
+  native popover, no script) with the whole screenshots and a little more.
+
+  Everything comes from the front matter of the product's page:
+    farben    grund/schrift (page), knopf/knopf_schrift, a, b, c (the grounds
+              of the tiles) with a_schrift, b_schrift, c_schrift
+    schrift   "buch" sets the headlines in Literata, else Mona Sans Expanded
+    auftakt   satz, text, fakten, motiv (a file in _partials/produkt/motiv/),
+              lage: oben (motif below the words) or neben (beside them)
+    motiv     what the motif needs
+    wand      the features: form (voll, fenster, handy, uhr), breit or gross,
+              gespiegelt, ton (a, b, c), satz, text, mehr, bilder
+    dazu      what else it can do, as prose
+    preis     titel, text
+  Pictures lie in assets/produkt/<ordner>/.
+*/ -}}
+{{- $p := .Params -}}
+{{- $f := $p.farben -}}
+{{- $a := $p.auftakt -}}
+{{- $ordner := $p.ordner -}}
+{{- $links := partial "rechtslinks.html" . -}}
+{{- $css := slice (resources.Get "css/produkt.css") -}}
+{{- if eq $a.motiv "faeden" }}{{ $css = $css | append (resources.Get "css/rechenfaden-demo.css") }}{{ end -}}
+{{- $css = $css | resources.Concat (printf "css/produkt-%s.css" $ordner) | minify | fingerprint -}}
+{{- $icon := partial "horizont/app-icon.html" (dict "product" "kalkar-it" "size" 64) | resources.FromString "portfolio/favicon.svg" | minify | fingerprint -}}
+{{- $vars := printf "--grund:%s;--schrift:%s;--knopf:%s;--knopf-schrift:%s" $f.grund $f.schrift $f.knopf $f.knopf_schrift -}}
+{{- range slice "a" "b" "c" }}{{ $vars = printf "%s;--%s:%s;--%s-schrift:%s" $vars . (index $f .) . (index $f (printf "%s_schrift" .)) }}{{ end -}}
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ .Title }} – {{ $a.satz }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="theme-color" content="{{ $f.grund }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ .Title }} – {{ $a.satz }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- with $p.vorschau }}{{ with resources.Get (printf "produkt/%s/%s.webp" $ordner .) }}{{ with .Fill "1200x630 top jpg q85" }}
+  <meta property="og:image" content="{{ .Permalink }}">
+  {{- end }}{{ end }}{{ end }}
+  <link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
+  <link rel="preload" as="font" type="font/woff2" href="{{ cond (eq $p.schrift "buch") "fonts/Literata/Literata-SemiBold.woff2" "fonts/MonaSans/MonaSansDisplayExpanded-Black.woff2" | relURL }}" crossorigin>
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body class="lage-{{ $a.lage }} motiv-{{ $a.motiv }}{{ with $p.schrift }} schrift-{{ . }}{{ end }}{{ if $f.dunkel }} dunkel{{ end }}" style="{{ $vars | safeCSS }}">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="leiste">
+  <p class="marke"><a href="{{ "portfolio/" | relURL }}"><span aria-hidden="true">&gt;</span> Kalkar IT</a> <b>{{ $p.name | default .Title }}</b></p>
+  <a class="hilfe-link" href="#hilfe">Hilfe</a>
+  {{- with $p.knopf }}
+  <a class="knopf knopf-klein" href="{{ .link }}">{{ .kurz | default .text }}</a>
+  {{- end }}
+</header>
+<main id="inhalt">
+  <section class="auftakt">
+    <div class="worte">
+      <h1>{{ $a.satz }}</h1>
+      <p class="text">{{ $a.text }}</p>
+      {{ partial "produkt/knoepfe.html" . }}
+      <p class="fakten">{{ $a.fakten }}</p>
+    </div>
+    {{ partial (printf "produkt/motiv/%s.html" $a.motiv) (dict "m" $p.motiv "ordner" $ordner "demo" $p.demo) }}
+  </section>
+
+  <section class="wand" aria-label="Was {{ $p.name | default .Title }} kann">
+    {{- range $i, $k := $p.wand }}
+    {{- $id := printf "blatt-%d" (add $i 1) }}
+    <article class="kachel form-{{ .form }}{{ if .breit }} breit{{ end }}{{ if .gross }} gross{{ end }}{{ if .gespiegelt }} gespiegelt{{ end }}" style="--feld:var(--{{ .ton }});--auf:var(--{{ .ton }}-schrift)">
+      <div class="wort">
+        <h2><button type="button" popovertarget="{{ $id }}">{{ .satz }}</button></h2>
+        <p>{{ .text }}</p>
+      </div>
+      <div class="bilder">
+        {{- $sizes := cond (eq .form "handy") "300px" (cond (eq .form "uhr") "220px" (cond (isset . "breit") "(min-width: 900px) 62vw, 100vw" "(min-width: 900px) 56vw, 100vw")) }}
+        {{- range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $ordner "bild" . "sizes" $sizes "class" "") }}{{ end }}
+      </div>
+    </article>
+    <div class="blatt form-{{ .form }}" id="{{ $id }}" popover role="dialog" aria-labelledby="{{ $id }}-titel">
+      <button type="button" class="zu" popovertarget="{{ $id }}" popovertargetaction="hide">Schließen</button>
+      <h2 id="{{ $id }}-titel">{{ .satz }}</h2>
+      <p>{{ .mehr | default .text }}</p>
+      <div class="ganz">
+        {{- range .bilder }}{{ partial "produkt/bild.html" (dict "ordner" $ordner "bild" (dict "name" .name "alt" .alt "quelle" .quelle) "sizes" "(min-width: 900px) 1000px, 94vw" "class" "") }}{{ end }}
+      </div>
+    </div>
+    {{- end }}
+  </section>
+
+  {{- with $p.dazu }}
+  <p class="dazu">{{ . | markdownify }}</p>
+  {{- end }}
+
+  <section class="preis" id="preis">
+    <h2>{{ $p.preis.titel }}</h2>
+    <div>
+      <p>{{ $p.preis.text | markdownify }}</p>
+      {{ partial "produkt/knoepfe.html" . }}
+    </div>
+  </section>
+
+  <section class="hilfe" id="hilfe">
+    {{ .Content }}
+  </section>
+</main>
+<footer class="fuss">
+  <p><a href="{{ "portfolio/" | relURL }}">Alle Produkte von {{ site.Title }}</a></p>
+  <p>{{ range $links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</p>
+</footer>
+{{- $datei := cond (eq $a.motiv "faeden") "js/rechenfaden.js" "js/motive.js" }}
+{{- $js := resources.Get $datei | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

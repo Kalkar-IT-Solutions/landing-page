@@ -1,0 +1,7 @@
+{{- /* The way to the app: a button, or a line while there is none yet. */ -}}
+{{- $p := .Params -}}
+<p class="wege">
+  {{- with $p.knopf }}<a class="knopf" href="{{ .link }}">{{ .text }}</a>{{ end }}
+  {{- with $p.zweiter }}<a class="link" href="{{ .link }}">{{ .text }}</a>{{ end }}
+  {{- with $p.bald }}<span class="bald">{{ . }}</span>{{ end -}}
+</p>

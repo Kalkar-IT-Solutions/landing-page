@@ -2,32 +2,58 @@
 title: Rechenfaden
 description: >-
   Rechner für iPhone, iPad und Mac, in dem Zahlen Namen haben und
-  miteinander verbunden sind. Kostenlos, ohne Konto und ohne Tracking.
-layout: rechenfaden
+  miteinander verbunden sind. Ohne Konto und ohne Tracking.
+layout: produkt
 url: /rechenfaden/
+ordner: rechenfaden
+vorschau: haus
 
-# The App Store link once the app is out; empty, the page says it comes soon.
-store: ""
+# The public TestFlight link; the App Store link takes its place once the app
+# is out.
+knopf: { text: Beta in TestFlight testen, kurz: Beta testen, link: "https://testflight.apple.com/join/2UbP2w3q" }
+zweiter: { text: Quelltext auf GitHub, link: "https://github.com/regetskcob/rechenfaden" }
 
-hero:
-  kennung: Rechner · iPhone · iPad · Mac
-  title: Ändert sich eine Zahl, rechnet alles mit.
-  text: >-
-    In Rechenfaden haben Zahlen Namen und sind miteinander verbunden. Für
-    Wandfarbe, Terrasse, Bad und Stromkosten, also alles, was mehr als eine
-    Zeile braucht.
-  store: Im App Store laden
-  soon: Erscheint bald im App Store
-  help: Hilfe & Kontakt
+farben:
+  { grund: "#e4ebff", schrift: "#101f4d", knopf: "#2456d6", knopf_schrift: "#ffffff",
+    a: "#ffffff", a_schrift: "#101f4d", b: "#2456d6", b_schrift: "#ffffff", c: "#c4f0d3", c_schrift: "#0d3a22" }
 
-facts:
-  - [Preis, "kostenlos, alle Funktionen frei, freiwilliges Trinkgeld"]
-  - [Einheiten, "m, m², €, €/m², Stück, h, kWh und mehr"]
-  - [Daten, "bleiben auf dem Gerät, ohne Konto und ohne Netz"]
-  - [Quelltext, "[offen auf GitHub](https://github.com/regetskcob/rechenfaden), MIT-Lizenz"]
+auftakt:
+  lage: neben
+  motiv: faeden
+  satz: Ändert sich eine Zahl, rechnet alles mit.
+  text: Wie viele Eimer Farbe braucht das Zimmer? Zieh an einer Zahl und sieh den Fäden zu.
+  fakten: Für iPhone, iPad und Mac. Alles frei, ohne Konto.
 
-# The calculation on the page: the example „Wandfarbe“ of the app, with two
-# coats and 35 m² a bucket fixed.
+wand:
+  - form: fenster
+    breit: true
+    ton: a
+    satz: Vom Fundament bis zum Dach.
+    text: Leg Karten auf eine Fläche und verbinde sie. Beim Gartenhaus siehst du, welche Zahl in welche andere fließt.
+    mehr: Das Beispiel hat 44 Werte. Länge, Breite und Wandhöhe führen über Fäden zu Fundament, Wänden und Dach, und was gerade nicht zählt, klappst du zu. Tippst du auf eine Zahl, siehst du, woher sie kommt.
+    bilder: [{ name: gartenhaus, lage: "100% 0", alt: "Die Rechnung für ein Gartenhaus als Karten, verbunden durch Fäden: Länge, Breite und Wandhöhe führen zu Grundfläche, Wandfläche und Fundament" }]
+  - form: handy
+    gross: true
+    ton: b
+    satz: Als Zettel oder als Fläche.
+    text: Dieselbe Rechnung steht untereinander wie auf Papier oder als Karten mit Fäden. Du wechselst mit einem Tipp.
+    mehr: Auf iPad und Mac siehst du beides nebeneinander. Einheiten rechnen mit, aus Metern werden Quadratmeter und mit dem Preis Euro. Einen halben Eimer gibt es nicht, darum lässt sich auch aufrunden.
+    bilder:
+      - { name: h-zettel, alt: "Eine Badsanierung als Liste mit Material, Handwerk, Puffer und Mehrwertsteuer" }
+      - { name: h-flaeche, alt: "Die Rechnung für Wandfarbe als verbundene Karten" }
+  - form: handy
+    ton: c
+    satz: Was kostet mich mehr Verbrauch?
+    text: Zieh am Regler, und die Kurve zeigt, wie der Abschlag mitgeht.
+    mehr: So probierst du aus, was sich lohnt, bevor du es bezahlst. Das Blatt lässt sich als Vorlage sichern und im nächsten Jahr mit neuen Zahlen wieder benutzen.
+    bilder: [{ name: h-strom, alt: "Stromkosten mit Regler und Kurve für den Abschlag" }]
+
+dazu: Fertige Blätter gibst du als PDF, Bild oder Text weiter, auf Wunsch mit dem ganzen Rechenweg. Die Summe eines Blattes kannst du in ein anderes holen, dort bleibt sie aktuell.
+
+preis:
+  titel: Alles ist frei.
+  text: Keine Werbung, kein Abo, kein Konto. Wer mag, gibt in der App ein Trinkgeld, es schaltet nichts frei. Der Quelltext steht offen auf GitHub.
+
 demo:
   hint: Zieh an einer Zahl.
   inputs:
@@ -36,22 +62,6 @@ demo:
     - { id: hoehe, name: Höhe, unit: m, value: 2.5, min: 2, max: 4, step: 0.1 }
     - { id: preis, name: Preis je Eimer, unit: €, value: 39.9, min: 15, max: 90, step: 0.1 }
   note: Zwei Anstriche, ein Eimer reicht für 35 m².
-
-more:
-  - title: Als Zettel oder als Fläche
-    text: >-
-      Dieselbe Rechnung steht als Liste da oder als Karten, die Fäden
-      verbinden. Auf iPad und Mac siehst du beides nebeneinander. Lange
-      Rechnungen gliederst du in Gruppen und klappst sie zu.
-  - title: Einheiten passen auf
-    text: >-
-      Aus Metern werden Quadratmeter, aus Quadratmetern und Preis werden
-      Euro. Was nicht zusammenpasst, wird nicht addiert. Aufrunden,
-      abrunden, Minimum und Maximum sind dabei.
-  - title: Weitergeben und wiederverwenden
-    text: >-
-      Teile ein Blatt als PDF, Bild oder Text, sichere es als Vorlage oder
-      hol seine Summe in ein anderes Blatt. Dort bleibt sie aktuell.
 ---
 
 ## Hilfe
