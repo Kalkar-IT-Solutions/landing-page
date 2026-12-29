@@ -9,10 +9,7 @@
 */ -}}
 {{- $p := .Params -}}
 {{- $app := printf "%s%s" .RelPermalink $p.app -}}
-{{- $links := slice -}}
-{{- range slice "impressum" "datenschutz" }}
-  {{- with site.GetPage . }}{{ $links = $links | append (dict "name" .Title "url" .RelPermalink) }}{{ end }}
-{{- end -}}
+{{- $links := partial "rechtslinks.html" . -}}
 {{- /* A screen as a picture that follows the colour scheme: WebP at the
        width it is shown, twice for sharp displays. */ -}}
 {{- $shot := dict -}}

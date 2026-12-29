@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- /* The legal pages of a product without a domain of its own, at
+   /<product>/datenschutz/ and /<product>/impressum/. The words are written
+   once, in content/datenschutz.md and content/impressum.md: this page takes
+   the sections that concern the product, so the two never drift apart. */ -}}
+{{- $p := .Params -}}
+{{- $page := . -}}
+<article class="kit-page">
+  {{ partial "horizont/kennung.html" $p.produkt }}
+  <h1 class="t-headline">{{ .Title }}</h1>
+  <div class="t-reading">
+  {{ .Content }}
+  {{- if eq $p.recht "impressum" }}
+  {{- with site.GetPage "impressum" }}{{ $page.RenderString (dict "display" "block") .RawContent }}{{ end }}
+  {{- else }}
+  {{- $sections := dict -}}
+  {{- with site.GetPage "datenschutz" }}
+    {{- range after 1 (split .RawContent "\n## ") }}
+      {{- $head := index (split . "\n") 0 -}}
+      {{- $id := replaceRE `^.*\{#([a-z-]+)\}\s*$` "$1" $head -}}
+      {{- $sections = merge $sections (dict $id (printf "## %s" (replaceRE `\s*\{#[a-z-]+\}` "" . 1))) -}}
+    {{- end }}
+  {{- end }}
+  {{- range slice "Verantwortlich" $p.anker "Kontakt per E-Mail" "Hosting und Server-Protokolle" "Ihre Rechte" "Stand" }}
+    {{- $text := index $sections . -}}
+    {{- if not $text }}{{ errorf "%s: section %q is missing in content/datenschutz.md" $page.File.Path . }}{{ end }}
+    {{- if eq . $p.anker }}{{ $text = replaceRE `^## .*` "## Welche Daten anfallen" $text 1 }}{{ end }}
+    {{- if eq . "Hosting und Server-Protokolle" }}{{ $text = replaceRE `^## .*` "## Diese Webseite" $text 1 }}{{ end }}
+    {{- $page.RenderString (dict "display" "block") $text }}
+  {{- end }}
+  {{- end }}
+  </div>
+</article>
+{{ end }}

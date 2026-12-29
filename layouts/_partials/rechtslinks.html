@@ -1,0 +1,14 @@
+{{- /* The legal links for the foot: the product's own pages where it has
+       them (content/<product>-*.md with "seite"), else those of Kalkar IT.
+       Takes the page, returns a list of name and url. */ -}}
+{{- $seite := .Params.seite | default .RelPermalink -}}
+{{- $links := slice -}}
+{{- range where site.RegularPages "Params.seite" $seite }}
+  {{- if .Params.recht }}{{ $links = $links | append (dict "name" (.Params.linkname | default .Title) "url" .RelPermalink) }}{{ end }}
+{{- end -}}
+{{- if not $links }}
+  {{- range slice "impressum" "datenschutz" }}
+    {{- with site.GetPage . }}{{ $links = $links | append (dict "name" .Title "url" .RelPermalink) }}{{ end }}
+  {{- end -}}
+{{- end -}}
+{{- return $links -}}

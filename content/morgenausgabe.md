@@ -56,4 +56,4 @@ screens:
 ## Kontakt
 
 Fragen, Fehler, Wünsche: [hi@kalkar-it.de](mailto:hi@kalkar-it.de). Wie die
-App mit Daten umgeht, steht unter [Datenschutz](/datenschutz/#morgenausgabe).
+App mit Daten umgeht, steht unter [Datenschutz](/morgenausgabe/datenschutz/).

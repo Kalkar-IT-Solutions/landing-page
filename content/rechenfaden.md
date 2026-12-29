@@ -71,4 +71,4 @@ more:
 
 Fragen, Fehler, Wünsche: [hi@kalkar-it.de](mailto:hi@kalkar-it.de) oder im
 [öffentlichen Repository](https://github.com/regetskcob/rechenfaden/issues).
-Wie die App mit Daten umgeht, steht unter [Datenschutz](/datenschutz/#rechenfaden).
+Wie die App mit Daten umgeht, steht unter [Datenschutz](/rechenfaden/datenschutz/).

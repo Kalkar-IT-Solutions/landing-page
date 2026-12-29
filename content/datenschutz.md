@@ -45,7 +45,7 @@ Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie mit 
 
 Um Missbrauch zu begrenzen, verarbeitet der Server Ihre IP-Adresse kurz; gespeichert wird nur ein Hash daraus, mit dem die Anfragen der letzten Stunde gezählt werden (höchstens 5 pro Absender). Ein für Menschen unsichtbares Feld und die Zeit, die das Formular geöffnet war, helfen, automatisch gesendete Anfragen zu erkennen; beides wird nicht gespeichert.
 
-## Kalkar Kompakt
+## Kalkar Kompakt {#kalkar-kompakt}
 
 Kalkar Kompakt bündelt Termine, Warnungen, Wetter, Verkehr und weitere
 Informationen für Kalkar und seine Ortsteile, als App für iPhone, iPad und
@@ -83,7 +83,8 @@ begrenzen (höchstens 5 Meldungen pro Gerät und 10 pro Adresse am Tag).
 Bestätigte Meldungen sind für alle sichtbar. Melden Sie den Eintrag eines
 anderen als unangemessen, speichern wir auf dieselbe Weise den Hash Ihrer
 Gerätenummer, den der IP-Adresse und den gewählten Grund (höchstens 10 pro
-Gerät und 20 pro Adresse am Tag). Rechtsgrundlage ist Art. 6
+Gerät und 20 pro Adresse am Tag). Was in Meldungen stehen darf, regeln die
+[Nutzungsregeln](/kompakt/nutzungsregeln/). Rechtsgrundlage ist Art. 6
 Abs. 1 lit. f DSGVO. Auf Wunsch löschen wir Ihre Meldungen; schreiben Sie
 dazu an [hi@kalkar-it.de](mailto:hi@kalkar-it.de).
 
@@ -95,7 +96,7 @@ Sie sie einschalten und Mitteilungen erlauben. Den Standort fragt Kalkar
 Kompakt nicht ab. Es gibt keine Cookies, keine Analyse und keine Werbung.
 Löschen Sie die App oder die Websitedaten, sind auch diese Angaben weg.
 
-## Kundenportal
+## Kundenportal {#kundenportal}
 
 Das Kundenportal ist ein Werkzeug, mit dem unsere Kundinnen und Kunden die Inhalte
 ihrer Webseiten selbst pflegen, im Browser unter
