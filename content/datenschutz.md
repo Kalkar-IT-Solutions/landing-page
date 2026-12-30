@@ -95,8 +95,10 @@ ihrer Quellen mitschicken, Ihren Ortsteil, Ihre Straße und die Abfuhrtermine
 dort nur, wenn Sie das eigens einschalten; vorher zeigt Ihnen die App, was darin
 steht. Dafür merkt sie sich auf Ihrem Gerät höchstens einen Tag lang ihre
 letzten Schritte, ohne Ihre Eingaben; auch das erhalten wir nur, wenn Sie es
-anhängen. Aus Bildern und Videos entfernt sie Aufnahmeort und Kameradaten, und
-Sie können Stellen auf Bildern schwärzen; dann verlassen sie Ihr Gerät nicht.
+anhängen. Ebenso können Sie Berichte des Systems über Abstürze und Hänger der
+App anhängen; sie nennen Stellen im Programm, keine Inhalte. Aus Bildern und
+Videos entfernt sie Aufnahmeort und Kameradaten, und Sie können Stellen auf
+Bildern schwärzen; dann verlassen sie Ihr Gerät nicht.
 Die App erzeugt einen zufälligen Schlüssel, mit dem nur Ihr Gerät Ihre Meldungen
 und unsere Antworten abrufen kann; bei uns liegt davon nur ein Prüfwert. Haben
 Sie etwas gemeldet, fragt die App ab und zu nach, ob es Neues dazu gibt. Anders
@@ -195,7 +197,9 @@ Systemversion und Sprache. Ihre Quellen und was Sie lesen gehen nur mit, wenn
 Sie das im Diagnosepaket einschalten; vorher zeigt Ihnen die App, was darin
 steht. Dafür merkt sie sich auf Ihrem Gerät höchstens einen Tag lang ihre
 letzten Schritte, ohne Ihre Eingaben; auch das erhalten wir nur, wenn Sie es
-anhängen. Aus Bildern und Videos entfernt sie Aufnahmeort und Kameradaten, und Sie
+anhängen. Ebenso können Sie Berichte des Systems über Abstürze und Hänger der
+App anhängen; sie nennen Stellen im Programm, keine Inhalte. Aus Bildern und
+Videos entfernt sie Aufnahmeort und Kameradaten, und Sie
 können Stellen auf Bildern schwärzen; dann verlassen sie Ihr Gerät nicht. Die
 App erzeugt einen zufälligen Schlüssel, mit dem nur Ihr Gerät Ihre Meldungen und
 unsere Antworten abrufen kann; bei uns liegt davon nur ein Prüfwert. Haben Sie
@@ -305,7 +309,9 @@ Zustand der App, die Meldungen Ihres Lasermessgeräts mit den Messwerten und das
 geöffnete Blatt mitschicken, das Blatt nur, wenn Sie es eigens einschalten.
 Vorher zeigt Ihnen die App, was darin steht. Dafür merkt sie sich auf Ihrem
 Gerät höchstens einen Tag lang ihre letzten Schritte, ohne Ihre Eingaben; auch
-das erhalten wir nur, wenn Sie es anhängen. Aus Bildern und Videos entfernt sie
+das erhalten wir nur, wenn Sie es anhängen. Ebenso können Sie Berichte des
+Systems über Abstürze und Hänger der App anhängen; sie nennen Stellen im
+Programm, keine Inhalte. Aus Bildern und Videos entfernt sie
 Aufnahmeort und Kameradaten, und Sie können Stellen auf Bildern schwärzen; dann verlassen sie Ihr Gerät nicht. Die
 App erzeugt einen zufälligen Schlüssel, mit dem nur Ihr Gerät Ihre Meldungen und
 unsere Antworten abrufen kann; bei uns liegt davon nur ein Prüfwert. Haben Sie
