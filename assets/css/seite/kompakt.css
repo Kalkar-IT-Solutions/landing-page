@@ -1,32 +1,87 @@
-/* Kalkar Kompakt: the brick red of the app, a street and a week. */
-.seite-kompakt { --grund: #fff; --schrift: #24120c; --knopf: #a2452c; --knopf-schrift: #fff; --titel: "Mona Breit", "Mona", sans-serif; --dick: 900; --eng: -.02em; --hoch: 1.04; --blatt-rund: 18px; background: #f6e7e1; }
-.strasse { position: relative; display: grid; justify-items: center; padding: clamp(20px, 3vw, 44px) var(--rand) 0; text-align: center; }
-.worte { display: grid; justify-items: center; }
-.strasse h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); max-width: 18ch; } .strasse .text { margin: 16px 0 18px; font-size: 1.1875rem; max-width: 46ch; } .wege { justify-content: center; }
-.kk-townhall { width: auto; max-width: 84vw; height: clamp(200px, 34vh, 340px); margin-top: 20px; }
-/* The bins stand on the pavement in front of the town hall, their names on it. */
-.reihe { display: flow-root; padding: 0 0 30px; background: #24120c; color: #f6e7e1; }
-.reihe .figuren { position: relative; isolation: isolate; display: flex; justify-content: center; gap: clamp(2px, 4vw, 64px); margin-top: -76px; padding: 0 var(--rand) 16px; color: #24120c; }
-.reihe .figuren::before { content: ""; position: absolute; z-index: -1; inset: 76px 0 0; background: #d9c4ba; border-top: 6px solid #24120c; }
-.figuren button { flex: 1 1 0; min-width: 0; max-width: 130px; padding: 0; display: grid; grid-template-columns: 100%; justify-items: center; gap: 12px; }
-.figuren svg { width: min(82px + 2.4vw, 100%); height: auto; overflow: visible; transition: transform .2s; }
-.figuren button:hover svg, .figuren [aria-pressed="true"] svg { transform: translateY(-14px) rotate(-3deg); }
-.figuren span { font-size: clamp(.8125rem, 1.3vw, 1rem); padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
-.figuren [aria-pressed="true"] span { background: #e8906f; color: #24120c; font-weight: 600; }
-.reihe .sagt { padding: 20px var(--rand) 0; min-height: 4.4em; text-align: center; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); text-wrap: balance; }
-.woche { background: #fff; padding: 0 var(--rand); }
-.tag { padding: 32px 0 0; overflow: hidden; }
-.wann { display: inline-block; background: #a2452c; color: #fff; font-weight: 600; padding: 6px 14px; border-radius: 6px 6px 0 0; margin-bottom: 0; }
-.wort { border-top: 4px solid #a2452c; padding: 18px 0 6px; }
-.tag h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); margin-bottom: 10px; } .mehr { color: #9a4129; }
-.tag .bild { width: min(300px, 82%); margin: 14px auto 0; height: 430px; clip-path: inset(-20px -40px 0); }
-.tag .bild figcaption { bottom: 0; }
-@media (min-width: 900px) { .woche { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr auto; } .tag { display: grid; grid-row: 1 / 4; grid-template-rows: subgrid; padding-top: 64px; } .tag .wort { padding-right: 32px; } .wann { justify-self: start; } .tag:nth-child(2) .wann { background: #24120c; } }
-.preis { background: #a2452c; color: #fff; padding: clamp(44px, 6vw, 84px) var(--rand); display: grid; justify-items: center; text-align: center; gap: 16px; } .preis h2 { font-size: clamp(2rem, 4.6vw, 4rem); } .preis > p { max-width: 56ch; }
-.preis .knopf { background: #fff; color: #a2452c; } .preis .fakten { font-size: .9375rem; }
-.hilfe { max-width: 900px; margin: 0 auto; }
+/* Kalkar Kompakt: a day on the market of Kalkar, from the morning to the lit
+   windows. Colours of the store pictures and the brick red of the app. The sky
+   runs through all sections: paper, evening sun, water, night. */
+.seite-kompakt { --grund: #fffaf2; --schrift: #2b1710; --knopf: #a2452c; --knopf-schrift: #fff; --titel: "Mona Breit", "Mona", sans-serif; --dick: 900; --eng: -.02em; --hoch: 1.05; --blatt-rund: 28px; --nacht: #1d2238; --pflaster: #cdbb9f; background: #fbeedb; }
+.leiste { background: #f9dcb2; }
+.lauf { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(#f9dcb2, #fbeedb 900px); }
+.wege { gap: 8px 26px; }
+
+/* Behind houses, words and water; js/kompakt.js moves it. */
+.sonne { position: absolute; z-index: -1; left: 0; top: 0; width: clamp(130px, 15vw, 230px); aspect-ratio: 1; margin: calc(clamp(130px, 15vw, 230px) / -2); border-radius: 50%; background: #fff3d6; box-shadow: 0 0 0 clamp(18px, 2.4vw, 38px) rgb(255 243 214 / .35); will-change: transform; }
+.lauf:not(.laeuft) .sonne { display: none; }
+
+.markt { position: relative; }
+.worte { position: relative; z-index: 1; display: grid; justify-items: center; padding: clamp(24px, 4vw, 56px) var(--rand) 0; text-align: center; }
+.worte h1 { font-size: clamp(2.35rem, 5.6vw, 5rem); max-width: 15ch; }
+.worte .text { margin: 18px 0 22px; font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.45; max-width: 44ch; }
+.worte .wege, .preis .wege { justify-content: center; }
+.platz { position: relative; display: grid; justify-items: center; align-items: end; margin-top: clamp(20px, 3vw, 40px); }
+.platz > * { grid-area: 1 / 1; }
+.zeile { display: block; width: 100%; height: clamp(170px, 24vw, 330px); }
+.kk-townhall { position: relative; width: auto; height: clamp(236px, 32vw, 440px); max-width: 92vw; }
+.fenster { fill: #55505a; stroke: #f6ead4; stroke-width: 5; }
+
+/* The bins at the kerb. */
+.reihe { position: relative; display: flow-root; overflow: visible; padding: 0 0 34px; background: linear-gradient(#a8936f 0 5px, var(--pflaster) 5px); }
+.figuren { display: flex; justify-content: center; gap: clamp(2px, 4vw, 64px); margin-top: -58px; padding: 0 var(--rand); }
+.figuren button { flex: 1 1 0; min-width: 0; max-width: 130px; padding: 0; display: grid; grid-template-columns: 100%; justify-items: center; gap: 10px; }
+.figuren svg { width: min(78px + 2vw, 100%); height: auto; overflow: visible; transition: transform .2s; }
+.figuren button:hover svg, .figuren [aria-pressed="true"] svg { transform: translateY(-12px) rotate(-3deg); }
+.figuren span { font-size: clamp(.8125rem, 1.3vw, 1rem); padding: 5px 12px; border-radius: 99px; white-space: nowrap; }
+.figuren [aria-pressed="true"] span { background: #a2452c; color: #fff; font-weight: 600; }
+.reihe .sagt { padding: 18px var(--rand) 0; min-height: 4.4em; max-width: 60ch; margin: 0 auto; text-align: center; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); text-wrap: balance; }
 .tonne { fill: var(--farbe); }
 .rand, .deckel { fill: color-mix(in srgb, var(--farbe) 86%, #000); }
 .rad { fill: #26211f; }
 .figuren .licht { fill: none; stroke: #000; stroke-opacity: .14; stroke-width: 3; }
 
+.halt { display: grid; gap: 40px; padding: clamp(72px, 9vw, 140px) var(--rand) 0; }
+.halt h2 { font-size: clamp(2rem, 4.2vw, 3.9rem); margin-bottom: 16px; }
+.halt .wort > p:not(.wann) { font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.45; max-width: 34ch; text-wrap: pretty; }
+.wann { font-weight: 600; color: #8f3a24; margin-bottom: 10px; }
+.mehr { color: #8f3a24; }
+.bilder { display: flex; justify-content: center; gap: clamp(12px, 2vw, 28px); }
+.bilder .bild { flex: 0 1 320px; min-width: 0; }
+.bilder .bild + .bild { margin-top: clamp(28px, 5vw, 72px); }
+
+/* The river: the far bank in the sun, then water that darkens into the night. */
+.rhein { position: relative; }
+.rhein::before { content: ""; position: absolute; z-index: -2; inset: 0 0 var(--flut); background: linear-gradient(#fbeedb, #f9d9a4 45%, #f0a56b 88%, #ea8e5c); }
+.rhein { --flut: clamp(300px, 34vw, 460px); padding-bottom: calc(var(--flut) * .55); }
+.fluss { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: var(--flut); }
+.ufer { position: absolute; left: 0; bottom: 100%; width: 100%; height: clamp(96px, 11vw, 160px); margin-bottom: -2px; }
+.fern { fill: #a8614a; } .weiden { fill: #7d4438; } .bruecke path { fill: none; stroke: #7d4438; }
+.wasser { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#d9805a, #a85f58 22%, #5d4560 58%, var(--nacht)); }
+.wasser i { position: absolute; height: 5px; border-radius: 9px; background: #ffd9a0; opacity: .5; }
+.wasser i:nth-of-type(1) { left: 24%; top: 12%; width: 17%; } .wasser i:nth-of-type(2) { left: 29%; top: 21%; width: 9%; } .wasser i:nth-of-type(3) { left: 20%; top: 31%; width: 13%; opacity: .35; } .wasser i:nth-of-type(4) { left: 62%; top: 26%; width: 11%; opacity: .2; } .wasser i:nth-of-type(5) { left: 30%; top: 44%; width: 7%; opacity: .2; }
+.schiff { position: absolute; left: 0; top: 9%; width: clamp(170px, 21vw, 320px); animation: fahrt 90s linear infinite; }
+@keyframes fahrt { from { transform: translateX(-110%); } to { transform: translateX(105vw); } }
+.rhein .bild .geraet ~ figcaption { color: #fff3e2; }
+
+/* The evening: moon, then the lane whose windows come on. */
+.abend { position: relative; isolation: isolate; color: #fdf1e0; background: var(--nacht); padding-top: clamp(56px, 7vw, 110px); padding-bottom: clamp(48px, 6vw, 90px); }
+.abend .wann { color: #ffcf8a; } .abend .mehr { color: #ffd9a3; }
+.mond { position: absolute; z-index: -1; right: 12%; top: clamp(20px, 5vw, 80px); width: clamp(54px, 6vw, 92px); aspect-ratio: 1; border-radius: 50%; background: #fdf1d3; box-shadow: 0 0 0 14px rgb(253 241 211 / .08), -34vw 60px 0 calc(clamp(54px, 6vw, 92px) / -2 + 2px) #fdf1d3, -52vw -10px 0 calc(clamp(54px, 6vw, 92px) / -2 + 1.5px) #fdf1d3, -20vw 170px 0 calc(clamp(54px, 6vw, 92px) / -2 + 1.5px) #fdf1d3, 6vw 210px 0 calc(clamp(54px, 6vw, 92px) / -2 + 2px) #fdf1d3; }
+.gasse { background: var(--nacht); height: clamp(190px, 25vw, 380px); }
+.gasse path { filter: brightness(.5) saturate(.8); }
+.gasse .fenster { fill: #232842; stroke: #6d6671; transition: fill .5s calc(var(--n) * .11s); }
+.gasse .fenster.an { fill: #ffd98f; stroke: #d8b98a; }
+.gasse.dunkel .fenster.an { fill: #232842; }
+
+.preis { position: relative; background: linear-gradient(#5f5663 0 5px, #453d4c 5px); color: #fdf1e0; padding: clamp(48px, 6vw, 92px) var(--rand); display: grid; justify-items: center; text-align: center; gap: 18px; }
+.preis h2 { font-size: clamp(2.1rem, 4.8vw, 4.4rem); } .preis > p { max-width: 54ch; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); }
+.preis .knopf { background: #ffd98f; color: #2b1710; } .preis .fakten { font-size: 1rem; }
+.hilfe { max-width: 900px; margin: 0 auto; }
+
+@media (min-width: 900px) {
+  .halt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 0 clamp(48px, 6vw, 96px); padding-left: max(var(--rand), calc(50vw - 580px)); padding-right: max(var(--rand), calc(50vw - 580px)); }
+  .morgen, .rhein { grid-template-columns: 1fr minmax(0, 640px); }
+  .rhein .wort { align-self: start; padding-top: 24px; }
+  .rhein .bilder { padding-top: 60px; }
+  .abend { grid-template-columns: minmax(0, 640px) 1fr; } .abend .bilder { order: -1; }
+}
+@media (max-width: 899px) {
+  .rhein { --flut: 330px; } .bilder .bild { flex-basis: 260px; }
+  .morgen .bild { flex-basis: 290px; }
+}
+@media (prefers-reduced-motion: reduce) { .schiff { animation: none; transform: translateX(58vw); } .fenster, .figuren svg { transition: none !important; } }

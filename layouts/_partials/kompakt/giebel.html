@@ -1,0 +1,13 @@
+{{- /* A row of the stepped gables of the market, as in the pictures of the
+       stores: haeuser as [x, width, height] on the ground line y, zufall shifts
+       which windows are lit (class "an", css/seite/kompakt.css). */ -}}
+{{- $y := .y -}}{{- $zufall := .zufall | default 0 -}}
+{{- $farben := slice (slice "#c98a5e" "#8f5a3a") (slice "#b9654a" "#7d3f2e") (slice "#a9b39a" "#6f7d63") (slice "#d8b182" "#9a6f48") (slice "#e3cfa8" "#a58a62") -}}
+{{- range $i, $h := .haeuser }}
+{{- $x := index $h 0 }}{{ $w := index $h 1 }}{{ $hoch := index $h 2 }}{{ $f := index $farben (mod (add $i $zufall) 5) }}
+{{- $sx := div (float $w) 9 }}{{ $sy := mul $w 0.13 }}{{ $oben := sub $y $hoch }}
+<path d="M{{ $x }} {{ $y }}V{{ $oben }}{{ range seq 4 }}h{{ printf "%.1f" $sx }}v-{{ printf "%.1f" $sy }}{{ end }}h{{ printf "%.1f" $sx }}{{ range seq 4 }}v{{ printf "%.1f" $sy }}h{{ printf "%.1f" $sx }}{{ end }}V{{ $y }}z" fill="{{ index $f 0 }}" stroke="{{ index $f 1 }}" stroke-width="5" stroke-linejoin="round"/>
+{{- range $r := seq 0 (sub (int (div $hoch 104)) 1) }}{{ range $s := seq 0 2 }}
+<rect class="fenster{{ if lt (mod (add (mul $r 5) (mul $s 3) (mul $i 2) $zufall) 7) 4 }} an{{ end }}" style="--n:{{ mod (add (mul $i 7) (mul $r 3) (mul $s 5)) 12 }}" x="{{ printf "%.1f" (add $x (mul $w (add 0.14 (mul $s 0.27)))) }}" y="{{ add $oben 28 (mul $r 104) }}" width="{{ printf "%.1f" (mul $w 0.18) }}" height="58" rx="4"/>
+{{- end }}{{ end }}
+{{- end }}

@@ -10,11 +10,13 @@ ordner: kompakt
 vorschau: h-start
 
 # The web app itself (the Flutter build of kalkar-kompakt, see
-# .github/workflows/pages.yml), and the public TestFlight link (group „Beta“).
+# .github/workflows/pages.yml), the public TestFlight link (group „Beta“) and the
+# open test on Google Play.
 knopf: { text: Web-App öffnen, link: app/ }
 zweiter: { text: Beta für iPhone und iPad, link: "https://testflight.apple.com/join/KFKCDTay" }
+dritter: { text: Beta für Android, link: "https://play.google.com/store/apps/details?id=de.kalkarit.kompakt" }
 
-farbe: "#f6e7e1"
+farbe: "#f9dcb2"
 
 auftakt:
   satz: Welche Tonne muss morgen raus?
@@ -31,13 +33,13 @@ motiv:
 
 wand:
   - form: handy
-    tag: Dienstag, 19 Uhr
+    tag: Morgens auf dem Markt
     satz: Straße eingeben, fertig.
     text: Du siehst die nächsten Abfuhren und schaltest die Erinnerung für den Vorabend ein.
     mehr: Die Termine für 2026 und 2027 sind schon drin. Du kannst sie auch in deinen Kalender übernehmen.
     bilder: [{ name: h-abfall, alt: "Die nächsten Abfuhren und der Schalter für die Erinnerung am Vorabend" }]
   - form: handy
-    tag: Donnerstag, nach dem Regen
+    tag: Nachmittags am Rhein
     satz: Was der Rhein gerade macht.
     text: Pegel in Rees und Emmerich, Warnungen für den Kreis Kleve und das Wetter. Auf der Karte findest du, wohin der Ausflug geht.
     mehr: Die Daten kommen vom Deutschen Wetterdienst, von NINA und Pegelonline. Auf der Karte stehen auch Haltestellen mit den nächsten Abfahrten, Parkplätze und Sperrungen.
@@ -55,7 +57,7 @@ wand:
 
 preis:
   titel: Für alle in Kalkar frei.
-  text: Im Browser geht es sofort los, für iPhone und iPad gibt es eine Beta, Android folgt. Kein Konto, keine Werbung, keine Nutzungsanalyse.
+  text: Im Browser geht es sofort los, für iPhone, iPad und Android gibt es eine Beta. Kein Konto, keine Werbung, keine Nutzungsanalyse.
 
 ---
 
@@ -64,6 +66,7 @@ preis:
 - **Falsche Angabe gefunden:** In der App melden, das geht ohne Anmeldung. Andere bestätigen, dann erscheint es für alle.
 - **Straße für den Abfallkalender ändern:** in der App unter Abfall › Straße und Bezirk.
 - **Beta auf dem iPhone:** Der Link öffnet TestFlight, Apples App für Testversionen. Von dort installierst du Kalkar Kompakt.
+- **Beta auf Android:** Der Link öffnet Google Play. Dort nimmst du am offenen Test teil und installierst die App wie jede andere.
 
 ## Kontakt
 

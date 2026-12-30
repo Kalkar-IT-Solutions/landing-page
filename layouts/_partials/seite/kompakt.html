@@ -1,22 +1,56 @@
-{{- /* Kalkar Kompakt: the street in front of the town hall, bins at the kerb,
-       and below it a week in Kalkar with one feature per day. */ -}}
+{{- /* Kalkar Kompakt: one day in Kalkar, in the scene of the store pictures. In
+       the morning the bins stand on the market, in the afternoon the sun goes
+       down behind the Rhine, in the evening the gables light up. The sun goes
+       along with the reader (js/kompakt.js); without the script it stands low
+       over the river. */ -}}
 {{- $p := .Params -}}{{- $o := $p.ordner -}}
-<section class="strasse">
-  <div class="worte">
-    <h1>{{ $p.auftakt.satz }}</h1>
-    <p class="text">{{ $p.auftakt.text }}</p>
-    {{ partial "produkt/knoepfe.html" . }}
-  </div>
-  {{ partial "kompakt/town-hall-farbig.html" . }}
-</section>
-{{ partial "produkt/motiv/reihe.html" (dict "m" $p.motiv "ordner" $o) }}
-<div class="woche">
-  {{- range $i, $k := $p.wand }}
-  <section class="feature tag">
-    <p class="wann">{{ .tag }}</p>
-    <div class="wort">{{ partial "seite/feature.html" (dict "k" $k "i" $i) }}</div>
-    {{ partial "produkt/bild.html" (dict "ordner" $o "bild" (index .bilder 0) "sizes" "320px") }}
+{{- $morgen := index $p.wand 0 -}}{{- $rhein := index $p.wand 1 -}}{{- $abend := index $p.wand 2 -}}
+<div class="lauf" data-lauf>
+  <div class="sonne" aria-hidden="true"></div>
+  <section class="markt">
+    <div class="worte">
+      <h1>{{ $p.auftakt.satz }}</h1>
+      <p class="text">{{ $p.auftakt.text }}</p>
+      {{ partial "produkt/knoepfe.html" . }}
+    </div>
+    <div class="platz">
+      <svg class="zeile" viewBox="0 0 2400 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        {{ partial "kompakt/giebel.html" (dict "y" 560 "zufall" 1 "haeuser" (slice (slice -20 210 300) (slice 192 230 380) (slice 424 205 330) (slice 631 215 410) (slice 848 130 320) (slice 1422 130 330) (slice 1554 220 400) (slice 1776 205 320) (slice 1983 215 390) (slice 2200 220 310))) }}
+      </svg>
+      {{ partial "kompakt/town-hall-farbig.html" . }}
+    </div>
+    {{ partial "produkt/motiv/reihe.html" (dict "m" $p.motiv "ordner" $o) }}
   </section>
-  {{- end }}
+
+  <section class="feature halt morgen">
+    <div class="wort"><p class="wann">{{ $morgen.tag }}</p>{{ partial "seite/feature.html" (dict "k" $morgen "i" 0) }}</div>
+    <div class="bilder">{{ range $morgen.bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "340px") }}{{ end }}</div>
+  </section>
+
+  <section class="feature halt rhein">
+    <div class="wort"><p class="wann">{{ $rhein.tag }}</p>{{ partial "seite/feature.html" (dict "k" $rhein "i" 1) }}</div>
+    <div class="bilder">{{ range $rhein.bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "340px") }}{{ end }}</div>
+    {{- /* The far bank with the bridge between Kalkar and Rees, the water, a barge. */}}
+    <div class="fluss" aria-hidden="true">
+      <svg class="ufer" viewBox="0 0 2400 200" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <path class="fern" d="M0 200v-34c200-14 380-4 560-10s420-16 700-8 520 2 720-4 300 2 420-2v58z"/>
+        <g class="bruecke"><path d="M1180 158H2400" stroke-width="7"/><path d="M1560 200V30M1586 200V30M1960 200V30M1986 200V30" stroke-width="7"/><path d="M1573 40L1330 156M1573 74L1400 156M1573 108L1470 156M1573 40L1773 152M1573 74L1730 156M1573 108L1680 156M1973 40L1773 152M1973 74L1816 156M1973 108L1866 156M1973 40L2216 156M1973 74L2146 156M1973 108L2076 156" stroke-width="2.5"/></g>
+        <g class="weiden">{{ range slice 90 170 262 520 610 860 }}<path d="M{{ . }} 170c-2-14-3-20-3-30h12c0 10-1 16-3 30z"/><ellipse cx="{{ add . 3 }}" cy="124" rx="25" ry="21"/>{{ end }}</g>
+      </svg>
+      <div class="wasser">
+        <svg class="schiff" viewBox="0 0 420 70" focusable="false"><path fill="#3a2a2c" d="M0 40h404l16-12-14 36H16z"/><path fill="#a2452c" d="M14 56h396l-4 8H18z"/><path fill="#fbeedb" d="M26 12h62v28H26z"/><path fill="#3a2a2c" d="M34 18h12v10H34zM52 18h12v10H52zM70 18h12v10H70zM40 0h4v12h-4z"/><path fill="#7d3f2e" d="M112 28h262v12H112z"/></svg>
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature halt abend">
+    <div class="wort"><p class="wann">{{ $abend.tag }}</p>{{ partial "seite/feature.html" (dict "k" $abend "i" 2) }}</div>
+    <div class="bilder">{{ range $abend.bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "340px") }}{{ end }}</div>
+    <div class="mond" aria-hidden="true"></div>
+  </section>
+  <svg class="zeile gasse" data-gasse viewBox="0 0 2400 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    {{ partial "kompakt/giebel.html" (dict "y" 560 "zufall" 3 "haeuser" (slice (slice -40 220 330) (slice 182 205 400) (slice 389 230 310) (slice 621 210 420) (slice 833 225 350) (slice 1060 205 300) (slice 1267 220 410) (slice 1489 210 330) (slice 1701 230 390) (slice 1933 205 310) (slice 2140 225 400) (slice 2367 210 330))) }}
+  </svg>
 </div>
 <section class="preis" id="preis"><h2>{{ $p.preis.titel }}</h2><p>{{ $p.preis.text }}</p>{{ partial "produkt/knoepfe.html" . }}<p class="fakten">{{ $p.auftakt.fakten }}</p></section>
