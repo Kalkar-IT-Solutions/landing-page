@@ -84,6 +84,32 @@ Gerät und 20 pro Adresse am Tag). Was in Meldungen stehen darf, regeln die
 Abs. 1 lit. f DSGVO. Auf Wunsch löschen wir Ihre Meldungen; schreiben Sie
 dazu an [hi@kalkar-it.de](mailto:hi@kalkar-it.de).
 
+**Feedback aus der App.** Schicken Sie uns in den Einstellungen unter „Feedback
+geben“ einen Fehler, einen Wunsch oder eine Frage, erhalten wir Ihren Text, die
+Bilder und Videos, die Sie anhängen, sowie Version der App, Gerätemodell,
+Systemversion und Sprache. Im Diagnosepaket können Sie den Zustand der App und
+ihrer Quellen mitschicken, Ihren Ortsteil, Ihre Straße und die Abfuhrtermine
+dort nur, wenn Sie das eigens einschalten; vorher zeigt Ihnen die App, was darin
+steht. Dafür merkt sie sich auf Ihrem Gerät höchstens einen Tag lang ihre
+letzten Schritte, ohne Ihre Eingaben; auch das erhalten wir nur, wenn Sie es
+anhängen. Aus Bildern und Videos entfernt sie Aufnahmeort und Kameradaten, und
+Sie können Stellen auf Bildern schwärzen; dann verlassen sie Ihr Gerät nicht.
+Die App erzeugt einen zufälligen Schlüssel, mit dem nur Ihr Gerät Ihre Meldungen
+und unsere Antworten abrufen kann; bei uns liegt davon nur ein Prüfwert. Haben
+Sie etwas gemeldet, fragt die App ab und zu nach, ob es Neues dazu gibt. Anders
+als die Einträge unter „Mitmachen“ sieht Ihr Feedback niemand außer uns.
+
+Wir nutzen es, um Ihnen zu antworten und die App zu verbessern (Art. 6 Abs. 1
+lit. f DSGVO). Es liegt bei Supabase in Frankfurt am Main und in einem nicht
+öffentlichen Bereich von GitHub (GitHub, Inc., USA), wo wir es bearbeiten;
+dorthin können Daten gelangen. Gegen Missbrauch speichert der Server höchstens
+zwei Tage lang einen Prüfwert Ihrer IP-Adresse, nicht die Adresse selbst. Ist
+eine Meldung abgeschlossen, löschen wir Anhänge vier Wochen und die ganze Meldung
+ein halbes Jahr nach dem letzten Schritt, etwa einer Antwort oder der Version mit
+der Änderung. Eine offene Meldung löschen wir, wenn ein Jahr lang nichts dazu
+passiert ist. Sie können jede Meldung jederzeit selbst in der App löschen. Am
+Server verschwindet sie sofort, bei GitHub in der Regel innerhalb eines Tages.
+
 **Auf Ihrem Gerät.** Ihr Ortsteil, Ihr Abfuhrbezirk, gemerkte Termine,
 ausgeblendete Einträge und die Gerätenummer liegen nur auf Ihrem Gerät: im
 Speicher der App oder Ihres Browsers (localStorage). Die Erinnerung an die
@@ -127,8 +153,8 @@ Servern Dritter, setzt keine Cookies und enthält keine Analyse.
 Morgenausgabe ist ein RSS-Reader für iPhone, iPad und Mac mit einer
 Erweiterung für Safari. Die App braucht kein Konto, und es gibt keine
 Analyse-, Werbe- oder Tracking-Dienste. Daten erhalten wir nur, wenn Sie uns
-eine Quelle vorschlagen oder melden, und technisch notwendig, wenn die App
-den Themenkatalog für „Entdecken“ lädt.
+Feedback schicken oder eine Quelle vorschlagen oder melden, und technisch
+notwendig, wenn die App den Themenkatalog für „Entdecken“ lädt.
 
 **Feeds und Beiträge.** Die App ruft die Feeds und, wenn Sie den Volltext
 wünschen, die Beitragsseiten direkt bei den Seiten ab, die Sie abonniert
@@ -159,6 +185,31 @@ Hashes löschen wir automatisch, spätestens am folgenden Tag.
 Rechtsgrundlage ist unser berechtigtes Interesse an einem gepflegten Katalog und
 am Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO).
 
+**Feedback aus der App.** Schicken Sie uns unter Einstellungen, „Feedback
+geben“ einen Fehler, einen Wunsch oder eine Frage, erhalten wir Ihren Text, die
+Bilder und Videos, die Sie anhängen, sowie Version der App, Gerätemodell,
+Systemversion und Sprache. Ihre Quellen und was Sie lesen gehen nur mit, wenn
+Sie das im Diagnosepaket einschalten; vorher zeigt Ihnen die App, was darin
+steht. Dafür merkt sie sich auf Ihrem Gerät höchstens einen Tag lang ihre
+letzten Schritte, ohne Ihre Eingaben; auch das erhalten wir nur, wenn Sie es
+anhängen. Aus Bildern und Videos entfernt sie Aufnahmeort und Kameradaten, und Sie
+können Stellen auf Bildern schwärzen; dann verlassen sie Ihr Gerät nicht. Die
+App erzeugt einen zufälligen Schlüssel, mit dem nur Ihr Gerät Ihre Meldungen und
+unsere Antworten abrufen kann; bei uns liegt davon nur ein Prüfwert. Haben Sie
+etwas gemeldet, fragt die App ab und zu nach, ob es Neues dazu gibt.
+
+Wir nutzen die Meldung, um Ihnen zu antworten und die App zu verbessern
+(Art. 6 Abs. 1 lit. f DSGVO). Sie liegt bei Supabase in Frankfurt am Main und in
+einem nicht öffentlichen Bereich von GitHub (GitHub, Inc., USA), wo wir sie
+bearbeiten; dorthin können Daten gelangen. Gegen Missbrauch speichert der Server
+höchstens zwei Tage lang einen Prüfwert Ihrer IP-Adresse, nicht die Adresse
+selbst. Ist eine Meldung abgeschlossen, löschen wir Anhänge vier Wochen und die
+ganze Meldung ein halbes Jahr nach dem letzten Schritt, etwa einer Antwort oder
+der Version mit der Änderung. Eine offene Meldung löschen wir, wenn ein Jahr lang
+nichts dazu passiert ist. Sie können jede Meldung jederzeit selbst in der App
+löschen. Am Server verschwindet sie sofort, bei GitHub in der Regel innerhalb
+eines Tages.
+
 **Abgleich.** Schalten Sie den iCloud-Abgleich ein, speichert die App Ihre
 Quellen und den Lesestand in Ihrer privaten iCloud-Datenbank bei Apple; wir
 haben darauf keinen Zugriff. Für den Abgleich mit FreshRSS, Miniflux oder
@@ -188,8 +239,36 @@ ohne Angaben zu Ihrer Person weiter.
 ## Blende {#blende}
 
 Blende arbeitet mit der Fotomediathek auf Ihrem Gerät. Die App braucht kein
-Konto und schickt uns keine Daten: Wir betreiben dafür keinen Server, und es
-gibt keine Analyse-, Werbe- oder Tracking-Dienste.
+Konto, und von sich aus schickt sie uns nichts. Es gibt keine Analyse-, Werbe-
+oder Tracking-Dienste. Daten erhalten wir nur, wenn Sie uns Feedback schicken.
+
+**Feedback aus der App.** Schicken Sie uns unter „Feedback geben“ einen Fehler,
+einen Wunsch oder eine Frage, erhalten wir Ihren Text, die Bilder und Videos,
+die Sie anhängen, sowie Version der App, Gerätemodell, Systemversion und
+Sprache. Im Diagnosepaket können Sie außerdem die Zahl Ihrer Fotos, den Stand
+der Analyse und Absturzberichte mitschicken, dazu Kamera, Belichtung und
+Bearbeitung des geöffneten Fotos, wenn Sie das eigens einschalten; das Foto
+selbst, Personen, Orte und Dateinamen sind nie dabei. Vorher zeigt Ihnen die
+App, was darin steht. Dafür merkt sie sich auf Ihrem Gerät höchstens einen Tag
+lang ihre letzten Schritte, ohne Ihre Eingaben; auch das erhalten wir nur, wenn
+Sie es anhängen. Aus Bildern und Videos entfernt sie Aufnahmeort und
+Kameradaten, und Sie können Stellen auf Bildern schwärzen; dann verlassen sie
+Ihr Gerät nicht. Die App erzeugt einen zufälligen Schlüssel, mit dem nur Ihr
+Gerät Ihre Meldungen und unsere Antworten abrufen kann; bei uns liegt davon nur
+ein Prüfwert. Haben Sie etwas gemeldet, fragt die App ab und zu nach, ob es
+Neues dazu gibt.
+
+Wir nutzen die Meldung, um Ihnen zu antworten und die App zu verbessern
+(Art. 6 Abs. 1 lit. f DSGVO). Sie liegt bei Supabase in Frankfurt am Main und in
+einem nicht öffentlichen Bereich von GitHub (GitHub, Inc., USA), wo wir sie
+bearbeiten; dorthin können Daten gelangen. Gegen Missbrauch speichert der Server
+höchstens zwei Tage lang einen Prüfwert Ihrer IP-Adresse, nicht die Adresse
+selbst. Ist eine Meldung abgeschlossen, löschen wir Anhänge vier Wochen und die
+ganze Meldung ein halbes Jahr nach dem letzten Schritt, etwa einer Antwort oder
+der Version mit der Änderung. Eine offene Meldung löschen wir, wenn ein Jahr lang
+nichts dazu passiert ist. Sie können jede Meldung jederzeit selbst in der App
+löschen. Am Server verschwindet sie sofort, bei GitHub in der Regel innerhalb
+eines Tages.
 
 **Fotos.** Blende liest und ändert Fotos nur in Ihrer Mediathek und nur mit
 Ihrer Erlaubnis. Suche, Bildtexte, Bildbewertung und das Erkennen von
@@ -211,9 +290,35 @@ ohne Angaben zu Ihrer Person weiter.
 
 ## Rechenfaden {#rechenfaden}
 
-Rechenfaden braucht kein Konto und schickt uns keine Daten. Ihre Rechnungen
-liegen auf Ihrem Gerät. Es gibt keinen Server von uns und keine Analyse-,
-Werbe- oder Tracking-Dienste.
+Rechenfaden braucht kein Konto. Ihre Rechnungen liegen auf Ihrem Gerät, und von
+sich aus schickt uns die App nichts. Es gibt keine Analyse-, Werbe- oder
+Tracking-Dienste. Daten erhalten wir nur, wenn Sie uns Feedback schicken.
+
+**Feedback aus der App.** Schicken Sie uns unter „Feedback geben“ einen Fehler,
+einen Wunsch oder eine Frage, erhalten wir Ihren Text, die Bilder und Videos,
+die Sie anhängen, sowie Version der App, Gerätemodell, Systemversion und
+Sprache. Im Diagnosepaket können Sie außerdem die Zahl Ihrer Blätter und den
+Zustand der App, die Meldungen Ihres Lasermessgeräts mit den Messwerten und das
+geöffnete Blatt mitschicken, das Blatt nur, wenn Sie es eigens einschalten.
+Vorher zeigt Ihnen die App, was darin steht. Dafür merkt sie sich auf Ihrem
+Gerät höchstens einen Tag lang ihre letzten Schritte, ohne Ihre Eingaben; auch
+das erhalten wir nur, wenn Sie es anhängen. Aus Bildern und Videos entfernt sie
+Aufnahmeort und Kameradaten, und Sie können Stellen auf Bildern schwärzen; dann verlassen sie Ihr Gerät nicht. Die
+App erzeugt einen zufälligen Schlüssel, mit dem nur Ihr Gerät Ihre Meldungen und
+unsere Antworten abrufen kann; bei uns liegt davon nur ein Prüfwert. Haben Sie
+etwas gemeldet, fragt die App ab und zu nach, ob es Neues dazu gibt.
+
+Wir nutzen die Meldung, um Ihnen zu antworten und die App zu verbessern
+(Art. 6 Abs. 1 lit. f DSGVO). Sie liegt bei Supabase in Frankfurt am Main und in
+einem nicht öffentlichen Bereich von GitHub (GitHub, Inc., USA), wo wir sie
+bearbeiten; dorthin können Daten gelangen. Gegen Missbrauch speichert der Server
+höchstens zwei Tage lang einen Prüfwert Ihrer IP-Adresse, nicht die Adresse
+selbst. Ist eine Meldung abgeschlossen, löschen wir Anhänge vier Wochen und die
+ganze Meldung ein halbes Jahr nach dem letzten Schritt, etwa einer Antwort oder
+der Version mit der Änderung. Eine offene Meldung löschen wir, wenn ein Jahr lang
+nichts dazu passiert ist. Sie können jede Meldung jederzeit selbst in der App
+löschen. Am Server verschwindet sie sofort, bei GitHub in der Regel innerhalb
+eines Tages.
 
 **Bluetooth.** Die App nutzt Bluetooth nur, um Werte von Ihrem
 Lasermessgerät zu übernehmen.
