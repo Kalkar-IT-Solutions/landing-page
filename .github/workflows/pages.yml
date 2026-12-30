@@ -63,6 +63,20 @@ jobs:
           else
             echo "::warning::No branch redaktion-build, deploying without /kundenportal/."
           fi
+      # Jagdaufseher (private repo regetskcob/jagdaufseher) pushes its finished
+      # landing page to the branch jagdaufseher-build of this repo; it is
+      # served at /jagdaufseher/. Without that branch the site still deploys.
+      - name: Add Jagdaufseher
+        run: |
+          if git fetch --depth 1 origin jagdaufseher-build; then
+            dir=public/jagdaufseher
+            mkdir -p "$dir"
+            git --work-tree="$dir" checkout FETCH_HEAD -- .
+            rm -rf "$dir/.github"
+            test -f "$dir/index.html" || echo "::warning::jagdaufseher-build holds no index.html."
+          else
+            echo "::warning::No branch jagdaufseher-build, deploying without /jagdaufseher/."
+          fi
       - name: Keep the site for the upload
         uses: actions/upload-artifact@v7
         with:
@@ -103,4 +117,4 @@ jobs:
           SITE_FTP_SERVER: ${{ secrets.FTP_SERVER }}
           SITE_FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           SITE_FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: tool/upload.sh public https://kalkar-it.de --keep kompakt/app --keep kundenportal
+        run: tool/upload.sh public https://kalkar-it.de --keep kompakt/app --keep kundenportal --keep jagdaufseher
