@@ -3,5 +3,6 @@
 <p class="wege">
   {{- with $p.knopf }}<a class="knopf" href="{{ .link }}">{{ .text }}</a>{{ end }}
   {{- with $p.zweiter }}<a class="link" href="{{ .link }}">{{ .text }}</a>{{ end }}
+  {{- with $p.dritter }}<a class="link" href="{{ .link }}">{{ .text }}</a>{{ end }}
   {{- with $p.bald }}<span class="bald">{{ . }}</span>{{ end -}}
 </p>
