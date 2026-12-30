@@ -1,13 +1,14 @@
-{{- $hz := site.Data.horizont -}}
+{{- $hz := hugo.Data.horizont -}}
 {{- $desc := .Description | default site.Home.Description -}}
 <title>{{ if .IsHome }}{{ site.Title }} – bald da{{ else }}{{ cond (eq .Kind "404") "Seite nicht gefunden" .Title }} · {{ .Params.produkt | default site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $desc }}">
 <meta name="color-scheme" content="light dark">
 {{ partial "horizont/theme-color.html" dict }}
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ .Params.produkt | default site.Title }}{{ end }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
+{{- partial "vorschau.html" (trim (.Params.seite | default "start") "/") }}
 {{- /* Favicon: Kalkar IT's avatar image from Horizont, the same as on
        GitHub. As SVG it holds at any size and brings its own ground, so
        it shows on light and dark tabs alike. */}}

@@ -19,9 +19,9 @@
 
   The sheets are fixed: what stands on which sheet is decided here, not by
   the browser. After a change of the data, look at the PDF sheet by sheet.
-  Only functions of Hugo 0.154.5 (site.Data).
+  Only functions of Hugo 0.156 and later (hugo.Data).
 */ -}}
-{{- $d := site.Data.preise -}}
+{{- $d := hugo.Data.preise -}}
 {{- $p := .Params -}}
 {{- $stand := $d.stand -}}
 {{- $von := 4 -}}

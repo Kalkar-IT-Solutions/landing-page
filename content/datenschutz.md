@@ -70,6 +70,9 @@ aktuellen Wetter- und Pegeldaten (Art. 6 Abs. 1 lit. f DSGVO).
 Schriften selbst mit und laden sie nicht von Servern Dritter, auch nicht
 von Google.
 
+**Trinkgeld.** Ein freiwilliges Trinkgeld wickelt Apple oder Google ab; wir
+erhalten nur zusammengefasste Verkaufszahlen ohne Angaben zu Ihrer Person.
+
 **Melden und Prüfen.** Wenn Sie einen Termin oder einen Hinweis melden oder
 die Meldung eines anderen bestätigen, schickt die App eine zufällige
 Gerätenummer mit, die nur auf Ihrem Gerät entsteht. Gespeichert werden ein

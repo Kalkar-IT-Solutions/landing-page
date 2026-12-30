@@ -4,7 +4,6 @@ description: Schnelle Panzerduelle von oben, sofort im Browser und als App.
 layout: produkt
 url: /vorschau/panzergefecht/
 ordner: panzergefecht
-vorschau: gefecht
 # A draft: this product has a site of its own. The page shows how it would look
 # there and is never built for kalkar-it.de (hugo -D shows it).
 draft: true
@@ -76,4 +75,4 @@ preis:
 
 ## Kontakt
 
-Fragen, Fehler, Wünsche: [hi@kalkar-it.de](mailto:hi@kalkar-it.de). Panzergefecht steht in keiner Verbindung zu Streitkräften oder Fahrzeugherstellern.
+Fehler und Wünsche schickst du am besten aus der App, unter Einstellungen, „Feedback geben“. Dort liest du auch die Antwort. Sonst: [hi@kalkar-it.de](mailto:hi@kalkar-it.de). Panzergefecht steht in keiner Verbindung zu Streitkräften oder Fahrzeugherstellern.

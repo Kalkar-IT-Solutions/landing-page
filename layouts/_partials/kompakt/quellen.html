@@ -1,0 +1,42 @@
+{{- /* Where the data of Kalkar Kompakt come from: the lane at night. Every house is
+       an area of the app, every window a source; a lit one may be used by anyone.
+       A house opens its sheet. The data are a copy of assets/seed/quellen.json in
+       the app's repository, where they are edited and tested. */ -}}
+{{- $d := hugo.Data.kompakt_quellen -}}
+<section class="quellen" id="quellen">
+  <div class="worte-quellen">
+    <h2>{{ .Params.quellen.satz }}</h2>
+    <p>{{ .Params.quellen.text }}</p>
+  </div>
+  <div class="gasse" data-gasse>
+    {{- $n := 0 }}
+    {{- range $d.groups }}
+    {{- $frei := 0 }}{{ range .sources }}{{ if eq (index $d.licences .licence).use "free" }}{{ $frei = add $frei 1 }}{{ end }}{{ end }}
+    <button type="button" class="haus haus-{{ .id }}" popovertarget="quelle-{{ .id }}">
+      <span class="giebel" aria-hidden="true"></span>
+      <span class="wand"><span class="scheiben" aria-hidden="true">
+        {{- range .sources }}{{ $n = add $n 1 }}<i class="fenster{{ if eq (index $d.licences .licence).use "free" }} an{{ end }}" style="--n: {{ $n }}"></i>{{ end -}}
+      </span><b>{{ .de }}</b><span class="nur-vorlesen">: {{ len .sources }} Quellen, {{ $frei }} davon frei nutzbar</span></span>
+    </button>
+    {{- end }}
+  </div>
+  <p class="legende"><span><i class="fenster an" aria-hidden="true"></i>darf jeder nutzen</span><span><i class="fenster" aria-hidden="true"></i>vorher fragen</span></p>
+</section>
+{{- range $d.groups }}
+<div class="blatt blatt-quelle" id="quelle-{{ .id }}" popover role="dialog" aria-labelledby="quelle-{{ .id }}-titel">
+  <button type="button" class="zu" popovertarget="quelle-{{ .id }}" popovertargetaction="hide">Schließen</button>
+  <h2 id="quelle-{{ .id }}-titel">{{ .de }}</h2>
+  {{- range $i, $s := .sources }}
+  {{- $l := index $d.licences .licence }}
+  <details{{ if eq $i 0 }} open{{ end }}>
+    <summary><span class="wer"><b>{{ .name }}</b> {{ .de.what }}</span> <span class="lizenz{{ if eq $l.use "free" }} frei{{ end }}">{{ $l.name }}</span></summary>
+    <div class="weg">
+      <p>{{ .de.way }}</p>
+      <p><b>Selbst nutzen.</b> {{ .de.reuse }}</p>
+      <p class="links"><a href="{{ .url }}">Zur Quelle</a>{{ with .data }}<a href="{{ . }}">Daten und Schnittstelle</a>{{ end }}{{ with $l.url }}<a href="{{ . }}">Lizenz</a>{{ end }}</p>
+    </div>
+  </details>
+  {{- end }}
+  <p class="stand">Lizenzen geprüft am {{ time.Format "2.1.2006" $d.asOf }}. Maßgeblich sind die Angaben der Anbieter.</p>
+</div>
+{{- end }}

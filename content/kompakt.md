@@ -7,9 +7,8 @@ description: >-
 layout: produkt
 url: /kompakt/
 ordner: kompakt
-vorschau: h-start
 
-# The web app itself (the Flutter build of kalkar-kompakt, see
+# The web app itself (the Flutter build of Kalkar-IT-Solutions/kompakt, see
 # .github/workflows/pages.yml), the public TestFlight link (group „Beta“) and the
 # open test on Google Play.
 knopf: { text: Web-App öffnen, link: app/ }
@@ -55,9 +54,16 @@ wand:
       - { name: h-essen, alt: "Restaurants und Kneipen in Kalkar mit dem Hinweis, was gerade geöffnet hat" }
       - { name: h-termine, alt: "Veranstaltungen und Ratssitzungen nach Tagen" }
 
+quellen:
+  satz: Woher weiß die App das?
+  text: Jedes Haus ist ein Bereich, jedes Fenster eine Quelle. Tipp auf ein Haus und sieh, woher die Daten kommen und wie du sie selbst nutzt.
+
 preis:
   titel: Für alle in Kalkar frei.
   text: Im Browser geht es sofort los, für iPhone, iPad und Android gibt es eine Beta. Kein Konto, keine Werbung, keine Nutzungsanalyse.
+  links:
+    - { text: Quelltext auf GitHub, link: "https://github.com/Kalkar-IT-Solutions/kompakt" }
+    - { text: Einen Kaffee ausgeben, link: "https://buymeacoffee.com/regetskcob" }
 
 ---
 
@@ -70,4 +76,4 @@ preis:
 
 ## Kontakt
 
-Fragen, Fehler, Wünsche: [hi@kalkar-it.de](mailto:hi@kalkar-it.de). Kalkar Kompakt ist ein privates Projekt von Kalkar IT Solutions und steht in keiner Verbindung zur Stadt Kalkar. Wie die App mit Daten umgeht, steht unter [Datenschutz](/kompakt/datenschutz/).
+Fehler und Wünsche schickst du am besten aus der App, unter Einstellungen, „Feedback geben“. Dort liest du auch die Antwort. Sonst: [hi@kalkar-it.de](mailto:hi@kalkar-it.de) oder als [Issue auf GitHub](https://github.com/Kalkar-IT-Solutions/kompakt/issues). Kalkar Kompakt ist ein privates Projekt von Kalkar IT Solutions und steht in keiner Verbindung zur Stadt Kalkar. Wie die App mit Daten umgeht, steht unter [Datenschutz](/kompakt/datenschutz/).

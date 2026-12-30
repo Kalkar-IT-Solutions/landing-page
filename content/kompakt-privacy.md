@@ -30,6 +30,10 @@ A service of ours at Supabase (Supabase, Inc.; data centre in Frankfurt am Main,
 
 Your device fetches the weather forecast and the level of the Rhine directly from two public services: Bright Sky (api.brightsky.dev), a free project that provides the data of the German weather service, and PEGELONLINE of the German Federal Waterways and Shipping Administration (www.pegelonline.wsv.de). Only the fixed point Kalkar and the gauge are requested; your device number, settings or location are not sent. Like any server, the services receive your IP address and the usual connection data. The legal basis is our legitimate interest in current weather and water level data (Art. 6(1)(f) GDPR).
 
+## Tips
+
+A voluntary tip is handled by Apple or Google; we only receive aggregated sales figures without any details about you.
+
 ## Reporting and checking
 
 If you report an event or a notice, or confirm someone else's report, the app sends a random device number that is created only on your device. We store a hash of this number, your report and the answers; your IP address is stored only as a hash that changes daily, to limit abuse (at most 5 reports per device and 10 per address a day). Confirmed reports are visible to everyone. If you flag someone else's entry as inappropriate, we store in the same way the hash of your device number, that of the IP address and the reason you chose (at most 10 per device and 20 per address a day). The legal basis is Art. 6(1)(f) GDPR. We delete your reports on request; write to [hi@kalkar-it.de](mailto:hi@kalkar-it.de).

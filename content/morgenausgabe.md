@@ -6,7 +6,6 @@ description: >-
 layout: produkt
 url: /morgenausgabe/
 ordner: morgenausgabe
-vorschau: lesen
 
 # The public TestFlight link (group „Extern“); the App Store link takes its
 # place once the app is out.
@@ -70,5 +69,6 @@ preis:
 
 ## Kontakt
 
-Fragen, Fehler, Wünsche: [hi@kalkar-it.de](mailto:hi@kalkar-it.de). Wie die
-App mit Daten umgeht, steht unter [Datenschutz](/morgenausgabe/datenschutz/).
+Fehler und Wünsche schickst du am besten aus der App, unter Einstellungen,
+„Feedback geben“. Dort liest du auch die Antwort. Sonst: [hi@kalkar-it.de](mailto:hi@kalkar-it.de).
+Wie die App mit Daten umgeht, steht unter [Datenschutz](/morgenausgabe/datenschutz/).

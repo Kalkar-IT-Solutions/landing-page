@@ -34,9 +34,7 @@
   <meta property="og:title" content="{{ .Title }} – {{ $a.satz }}">
   <meta property="og:description" content="{{ .Description }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  {{- with $p.vorschau }}{{ with resources.Get (printf "produkt/%s/%s.webp" $ordner .) }}{{ with .Fill "1200x630 top jpg q85" }}
-  <meta property="og:image" content="{{ .Permalink }}">
-  {{- end }}{{ end }}{{ end }}
+  {{- partial "vorschau.html" $ordner }}
   <link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>

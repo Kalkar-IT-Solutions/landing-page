@@ -19,7 +19,7 @@
   {{- $items = $items | append (dict "product" "kalkar-it" "name" .Title "note" .Params.arbeit.note "status" .Params.arbeit.status "positive" true "text" .Description "url" .RelPermalink) -}}
 {{- end }}
 {{- range $id := $a.flur }}
-  {{- range site.Data.flur.gemarkungen }}{{ if eq .id $id }}
+  {{- range hugo.Data.flur.gemarkungen }}{{ if eq .id $id }}
     {{- $items = $items | append (dict "product" .product "name" .name "note" .note "status" .status "text" .text "url" (printf "%s%s" .site .path)) -}}
   {{- end }}{{ end }}
 {{- end }}

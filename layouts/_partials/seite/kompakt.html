@@ -49,8 +49,6 @@
     <div class="bilder">{{ range $abend.bilder }}{{ partial "produkt/bild.html" (dict "ordner" $o "bild" . "sizes" "340px") }}{{ end }}</div>
     <div class="mond" aria-hidden="true"></div>
   </section>
-  <svg class="zeile gasse" data-gasse viewBox="0 0 2400 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    {{ partial "kompakt/giebel.html" (dict "y" 560 "zufall" 3 "haeuser" (slice (slice -40 220 330) (slice 182 205 400) (slice 389 230 310) (slice 621 210 420) (slice 833 225 350) (slice 1060 205 300) (slice 1267 220 410) (slice 1489 210 330) (slice 1701 230 390) (slice 1933 205 310) (slice 2140 225 400) (slice 2367 210 330))) }}
-  </svg>
+  {{ partial "kompakt/quellen.html" . }}
 </div>
-<section class="preis" id="preis"><h2>{{ $p.preis.titel }}</h2><p>{{ $p.preis.text }}</p>{{ partial "produkt/knoepfe.html" . }}<p class="fakten">{{ $p.auftakt.fakten }}</p></section>
+<section class="preis" id="preis"><h2>{{ $p.preis.titel }}</h2><p>{{ $p.preis.text }}</p>{{ partial "produkt/knoepfe.html" . }}<p class="fakten">{{ $p.auftakt.fakten }}</p><p class="offen">{{ range $p.preis.links }}<a href="{{ .link }}">{{ .text }}</a>{{ end }}</p></section>
