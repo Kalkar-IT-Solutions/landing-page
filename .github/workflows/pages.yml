@@ -81,7 +81,9 @@ jobs:
       name: github-pages
       url: https://kalkar-it.de/
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Without the state file on the server everything goes up again: some 950
+    # files and folders at about one a second. Usually it takes a minute.
+    timeout-minutes: 30
     needs: build
     steps:
       - name: Fetch the built site
