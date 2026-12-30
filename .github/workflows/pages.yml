@@ -75,33 +75,32 @@ jobs:
   # secrets sit in the environment github-pages, a name left from the time
   # on GitHub Pages; only main may use it. The FTP user only sees the
   # directory of kalkar-it.de, so the site lands in its root. Only changed
-  # files go up; the action keeps its state in .ftp-deploy-sync-state.json.
+  # files go up, see tool/upload.sh.
   upload:
     environment:
       name: github-pages
       url: https://kalkar-it.de/
     runs-on: ubuntu-latest
-    # Without the state file on the server everything goes up again: some 950
-    # files and folders at about one a second. Usually it takes a minute.
+    # Without the manifest on the server everything goes up again, some 950
+    # files. Usually it takes a minute.
     timeout-minutes: 30
     needs: build
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: tool
+          persist-credentials: false
       - name: Fetch the built site
         uses: actions/download-artifact@v8
         with:
           name: site
           path: public
+      - name: Install lftp
+        run: sudo apt-get update -q && sudo apt-get install -y -q lftp
       - name: Upload to do.de
-        # The server (ProFTPD) wants the data connection to reuse the TLS
-        # session of the control connection. Node does not manage that
-        # with TLS 1.3 and the server drops the data socket, so TLS 1.2.
         env:
-          NODE_OPTIONS: --tls-max-v1.2
-        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./public/
-          server-dir: ./
+          SITE_FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          SITE_FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          SITE_FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: tool/upload.sh public https://kalkar-it.de --keep kompakt/app --keep kundenportal

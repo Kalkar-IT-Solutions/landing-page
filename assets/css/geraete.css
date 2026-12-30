@@ -27,7 +27,10 @@
 .tablet::after { z-index: 1; left: 50%; top: 1.5cqw; width: .8cqw; height: .8cqw; border-radius: 50%; background: #333a34; }
 
 .laptop { width: 88%; margin: 0 auto 9%; }
-.laptop > .schirm { aspect-ratio: 16 / 10; border: 1.5cqw solid var(--glas); border-top-width: 2.6cqw; border-radius: 2.6cqw 2.6cqw 0 0; box-shadow: 0 0 0 1.5px #8d948e; }
+/* The screen without its bezel is 16:10, like the shots; else the frame cuts
+   them off. Safari counts the bezel into height: 100%, so the shot is pinned. */
+.laptop > .schirm { box-sizing: content-box; aspect-ratio: 16 / 10; border: 1.5cqw solid var(--glas); border-top-width: 2.6cqw; border-radius: 2.6cqw 2.6cqw 0 0; box-shadow: 0 0 0 1.5px #8d948e; }
+.laptop > .schirm img { position: absolute; inset: 0; }
 .laptop::before { z-index: 1; left: 50%; top: .9cqw; width: .8cqw; height: .8cqw; border-radius: 50%; background: #3c433d; }
 .fuss-teil { position: absolute; top: 100%; left: -6%; width: 112%; height: 7.5cqw; overflow: visible; filter: drop-shadow(0 14px 12px rgb(10 14 8 / .22)); }
 .fuss-teil .top { fill: #cfd3cf; } .fuss-teil .front { fill: #8d948e; } .fuss-teil .mulde { fill: #a9afaa; } .fuss-teil .tasten { stroke: #dfe2df; fill: none; }
