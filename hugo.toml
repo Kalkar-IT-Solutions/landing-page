@@ -4,7 +4,7 @@
 # go.sum). Bump it with: hugo mod get github.com/regetskcob/horizont@vX.Y.Z
 baseURL = 'https://kalkar-it.de/'
 title = 'Kalkar IT Solutions'
-languageCode = 'de'
+locale = 'de'
 defaultContentLanguage = 'de'
 disableKinds = ['taxonomy', 'term', 'section', 'rss']
 

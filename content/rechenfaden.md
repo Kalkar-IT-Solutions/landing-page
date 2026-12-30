@@ -6,7 +6,6 @@ description: >-
 layout: produkt
 url: /rechenfaden/
 ordner: rechenfaden
-vorschau: haus
 
 # The public TestFlight link; the App Store link takes its place once the app
 # is out.

@@ -14,6 +14,8 @@
   <meta property="og:title" content="{{ $page.Title }} · Kalkar IT">
   <meta property="og:description" content="{{ $page.Description }}">
   <meta property="og:url" content="{{ $page.Permalink }}">
+  <meta property="og:type" content="website">
+  {{- partial "vorschau.html" (cond (eq $page.Layout "portfolio") "portfolio" "start") }}
   <link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
   <link rel="preload" as="font" type="font/woff2" href="{{ "fonts/MonaSans/MonaSans-SemiBold.woff2" | relURL }}" crossorigin>
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

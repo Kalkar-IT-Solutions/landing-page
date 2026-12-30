@@ -54,14 +54,14 @@
        euro sign and no price rule reaches the page. */ -}}
 {{- $preise := false -}}
 {{- if .Params.preise }}
-  {{- $d := site.Data.preise }}
+  {{- $d := hugo.Data.preise }}
   {{- $posten := dict $d.abo.grundlage.id $d.abo.grundlage }}
   {{- range slice $d.einzelleistungen.posten $d.pauschalen.posten $d.abo.bausteine $d.betriebe.posten $d.netz.posten }}
     {{- range . }}{{ $posten = merge $posten (dict .id .) }}{{ end }}
   {{- end }}
   {{- $preise = dict "daten" $d "posten" $posten }}
 {{- end -}}
-{{- $hz := site.Data.horizont -}}
+{{- $hz := hugo.Data.horizont -}}
 {{- $mail := site.Params.contactMail -}}
 {{- $links := slice -}}
 {{- range slice "impressum" "datenschutz" }}

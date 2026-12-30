@@ -10,7 +10,7 @@
     seite: in the texts   the page exists: its title and address; while its
                           Params.arbeit.status is set "Vorschau", else "läuft"
                           (Kalkar Kompakt läuft, Redaktion shows its demo)
-    flur: in the texts    site.Data.flur.gemarkungen by id: name and address
+    flur: in the texts    hugo.Data.flur.gemarkungen by id: name and address
                           from the entry; status Vorschau -> "Vorschau", else
                           "läuft" (Busclear, Panzergefecht)
     neither               "in Arbeit", no link, name from Horizont's product
@@ -22,7 +22,7 @@
   for the height of the stalks.
 */ -}}
 {{- $t := .t -}}
-{{- $hz := site.Data.horizont -}}
+{{- $hz := hugo.Data.horizont -}}
 {{- $wort := $t.reife -}}
 
 {{- /* ---- The projects, derived ---- */ -}}
@@ -38,7 +38,7 @@
     {{- $status := "" }}{{ with .Params.arbeit }}{{ $status = .status | default "" }}{{ end }}
     {{- $reife = cond (ne (string $status) "") "vorschau" "laeuft" }}
   {{- end }}{{ end }}
-  {{- with .flur }}{{ $id := . }}{{ range site.Data.flur.gemarkungen }}{{ if eq .id $id }}
+  {{- with .flur }}{{ $id := . }}{{ range hugo.Data.flur.gemarkungen }}{{ if eq .id $id }}
     {{- $name = .name }}{{ $url = printf "%s%s" .site .path }}
     {{- $reife = cond (eq .status "Vorschau") "vorschau" "laeuft" }}
   {{- end }}{{ end }}{{ end }}

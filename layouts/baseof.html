@@ -10,7 +10,7 @@
        drafts (content/impressum.md, content/datenschutz.md). */}}
 {{- $links := partial "rechtslinks.html" . -}}
 <!doctype html>
-<html lang="{{ .Params.sprache | default site.LanguageCode }}" data-product="regetskcob">
+<html lang="{{ .Params.sprache | default site.Language.Locale }}" data-product="regetskcob">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

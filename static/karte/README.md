@@ -9,4 +9,4 @@ und `/karte/fonts/{Schrift}/{Bereich}.pbf`.
 - Kacheln erzeugt mit Planetiler (Apache-2.0) aus dem Geofabrik-Auszug Regierungsbezirk Düsseldorf
 - Schrift: Noto Sans, SIL Open Font License 1.1 (fonts/OFL.txt), Glyphen aus protomaps/basemaps-assets
 
-Erneuern: siehe `tool/map/README.md` im Repository kalkar-kompakt.
+Erneuern: siehe `tool/map/README.md` im Repository Kalkar-IT-Solutions/kompakt.

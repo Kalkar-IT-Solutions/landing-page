@@ -16,7 +16,7 @@ jobs:
     env:
       # Same Hugo as Horizont and the other pages. Horizont comes in as a Hugo
       # module (go.mod); Hugo fetches it with the Go the runner image has.
-      HUGO_VERSION: 0.154.5
+      HUGO_VERSION: 0.172.4
       TZ: Europe/Berlin
     steps:
       - name: Checkout
@@ -30,7 +30,7 @@ jobs:
           echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
       - name: Build the site
         run: hugo --gc --minify
-      # Kalkar Kompakt (private repo Kalkar-IT-Solutions/kalkar-kompakt)
+      # Kalkar Kompakt (Kalkar-IT-Solutions/kompakt)
       # pushes its web app, a Flutter build, to the branch
       # kompakt-build of this repo; it is served at /kompakt/app/, below
       # the teaser page at /kompakt/. Without that branch the site still
