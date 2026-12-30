@@ -37,7 +37,7 @@ AddType application/manifest+json .webmanifest
   RewriteRule ^kundenportal/ /kundenportal/index.html [L]
 
   # The FTP upload keeps its state in this file; nobody needs to read it.
-  RewriteRule ^\.ftp-deploy-sync-state\.json$ - [R=404,L]
+  RewriteRule ^\.(deploy-manifest|ftp-deploy-sync-state\.json)$ - [R=404,L]
 </IfModule>
 
 <IfModule mod_headers.c>
