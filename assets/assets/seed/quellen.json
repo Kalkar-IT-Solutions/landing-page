@@ -1,0 +1,433 @@
+{
+  "comment": "Where every piece of data comes from and how others may use it. The page Quellen of the app shows it, and kalkar-it.de/kompakt/ uses a copy (landing-page: data/kompakt_quellen.json). Texts address nobody, so they fit both. Licences checked at the sources on asOf; details in docs/daten.md. use: free = open licence, ask = no open licence named or an agreement needed, own = made for this app.",
+  "asOf": "2026-12-30",
+  "licences": {
+    "cc-by": {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/deed.de", "use": "free"},
+    "cc0": {"name": "CC0", "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.de", "use": "free"},
+    "dl-zero": {"name": "Datenlizenz Deutschland Zero 2.0", "url": "https://www.govdata.de/dl-de/zero-2-0", "use": "free"},
+    "dl-by": {"name": "Datenlizenz Deutschland Namensnennung 2.0", "url": "https://www.govdata.de/dl-de/by-2-0", "use": "free"},
+    "geonutzv": {"name": "GeoNutzV", "url": "https://www.gesetze-im-internet.de/geonutzv/", "use": "free"},
+    "odbl": {"name": "ODbL 1.0", "url": "https://opendatacommons.org/licenses/odbl/1-0/", "use": "free"},
+    "vrr": {"name": "VRR-Nutzungsvereinbarung", "name_en": "VRR terms of use", "url": "https://www.opendata-oepnv.de/ht/de/api", "use": "ask"},
+    "none": {"name": "Keine Lizenz genannt", "name_en": "No licence named", "use": "ask"},
+    "own": {"name": "Eigene Daten", "name_en": "Our own data", "use": "own"}
+  },
+  "groups": [
+    {
+      "id": "wetter",
+      "de": "Wetter & Rhein",
+      "en": "Weather & Rhine",
+      "sources": [
+        {
+          "name": "Deutscher Wetterdienst",
+          "live": true,
+          "licence": "cc-by",
+          "url": "https://www.dwd.de/DE/leistungen/opendata/opendata.html",
+          "de": {
+            "what": "Wetter, Vorhersage und Pollenflug",
+            "way": "Messwerte und Vorhersage kommen über den freien Dienst Bright Sky, der Pollenflug direkt vom Open-Data-Server.",
+            "reuse": "Bright Sky liefert die Wetterdaten als JSON ohne Anmeldung. Als Quelle ist der Deutsche Wetterdienst zu nennen."
+          },
+          "en": {
+            "what": "Weather, forecast and pollen",
+            "way": "Readings and forecast come through the free service Bright Sky, pollen straight from the open data server.",
+            "reuse": "Bright Sky serves the weather data as JSON without sign-up. Name Deutscher Wetterdienst as the source."
+          },
+          "data": "https://brightsky.dev/"
+        },
+        {
+          "name": "PEGELONLINE",
+          "live": true,
+          "licence": "dl-zero",
+          "url": "https://pegelonline.wsv.de/gast/start",
+          "de": {
+            "what": "Rheinpegel in Rees und Emmerich",
+            "way": "Die Wasserstraßen- und Schifffahrtsverwaltung des Bundes misst, die App fragt direkt dort nach.",
+            "reuse": "Offene Schnittstelle ohne Anmeldung, mit Pegeln an allen Bundeswasserstraßen. Eine Nennung ist nicht vorgeschrieben."
+          },
+          "en": {
+            "what": "Rhine levels at Rees and Emmerich",
+            "way": "Measured by the federal waterways administration; the app asks there directly.",
+            "reuse": "Open interface without sign-up, with gauges on all federal waterways. Naming the source is not required."
+          },
+          "data": "https://pegelonline.wsv.de/webservice/dokuRestapi"
+        },
+        {
+          "name": "Wetter am Niederrhein",
+          "live": true,
+          "licence": "none",
+          "url": "https://wetter-niederrhein.de/",
+          "de": {
+            "what": "Hinweis auf den Wetterbericht von Hubert Reyers",
+            "way": "Die App zeigt nur, wann der Bericht zuletzt erschien, und führt per Link dorthin.",
+            "reuse": "Verlinken geht immer. Für den Text selbst vorher beim Autor fragen."
+          },
+          "en": {
+            "what": "Pointer to the weather report by Hubert Reyers",
+            "way": "The app only shows when the report last came out and links to it.",
+            "reuse": "Linking is always fine. Ask the author before using the text itself."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hilfe",
+      "de": "Warnungen & Notdienst",
+      "en": "Warnings & emergency",
+      "sources": [
+        {
+          "name": "NINA",
+          "live": true,
+          "licence": "none",
+          "url": "https://warnung.bund.de/",
+          "de": {
+            "what": "Warnungen für den Kreis Kleve",
+            "way": "Das Bundesamt für Bevölkerungsschutz und Katastrophenhilfe veröffentlicht sie, unser Server fragt sie dort ab.",
+            "reuse": "Die Schnittstelle ist öffentlich und von der Initiative bund.dev beschrieben. Eine Lizenz steht dort nicht, für eigene Angebote also vorher beim Bundesamt fragen."
+          },
+          "en": {
+            "what": "Warnings for the district of Kleve",
+            "way": "Published by the Federal Office of Civil Protection; our server asks there.",
+            "reuse": "The interface is public and described by the bund.dev initiative. No licence is given there, so ask the office before building on it."
+          },
+          "data": "https://nina.api.bund.dev/"
+        },
+        {
+          "name": "Apothekerkammer Nordrhein",
+          "live": true,
+          "licence": "none",
+          "url": "https://www.aknr.de/notdienst",
+          "de": {
+            "what": "Apotheken mit Notdienst",
+            "way": "Die Kammer stellt den Notdienst zum Einbinden bereit, die App zeigt die drei nächsten Apotheken.",
+            "reuse": "Zum Einbinden gedacht, aber ohne genannte Lizenz. Vorher bei der Kammer fragen."
+          },
+          "en": {
+            "what": "Pharmacies on emergency duty",
+            "way": "The chamber offers the rota for embedding; the app shows the three nearest pharmacies.",
+            "reuse": "Meant for embedding, but without a named licence. Ask the chamber first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "strassen",
+      "de": "Straßen",
+      "en": "Roads",
+      "sources": [
+        {
+          "name": "Straßen.NRW",
+          "live": true,
+          "licence": "dl-zero",
+          "url": "https://mobilithek.info/offers/648508602333433856",
+          "de": {
+            "what": "Baustellen und Umleitungen auf Bundes-, Landes- und Kreisstraßen",
+            "way": "Die Meldungen kommen über die Mobilithek, den Datenmarktplatz des Bundes für Verkehr.",
+            "reuse": "In der Mobilithek ein Konto anlegen und das Angebot kostenlos abonnieren. Das Format ist DATEX II."
+          },
+          "en": {
+            "what": "Roadworks and diversions on federal, state and district roads",
+            "way": "The reports come through Mobilithek, the federal data marketplace for mobility.",
+            "reuse": "Create an account at Mobilithek and subscribe to the offer at no cost. The format is DATEX II."
+          },
+          "data": "https://mobilithek.info/"
+        },
+        {
+          "name": "Die Autobahn",
+          "live": true,
+          "licence": "geonutzv",
+          "url": "https://www.autobahn.de/",
+          "de": {
+            "what": "Baustellen und Sperrungen auf A 3 und A 57",
+            "way": "Unser Server fragt die Schnittstelle der Autobahn GmbH des Bundes ab.",
+            "reuse": "Abruf als JSON ohne Anmeldung, beschrieben von der Initiative bund.dev. Die Autobahn GmbH ist als Quelle zu nennen."
+          },
+          "en": {
+            "what": "Roadworks and closures on the A 3 and A 57",
+            "way": "Our server asks the interface of the federal Autobahn GmbH.",
+            "reuse": "JSON without sign-up, described by the bund.dev initiative. Name Autobahn GmbH as the source."
+          },
+          "data": "https://autobahn.api.bund.dev/"
+        },
+        {
+          "name": "Stadt Kalkar und Kreis Kleve",
+          "live": false,
+          "licence": "none",
+          "url": "https://www.kalkar.de/",
+          "de": {
+            "what": "Sperrungen in Kalkar",
+            "way": "Gemeindestraßen meldet keine Schnittstelle. Wir lesen die Mitteilungen von Stadt und Kreis und tragen sie von Hand ein.",
+            "reuse": "Die Mitteilungen stehen offen im Netz. Texte und Bilder nur nach Rückfrage übernehmen."
+          },
+          "en": {
+            "what": "Closures in Kalkar",
+            "way": "No interface covers town roads. We read the notices of town and district and enter them by hand.",
+            "reuse": "The notices are public. Ask before taking over texts or pictures."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bus",
+      "de": "Bus",
+      "en": "Buses",
+      "sources": [
+        {
+          "name": "VRR, Fahrplan",
+          "name_en": "VRR, timetable",
+          "live": false,
+          "licence": "cc-by",
+          "url": "https://www.opendata-oepnv.de/ht/de/organisation/verkehrsverbuende/vrr/startseite",
+          "de": {
+            "what": "Abfahrten nach Plan",
+            "way": "Der Fahrplan steckt in der App und springt ein, wenn die Live-Auskunft nicht antwortet.",
+            "reuse": "Der ganze Verbund als GTFS-Datei auf opendata-oepnv.de. VRR als Quelle nennen."
+          },
+          "en": {
+            "what": "Scheduled departures",
+            "way": "The timetable ships with the app and steps in when the live service does not answer.",
+            "reuse": "The whole network as a GTFS file at opendata-oepnv.de. Name VRR as the source."
+          }
+        },
+        {
+          "name": "VRR, Live-Auskunft",
+          "name_en": "VRR, live departures",
+          "live": true,
+          "licence": "vrr",
+          "url": "https://www.opendata-oepnv.de/ht/de/api",
+          "de": {
+            "what": "Die nächsten Abfahrten mit Verspätung, ohne Gewähr",
+            "way": "Unser Server fragt die Haltestellen in Kalkar bei der Fahrplanauskunft des VRR ab.",
+            "reuse": "Zum Ausprobieren, Entwickeln und für Hobbyprojekte offen. Für alles andere bittet der VRR um eine kurze Mail mit Projektbeschreibung."
+          },
+          "en": {
+            "what": "Next departures with delays, without guarantee",
+            "way": "Our server asks the VRR journey planner for the stops in Kalkar.",
+            "reuse": "Open for trying out, development and hobby projects. For anything else VRR asks for a short mail describing the project."
+          }
+        }
+      ]
+    },
+    {
+      "id": "abfall",
+      "de": "Abfall",
+      "en": "Waste",
+      "sources": [
+        {
+          "name": "Stadt Kalkar und Schönmackers",
+          "live": false,
+          "licence": "none",
+          "url": "https://www.schoenmackers.de/",
+          "de": {
+            "what": "Abfuhrtermine 2026 und 2027",
+            "way": "Aus den veröffentlichten Abfallkalendern übertragen und geprüft. Die Termine stecken in der App, auch ohne Netz.",
+            "reuse": "Der Kalender steht als PDF im Netz. Für eine eigene Anwendung vorher bei Stadt oder Schönmackers fragen."
+          },
+          "en": {
+            "what": "Collection dates for 2026 and 2027",
+            "way": "Transcribed from the published waste calendars and checked. The dates ship with the app and work offline.",
+            "reuse": "The calendar is online as a PDF. Ask the town or Schönmackers before building your own application."
+          }
+        },
+        {
+          "name": "Straßenschlüssel Kreis Kleve",
+          "name_en": "Street register, district of Kleve",
+          "live": false,
+          "licence": "dl-zero",
+          "url": "http://offenedaten.kreis-kleve.de/",
+          "de": {
+            "what": "Welche Straße zu welchem Ortsteil gehört",
+            "way": "Einmal übernommen und in der App gespeichert.",
+            "reuse": "Offene Daten des Kreises als CSV-Tabelle. Eine Nennung ist nicht vorgeschrieben."
+          },
+          "en": {
+            "what": "Which street belongs to which part of town",
+            "way": "Taken over once and stored in the app.",
+            "reuse": "Open data of the district as a CSV table. Naming the source is not required."
+          }
+        }
+      ]
+    },
+    {
+      "id": "termine",
+      "de": "Termine & Rathaus",
+      "en": "Events & town hall",
+      "sources": [
+        {
+          "name": "Ratsportal und Amtsblatt",
+          "name_en": "Council portal and gazette",
+          "live": true,
+          "licence": "none",
+          "url": "https://ris.kalkar.de/",
+          "de": {
+            "what": "Sitzungen des Rates und Ausgaben des Amtsblatts",
+            "way": "Das Ratsportal bietet einen Kalender-Feed, das Amtsblatt eine Liste der Ausgaben. Die App verlinkt die Originale.",
+            "reuse": "Den Kalender der Sitzungen kann man im eigenen Kalender abonnieren. Für mehr bei der Stadt fragen."
+          },
+          "en": {
+            "what": "Council meetings and issues of the gazette",
+            "way": "The council portal offers a calendar feed, the gazette a list of issues. The app links to the originals.",
+            "reuse": "The meetings can be subscribed to in any calendar app. Ask the town for anything beyond that."
+          }
+        },
+        {
+          "name": "Vereine und Veranstalter",
+          "name_en": "Clubs and organisers",
+          "live": true,
+          "licence": "none",
+          "url": "https://www.kalkar.de/aktuelles-events/veranstaltungen",
+          "de": {
+            "what": "Veranstaltungen in Kalkar und den Ortsteilen",
+            "way": "Aus dem Veranstaltungskalender der Stadt und den Kalendern von Vereinen, etwa in Grieth und Hönnepel.",
+            "reuse": "Viele Vereine bieten ihren Kalender zum Abonnieren an. Für eine Übernahme beim Verein fragen."
+          },
+          "en": {
+            "what": "Events in Kalkar and its villages",
+            "way": "From the town's event calendar and the calendars of clubs, for example in Grieth and Hönnepel.",
+            "reuse": "Many clubs offer their calendar for subscription. Ask the club before republishing it."
+          }
+        },
+        {
+          "name": "Katholische Pfarrei Kalkar",
+          "name_en": "Catholic parish of Kalkar",
+          "live": true,
+          "licence": "none",
+          "url": "https://www.katholisch-kalkar.de/",
+          "de": {
+            "what": "Neues aus der Pfarrei",
+            "way": "Nur Überschrift, Tag und Link. Gelesen wird auf der Seite der Pfarrei.",
+            "reuse": "Verlinken geht immer. Für Texte und Bilder vorher fragen."
+          },
+          "en": {
+            "what": "News from the parish",
+            "way": "Only headline, day and link. The text is read on the parish's own site.",
+            "reuse": "Linking is always fine. Ask first for texts and pictures."
+          }
+        },
+        {
+          "name": "Schulministerium NRW",
+          "name_en": "Ministry of Schools, NRW",
+          "live": false,
+          "licence": "none",
+          "url": "https://www.schulministerium.nrw/en/node/14857",
+          "de": {
+            "what": "Schulferien bis Ostern 2028",
+            "way": "Aus der veröffentlichten Ferienordnung übertragen. Feiertage rechnet die App selbst.",
+            "reuse": "Die Termine sind amtlich veröffentlicht und lassen sich dort nachlesen."
+          },
+          "en": {
+            "what": "School holidays until Easter 2028",
+            "way": "Transcribed from the published holiday schedule. The app works out public holidays itself.",
+            "reuse": "The dates are officially published and can be looked up there."
+          }
+        },
+        {
+          "name": "Menschen aus Kalkar",
+          "name_en": "People from Kalkar",
+          "live": true,
+          "licence": "own",
+          "url": "https://kalkar-it.de/kompakt/nutzungsregeln/",
+          "de": {
+            "what": "Gemeldete Termine, Sperrungen und Vereine",
+            "way": "Wer etwas vermisst, trägt es in der App ein. Bestätigen es andere, sehen es alle, mit dem Hinweis „von Nutzern gemeldet“.",
+            "reuse": "Die Einträge gehören in die App und sind nicht zur Weitergabe gedacht."
+          },
+          "en": {
+            "what": "Reported events, closures and clubs",
+            "way": "Anyone missing something adds it in the app. Once others confirm it, everyone sees it, marked as reported by users.",
+            "reuse": "The entries belong in the app and are not meant to be passed on."
+          }
+        }
+      ]
+    },
+    {
+      "id": "karte",
+      "de": "Karte & Orte",
+      "en": "Map & places",
+      "sources": [
+        {
+          "name": "OpenStreetMap",
+          "live": false,
+          "licence": "odbl",
+          "url": "https://www.openstreetmap.org/copyright/de",
+          "de": {
+            "what": "Die Karte, dazu Parkplätze, Sport, Lokale, Geschäfte und viele weitere Orte",
+            "way": "Freiwillige zeichnen die Welt. Wir bauen daraus eine eigene Karte für Kalkar und liefern sie selbst aus.",
+            "reuse": "Frei nutzbar mit dem Hinweis „© OpenStreetMap-Mitwirkende“. Wer die Datenbank verändert weitergibt, muss dieselbe Lizenz wählen. Einzelne Orte gibt es über overpass-turbo.eu."
+          },
+          "en": {
+            "what": "The map, plus parking, sports, places to eat, shops and many more places",
+            "way": "Volunteers draw the world. We build our own map of Kalkar from it and serve it ourselves.",
+            "reuse": "Free to use with the note “© OpenStreetMap contributors”. Passing on a changed database requires the same licence. Single places are available through overpass-turbo.eu."
+          },
+          "data": "https://overpass-turbo.eu/"
+        },
+        {
+          "name": "Betriebe und ihre Webseiten",
+          "name_en": "Businesses and their websites",
+          "live": false,
+          "licence": "none",
+          "url": "https://www.kalkar.de/",
+          "de": {
+            "what": "Öffnungszeiten von Lokalen, Geschäften und Hofläden",
+            "way": "Von Hand auf den Seiten der Betriebe nachgelesen. Widersprechen sich Angaben, steht nur der Link in der App.",
+            "reuse": "Am besten direkt beim Betrieb nachfragen. Wer Zeiten in OpenStreetMap einträgt, hilft allen."
+          },
+          "en": {
+            "what": "Opening hours of places to eat, shops and farm shops",
+            "way": "Looked up by hand on the businesses' own sites. Where details conflict, the app shows only the link.",
+            "reuse": "Best to ask the business itself. Adding hours to OpenStreetMap helps everyone."
+          }
+        },
+        {
+          "name": "Bundesnetzagentur",
+          "live": false,
+          "licence": "cc-by",
+          "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html",
+          "de": {
+            "what": "Ladesäulen und ihre Leistung",
+            "way": "Ein Auszug aus dem Ladesäulenregister für Kalkar.",
+            "reuse": "Das Register gibt es zum Herunterladen für ganz Deutschland. Die Bundesnetzagentur ist als Quelle zu nennen."
+          },
+          "en": {
+            "what": "Charging points and their power",
+            "way": "An extract of the national charging point register for Kalkar.",
+            "reuse": "The register can be downloaded for all of Germany. Name Bundesnetzagentur as the source."
+          }
+        },
+        {
+          "name": "Regionalverband Ruhr",
+          "live": false,
+          "licence": "dl-by",
+          "url": "https://opendata.ruhr/",
+          "de": {
+            "what": "Ausflugsziele im Kreis Wesel",
+            "way": "Aus dem Datensatz „POI“, einmal übernommen.",
+            "reuse": "Im Open-Data-Portal des Verbands, Nennung des Regionalverbands Ruhr genügt."
+          },
+          "en": {
+            "what": "Places to visit in the district of Wesel",
+            "way": "From the data set “POI”, taken over once.",
+            "reuse": "In the association's open data portal; naming Regionalverband Ruhr is enough."
+          }
+        },
+        {
+          "name": "Wikidata",
+          "live": false,
+          "licence": "cc0",
+          "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+          "de": {
+            "what": "Angaben zu Museen und Sehenswürdigkeiten",
+            "way": "Ergänzt die Orte aus OpenStreetMap. Die Beschreibungen haben wir selbst geschrieben.",
+            "reuse": "Gemeinfrei, ohne Bedingungen."
+          },
+          "en": {
+            "what": "Facts on museums and sights",
+            "way": "Complements the places from OpenStreetMap. We wrote the descriptions ourselves.",
+            "reuse": "Public domain, no conditions."
+          }
+        }
+      ]
+    }
+  ]
+}
